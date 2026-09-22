@@ -30,6 +30,10 @@ Breaking changes should be prefixed by `[**BREAKING**]` (without the quotes), to
 
 ## [Unreleased]
 
+### Added
+
+- Add ApprovalStamp object for recording the results of interactionPolicy choices
+
 ## [0.10.0] 2026-09-22
 
 ### Added

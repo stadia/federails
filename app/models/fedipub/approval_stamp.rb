@@ -1,0 +1,31 @@
+module Fedipub
+  # Model storing approval stamps.
+  #
+  # Stamps are created in response to interactionPolicy-related activities, such as QuoteAuthorization.
+  #
+  # See also:
+  #  - https://codeberg.org/fediverse/fep/src/branch/main/fep/044f/fep-044f.md#QuoteAuthorization
+  class ApprovalStamp < ApplicationRecord
+    TYPES = [
+      'QuoteAuthorization',
+    ].freeze
+
+    belongs_to :interaction_target, polymorphic: true
+    belongs_to :fedipub_actor, class_name: 'Fedipub::Actor'
+
+    validates :approval_type, inclusion: TYPES, presence: true
+    validates :interacting_object_url, presence: true
+
+    before_create :generate_uuid
+
+    def to_param
+      uuid
+    end
+
+    private
+
+    def generate_uuid
+      self.uuid = SecureRandom.uuid
+    end
+  end
+end

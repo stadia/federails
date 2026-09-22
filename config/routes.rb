@@ -45,7 +45,7 @@ Fedipub::Engine.routes.draw do
       resources :activities, only: [:show]
       resources :followings, only: [:show]
     end
-
+    resources :approval_stamps, only: [:show]
     scope :published do
       get ':publishable_type/:id', to: 'published#show', as: :published
     end
