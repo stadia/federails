@@ -1,0 +1,31 @@
+# Processes incoming QuoteRequest activities
+#
+# We automatically create persisted activities for these, because approval is
+# needed and that might be immediate, or might be interactive later on.
+#
+# See https://w3id.org/fep/044f for protocol details
+module Fedipub
+  class QuoteRequestHandler
+    def self.perform(activity_hash_or_id)
+      activity_hash = Fediverse::Request.dereference(activity_hash_or_id)
+
+      # Get the objects and actors involved
+      quoting_actor = Fedipub::Actor.find_or_create_by_object activity_hash[:actor]
+      object = Fedipub::Utils::Object.find_or_initialize(activity_hash[:object])
+      return unless object&.persisted? && quoting_actor&.persisted?
+
+      # Store the activity
+      activity = object.send(:create_fedipub_activity,
+                             'QuoteRequest',
+                             actor:      quoting_actor,
+                             to:         activity_hash[:to],
+                             cc:         activity_hash[:cc],
+                             instrument: activity_hash[:instrument])
+
+      # Inform the object that there's a new quote request
+      object.try(:on_new_quote_request, activity) if activity.persisted?
+
+      activity
+    end
+  end
+end

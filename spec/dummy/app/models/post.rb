@@ -31,4 +31,8 @@ class Post < ApplicationRecord
                                  title:         hash['published'] || 'A post',
                                  content:       hash['content']
   end
+
+  def on_new_quote_request(activity)
+    # This could be used to auto-approve quotes, or whatever
+  end
 end
