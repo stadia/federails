@@ -49,5 +49,6 @@ Fedipub::Engine.routes.draw do
     scope :published do
       get ':publishable_type/:id', to: 'published#show', as: :published
     end
+    post :inbox, to: 'activities#create', as: :shared_inbox
   end
 end

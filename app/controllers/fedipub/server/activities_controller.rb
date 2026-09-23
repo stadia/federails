@@ -27,7 +27,7 @@ module Fedipub
       # GET /federation/actors/1/activities/1.json
       def show; end
 
-      # POST /federation/actors/1/inbox
+      # POST /federation/actors/1/inbox and POST /federation/inbox
       def create
         skip_authorization
 
