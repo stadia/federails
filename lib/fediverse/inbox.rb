@@ -106,5 +106,6 @@ module Fediverse
     register_handler 'Undo', 'Follow', self, :handle_undo_follow_request
     register_handler 'Delete', '*', self, :handle_delete_request
     register_handler 'Undo', 'Delete', self, :handle_undelete_request
+    register_handler 'QuoteRequest', '*', Fedipub::QuoteRequestHandler, :perform
   end
 end
