@@ -39,6 +39,13 @@ RSpec.describe 'POST federation/inbox with a Note to become a Comment', type: :r
             expect { make_request }.to change(Comment, :count).by 1
           end
         end
+
+        it 'does not provide an actor ID to the inbox object' do
+          allow(Fediverse::Inbox).to receive(:dispatch_request).and_call_original
+          Post.new
+          VCR.use_cassette('dummy/fediverse/request/get_note_comment_200') { make_request }
+          expect(Fediverse::Inbox).to have_received(:dispatch_request).with(anything, actor_id: nil)
+        end
       end
     end
   end

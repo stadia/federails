@@ -24,7 +24,8 @@ module Fediverse
       # Executes the registered handler for an incoming object
       #
       # @param payload [Hash] Dereferenced activity
-      def dispatch_request(payload)
+      # @param actor_id [String] The ID of the actor found from the inbox path. If nil, message was delivered to shared inbox. Not currently used.
+      def dispatch_request(payload, actor_id: nil) # rubocop:disable Lint/UnusedMethodArgument
         return dispatch_delete_request(payload) if payload['type'] == 'Delete'
 
         payload['object'] = Fediverse::Request.dereference(payload['object']) if payload.key? 'object'

@@ -34,7 +34,7 @@ module Fedipub
         payload = payload_from_params
         return head Fedipub::Utils::ResponseCodes::UNPROCESSABLE_CONTENT unless payload
 
-        if Fediverse::Inbox.dispatch_request(payload)
+        if Fediverse::Inbox.dispatch_request(payload, actor_id: params[:actor_id])
           head :created
         else
           head Fedipub::Utils::ResponseCodes::UNPROCESSABLE_CONTENT
