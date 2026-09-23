@@ -3,6 +3,7 @@ require 'kaminari'
 require 'pundit'
 
 require 'fedipub/version'
+require 'fedipub/features'
 require 'fedipub/engine'
 require 'fedipub/configuration'
 require 'fedipub/utils/object'
