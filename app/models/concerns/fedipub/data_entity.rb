@@ -260,11 +260,11 @@ module Fedipub
       raise 'Cannot determine actor from configuration' unless fedipub_actor
     end
 
-    def create_fedipub_activity(action, actor: fedipub_actor, to: nil, cc: nil)
+    def create_fedipub_activity(action, actor: fedipub_actor, to: nil, cc: nil, instrument: nil, result: nil) # rubocop:disable Metrics/ParameterLists
       ensure_fedipub_configuration!
       return unless local_fedipub_entity? && send(fedipub_data_configuration[:should_federate_method])
 
-      Activity.create! actor: actor, action: action, entity: self, to: to, cc: cc
+      Activity.create! actor: actor, action: action, entity: self, to: to, cc: cc, instrument: instrument, result: result
     end
 
     def ensure_fedipub_configuration!
