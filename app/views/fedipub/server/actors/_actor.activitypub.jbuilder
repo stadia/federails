@@ -14,6 +14,7 @@ json.type actor.actor_type
 json.preferredUsername actor.username
 json.inbox actor.inbox_url
 json.outbox actor.outbox_url
+json.sharedInbox server_shared_inbox_url
 json.followers actor.followers_url
 json.following actor.followings_url
 json.url actor.profile_url
