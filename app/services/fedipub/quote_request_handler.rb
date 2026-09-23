@@ -6,8 +6,8 @@
 # See https://w3id.org/fep/044f for protocol details
 module Fedipub
   class QuoteRequestHandler
-    def self.perform(activity_hash_or_id)
-      activity_hash = Fediverse::Request.dereference(activity_hash_or_id)
+    def self.perform(activity)
+      activity_hash = Fediverse::Request.dereference(activity)
 
       # Get the objects and actors involved
       quoting_actor = Fedipub::Actor.find_or_create_by_object activity_hash[:actor]

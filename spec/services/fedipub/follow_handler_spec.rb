@@ -1,0 +1,22 @@
+require 'rails_helper'
+
+RSpec.describe Fedipub::FollowHandler do
+  let(:local_actor) { FactoryBot.create(:user).fedipub_actor }
+  let(:distant_actor) { FactoryBot.create :distant_actor }
+
+  context 'with a valid incoming Follow activity' do
+    let(:distant_following) do
+      {
+        'id'     => 'http://example.com/fake_following_request',
+        'actor'  => local_actor.federated_url,
+        'object' => distant_actor.federated_url,
+      }
+    end
+
+    it 'creates the following' do
+      expect do
+        described_class.send(:perform, distant_following)
+      end.to change(Fedipub::Following, :count).by 1
+    end
+  end
+end

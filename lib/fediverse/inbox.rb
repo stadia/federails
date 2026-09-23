@@ -55,57 +55,13 @@ module Fediverse
           .merge(@@handlers.dig('*', '*') || {})
           .merge(@@handlers.dig('*', object_type) || {})
       end
-
-      def handle_create_follow_request(activity)
-        actor        = Fedipub::Actor.find_or_create_by_object activity['actor']
-        target_actor = Fedipub::Actor.find_or_create_by_object activity['object']
-
-        Fedipub::Following.create! actor: actor, target_actor: target_actor, federated_url: activity['id']
-      end
-
-      def handle_accept_follow_request(activity)
-        original_activity = Request.dereference(activity['object'])
-
-        actor        = Fedipub::Actor.find_or_create_by_object original_activity['actor']
-        target_actor = Fedipub::Actor.find_or_create_by_object original_activity['object']
-        raise 'Follow not accepted by target actor but by someone else' if activity['actor'] != target_actor.federated_url
-
-        follow = Fedipub::Following.find_by actor: actor, target_actor: target_actor
-        follow.accept!
-      end
-
-      def handle_undo_follow_request(activity)
-        original_activity = activity['object']
-
-        actor        = Fedipub::Actor.find_or_create_by_object original_activity['actor']
-        target_actor = Fedipub::Actor.find_or_create_by_object original_activity['object']
-
-        follow = Fedipub::Following.find_by actor: actor, target_actor: target_actor
-        follow&.destroy
-      end
-
-      def handle_delete_request(activity)
-        object = Fedipub::Utils::Object.find_distant_object_in_all(activity['object'])
-        return if object.blank?
-
-        object.run_callbacks :on_fedipub_delete_requested
-      end
-
-      def handle_undelete_request(activity)
-        # Get to original object
-        delete_activity = Request.dereference(activity['object'])
-        object = Fedipub::Utils::Object.find_distant_object_in_all(delete_activity['object'])
-        return if object.blank?
-
-        object.run_callbacks :on_fedipub_undelete_requested
-      end
     end
 
-    register_handler 'Follow', '*', self, :handle_create_follow_request
-    register_handler 'Accept', 'Follow', self, :handle_accept_follow_request
-    register_handler 'Undo', 'Follow', self, :handle_undo_follow_request
-    register_handler 'Delete', '*', self, :handle_delete_request
-    register_handler 'Undo', 'Delete', self, :handle_undelete_request
+    register_handler 'Follow', '*', Fedipub::FollowHandler, :perform
+    register_handler 'Accept', 'Follow', Fedipub::AcceptFollowHandler, :perform
+    register_handler 'Undo', 'Follow', Fedipub::UndoFollowHandler, :perform
+    register_handler 'Delete', '*', Fedipub::DeleteHandler, :perform
+    register_handler 'Undo', 'Delete', Fedipub::UndoDeleteHandler, :perform
     register_handler 'QuoteRequest', '*', Fedipub::QuoteRequestHandler, :perform
   end
 end

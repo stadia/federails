@@ -34,6 +34,11 @@ Breaking changes should be prefixed by `[**BREAKING**]` (without the quotes), to
 
 - Support FEP-044f QuoteRequest activities and QuoteAuthorization approval stamps.
 
+### Maintenance
+
+- Refactored FEP-844e feature list
+- Refactored activity handlers into separate service classes
+
 ## [0.10.0] 2026-09-22
 
 ### Added
