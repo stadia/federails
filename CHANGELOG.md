@@ -32,7 +32,7 @@ Breaking changes should be prefixed by `[**BREAKING**]` (without the quotes), to
 
 ### Added
 
-- Add ApprovalStamp object for recording the results of interactionPolicy choices
+- Support FEP-044f QuoteRequest activities and QuoteAuthorization approval stamps.
 
 ## [0.10.0] 2026-09-22
 
