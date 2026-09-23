@@ -32,8 +32,9 @@ if actor.application_actor?
     'https://www.w3.org/TR/activitypub/',
     'https://datatracker.ietf.org/doc/html/rfc9421',
     'https://datatracker.ietf.org/doc/html/draft-cavage-http-signatures-12',
-    'https://w3id.org/fep/844e',
+    'https://w3id.org/fep/044f',
     'https://w3id.org/fep/2677',
+    'https://w3id.org/fep/844e',
     'https://w3id.org/fep/d556',
   ].map { |url| { 'href' => url } })
 else
