@@ -22,6 +22,10 @@ module Fedipub
       uuid
     end
 
+    def federated_url
+      Fedipub::Engine.routes.url_helpers.server_approval_stamp_url(self)
+    end
+
     private
 
     def generate_uuid
