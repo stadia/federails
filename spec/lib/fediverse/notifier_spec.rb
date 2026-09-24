@@ -25,10 +25,10 @@ module Fediverse
         let(:fake_entity) { FakeEntity.new('some_url') }
         let(:fake_activity) { FakeActivity.new(id: 1, actor: local_actor, to: [distant_target_actor.federated_url], action: 'Create', entity: fake_entity) }
 
-        it 'calls post_to_inbox for each recipient' do
+        it 'calls post_to_inbox for each recipient, preferring shared inbox' do
           allow(Fedipub::Utils::JsonRequest).to receive(:post)
           described_class.post_to_inboxes(fake_activity)
-          expect(Fedipub::Utils::JsonRequest).to have_received(:post).with(hash_including(url: distant_target_actor.inbox_url)).once
+          expect(Fedipub::Utils::JsonRequest).to have_received(:post).with(hash_including(url: distant_target_actor.shared_inbox_url)).once
         end
       end
 
@@ -47,30 +47,25 @@ module Fediverse
         end
         let(:fake_activity) { FakeActivity.new(id: 1, actor: local_actor, to: actors.map(&:federated_url), action: 'Create', entity: fake_entity) }
 
-        it 'delivers to first actor' do
+        it 'delivers to shared inbox for first and second actor' do
           inboxes = described_class.send :inboxes_for, fake_activity
-          expect(inboxes).to include(actors[0].inbox_url)
+          expect(inboxes).to include('https://example.com/inbox')
         end
 
-        it 'delivers to second actor' do
-          inboxes = described_class.send :inboxes_for, fake_activity
-          expect(inboxes).to include(actors[1].inbox_url)
-        end
-
-        it 'delivers to actor without shared inbox' do
+        it 'delivers directly to actor without shared inbox' do
           inboxes = described_class.send :inboxes_for, fake_activity
           expect(inboxes).to include('https://example.com/actor/1/inbox')
         end
 
-        it 'delivers to actor on different server' do
+        it 'delivers to shared inbox for actor on different server' do
           inboxes = described_class.send :inboxes_for, fake_activity
-          expect(inboxes).to include(actors[3].inbox_url)
+          expect(inboxes).to include('https://elsewhere.com/inbox')
         end
 
         it 'calls post_to_inbox for each delivery' do
           allow(Fedipub::Utils::JsonRequest).to receive(:post)
           described_class.post_to_inboxes(fake_activity)
-          expect(Fedipub::Utils::JsonRequest).to have_received(:post).exactly(4).times
+          expect(Fedipub::Utils::JsonRequest).to have_received(:post).exactly(3).times
         end
       end
 
@@ -82,11 +77,11 @@ module Fediverse
           FactoryBot.create :following, actor: distant_target_actor, target_actor: local_actor
         end
 
-        it 'calls post_to_inbox for each recipient' do
+        it 'calls post_to_inbox for each recipient, preferring shared inboxes' do
           VCR.use_cassette('fediverse/notifier/get_collection_200') do
             allow(Fedipub::Utils::JsonRequest).to receive(:post)
             described_class.post_to_inboxes(fake_activity)
-            expect(Fedipub::Utils::JsonRequest).to have_received(:post).with(hash_including(url: 'https://3dp.chat/users/manyfold/inbox')).once
+            expect(Fedipub::Utils::JsonRequest).to have_received(:post).with(hash_including(url: 'https://3dp.chat/inbox')).once
           end
         end
       end

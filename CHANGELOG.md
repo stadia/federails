@@ -34,6 +34,7 @@ Breaking changes should be prefixed by `[**BREAKING**]` (without the quotes), to
 
 - Support FEP-044f QuoteRequest activities and QuoteAuthorization approval stamps.
 - Added shared inbox endpoint to receive messages addressed to multiple actors.
+- Automatically deliver to remote shared inboxes if available, to reduce traffic.
 
 ### Maintenance
 

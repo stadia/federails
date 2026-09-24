@@ -89,6 +89,11 @@ module Fedipub
       use_entity_attributes? || application_actor? ? Fedipub::Engine.routes.url_helpers.server_actor_outbox_url(self) : attributes['outbox_url']
     end
 
+    def preferred_inbox_url
+      # Prefer to deliver to shared inboxes for efficiency
+      shared_inbox_url || inbox_url
+    end
+
     def followers_url
       use_entity_attributes? || application_actor? ? Fedipub::Engine.routes.url_helpers.followers_server_actor_url(self) : attributes['followers_url']
     end

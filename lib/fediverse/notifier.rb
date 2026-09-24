@@ -34,10 +34,10 @@ module Fediverse
 
         [activity.to, activity.cc].flatten.compact.reject { |x| x == Fediverse::Collection::PUBLIC }.map do |url|
           actor = Fedipub::Actor.find_or_create_by_federation_url(url)
-          [actor.inbox_url]
+          actor.preferred_inbox_url
         rescue ActiveRecord::RecordNotFound, ActiveRecord::RecordInvalid
-          collection_to_actors(url).map(&:inbox_url)
-        end.flatten.compact
+          collection_to_actors(url).map(&:preferred_inbox_url)
+        end.flatten.compact.uniq
       end
 
       def collection_to_actors(url)
