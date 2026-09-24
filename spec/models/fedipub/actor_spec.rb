@@ -429,12 +429,18 @@ module Fedipub
 
       context 'with a distant actor' do
         before do
-          existing_distant_actor.update! username: 'old_username'
+          existing_distant_actor.update! username: 'old_username', shared_inbox_url: nil
         end
 
         it 'updates the actor' do
           VCR.use_cassette 'actor/find_or_create_by_federation_url_get' do
             expect { existing_distant_actor.sync! }.to change { existing_distant_actor.reload.username }.from('old_username').to('mtancoigne')
+          end
+        end
+
+        it 'fills in missing shared inbox url' do
+          VCR.use_cassette 'actor/find_or_create_by_federation_url_get' do
+            expect { existing_distant_actor.sync! }.to change { existing_distant_actor.reload.shared_inbox_url }.from(nil).to('https://mamot.fr/inbox')
           end
         end
 
