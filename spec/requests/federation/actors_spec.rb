@@ -173,7 +173,7 @@ RSpec.describe '/federation/actors', type: :request do
 
     it 'has a shared inbox' do
       get fedipub.server_actor_url(Fedipub::Actor.application_actor), headers: { accept: Mime[:activitypub] }
-      expect(response.parsed_body['sharedInbox']).to eq 'http://localhost:3000/federation/inbox'
+      expect(response.parsed_body.dig('endpoints', 'sharedInbox')).to eq 'http://localhost:3000/federation/inbox'
     end
 
     it 'has an outbox' do

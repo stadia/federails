@@ -33,7 +33,10 @@ RSpec.describe Fedipub::Server::ActorsController, type: :acceptance do
          preferredUsername:  { type: :string, description: 'Immutable username' },
          inbox:              { type: :string, description: 'Federated inbox URL' },
          outbox:             { type: :string, description: 'Federated outbox URL' },
-         sharedInbox:        { type: :string, required: false, description: 'Federated shared inbox URL' },
+         endpoints:          { type: :object, required: false, description: 'Extra endpoint definitions',
+           attributes: {
+             sharedInbox: { type: :string, required: false, description: 'Shared inbox URL' },
+           } },
          followers:          { type: :string, description: 'URL to the followers list' },
          following:          { type: :string, description: 'URL to the followings list' },
          url:                { type: :string, required: false, description: 'URL to a human readable profile' },
