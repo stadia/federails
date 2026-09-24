@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_09_22_155524) do
+ActiveRecord::Schema[7.2].define(version: 2026_09_24_090802) do
   create_table "comments", force: :cascade do |t|
     t.text "content", null: false
     t.integer "user_id"
@@ -64,6 +64,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_09_22_155524) do
     t.json "extensions"
     t.boolean "local", default: false, null: false
     t.string "actor_type"
+    t.string "shared_inbox_url"
     t.datetime "tombstoned_at"
     t.index ["entity_type", "entity_id"], name: "index_fedipub_actors_on_entity", unique: true
     t.index ["federated_url"], name: "index_fedipub_actors_on_federated_url", unique: true
