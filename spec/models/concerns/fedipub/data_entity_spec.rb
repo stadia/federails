@@ -146,8 +146,8 @@ module Fedipub
       it 'successfully defines an Inbox hook for incoming Create activities' do
         allow(Fixtures::Classes::FakeDataModel).to receive(:handle_incoming_fediverse_data)
 
-        Fediverse::Inbox.dispatch_request 'type' => 'Create', 'object' => { 'type' => 'TestThing' }
-        Fediverse::Inbox.dispatch_request 'type' => 'Create', 'object' => { 'type' => 'OtherThing' }
+        Fediverse::Inbox.dispatch_request({ 'type' => 'Create', 'object' => { 'type' => 'TestThing' } })
+        Fediverse::Inbox.dispatch_request({ 'type' => 'Create', 'object' => { 'type' => 'OtherThing' } })
 
         expect(Fixtures::Classes::FakeDataModel).to have_received(:handle_incoming_fediverse_data).once
       end
@@ -155,8 +155,8 @@ module Fedipub
       it 'successfully defines an Inbox hook for incoming Update activities' do
         allow(Fixtures::Classes::FakeDataModel).to receive(:handle_incoming_fediverse_data)
 
-        Fediverse::Inbox.dispatch_request 'type' => 'Update', 'object' => { 'type' => 'TestThing' }
-        Fediverse::Inbox.dispatch_request 'type' => 'Update', 'object' => { 'type' => 'OtherThing' }
+        Fediverse::Inbox.dispatch_request({ 'type' => 'Update', 'object' => { 'type' => 'TestThing' } })
+        Fediverse::Inbox.dispatch_request({ 'type' => 'Update', 'object' => { 'type' => 'OtherThing' } })
 
         expect(Fixtures::Classes::FakeDataModel).to have_received(:handle_incoming_fediverse_data).once
       end
