@@ -32,6 +32,48 @@ module Fediverse
         end
       end
 
+      context 'when notifying multiple actors on different servers' do
+        let(:fake_entity) { FakeEntity.new('some_url') }
+        let(:actors) do
+          [
+            # First two are on the same server
+            FactoryBot.create(:distant_actor),
+            FactoryBot.create(:distant_actor),
+            # Same server but no shared inbox url
+            FactoryBot.create(:distant_actor, shared_inbox_url: nil, inbox_url: 'https://example.com/actor/1/inbox'),
+            # Different server
+            FactoryBot.create(:distant_actor, server: 'elsewhere.com', shared_inbox_url: 'https://elsewhere.com/inbox'),
+          ]
+        end
+        let(:fake_activity) { FakeActivity.new(id: 1, actor: local_actor, to: actors.map(&:federated_url), action: 'Create', entity: fake_entity) }
+
+        it 'delivers to first actor' do
+          inboxes = described_class.send :inboxes_for, fake_activity
+          expect(inboxes).to include(actors[0].inbox_url)
+        end
+
+        it 'delivers to second actor' do
+          inboxes = described_class.send :inboxes_for, fake_activity
+          expect(inboxes).to include(actors[1].inbox_url)
+        end
+
+        it 'delivers to actor without shared inbox' do
+          inboxes = described_class.send :inboxes_for, fake_activity
+          expect(inboxes).to include('https://example.com/actor/1/inbox')
+        end
+
+        it 'delivers to actor on different server' do
+          inboxes = described_class.send :inboxes_for, fake_activity
+          expect(inboxes).to include(actors[3].inbox_url)
+        end
+
+        it 'calls post_to_inbox for each delivery' do
+          allow(Fedipub::Utils::JsonRequest).to receive(:post)
+          described_class.post_to_inboxes(fake_activity)
+          expect(Fedipub::Utils::JsonRequest).to have_received(:post).exactly(4).times
+        end
+      end
+
       context 'when notifying a follower collection' do
         let(:fake_entity) { FakeEntity.new('some_url') }
         let(:fake_activity) { FakeActivity.new(id: 1, actor: local_actor, to: [Fediverse::Collection::PUBLIC], cc: ['https://activitypub.academy/users/begusla_laddaciul/followers'], action: 'Create', entity: fake_entity) }
