@@ -27,7 +27,7 @@ module Fedipub
 
       def data
         ctx = [
-          *@urls,
+          *@urls.uniq,
           @object,
         ].compact_blank
         ctx.length == 1 ? ctx.first : ctx
