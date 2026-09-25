@@ -23,6 +23,18 @@ RSpec.describe '/federation/published', type: :request do
       expect(json['@context']).to include({ 'Hashtag' => 'as:Hashtag' })
     end
 
+    it 'includes interactionPolicy JSON-LD context' do
+      get fedipub.server_published_url(publishable_type: 'comments', id: comment.id)
+      json = response.parsed_body
+      expect(json['@context']).to include({ 'gts' => 'https://gotosocial.org/ns#' })
+    end
+
+    it 'includes interactionPolicy' do
+      get fedipub.server_published_url(publishable_type: 'comments', id: comment.id)
+      json = response.parsed_body
+      expect(json['interactionPolicy']).to be_present
+    end
+
     context 'when the comment does not exist' do
       it 'renders an error' do
         get fedipub.server_published_url(publishable_type: 'comments', id: 'invalid')

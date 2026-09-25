@@ -51,6 +51,7 @@ module Fedipub
 
     def interaction_policy_context(automatically_approves_quotes: false, manually_approves_quotes: false) # rubocop:todo Metrics/MethodLength
       {
+        gts:               'https://gotosocial.org/ns#',
         interactionPolicy: {
           '@id':   'gts:interactionPolicy',
           '@type': '@id',
