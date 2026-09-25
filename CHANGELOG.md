@@ -40,6 +40,8 @@ Breaking changes should be prefixed by `[**BREAKING**]` (without the quotes), to
 
 - Refactored FEP-844e feature list
 - Refactored activity handlers into separate service classes
+- Refactored & improved JSON-LD context management
+- Preload ActivityPub miscellany JSON-LD schema
 
 ## [0.10.0] 2026-09-22
 
