@@ -10,11 +10,5 @@ module Fedipub
         Rails.application.routes.url_helpers.send(method_name)
       end
     end
-
-    def set_json_ld_context(json, additional: nil)
-      ctx = Fedipub::Utils::Context.new
-      ctx.merge!(additional) if additional
-      ctx.to_jbuilder(json)
-    end
   end
 end

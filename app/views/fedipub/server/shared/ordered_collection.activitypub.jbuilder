@@ -1,4 +1,4 @@
-set_json_ld_context(json)
+Fedipub::Utils::Context.new.to_jbuilder(json)
 json.id send(url_helper, actor)
 json.type 'OrderedCollection'
 json.totalItems collection.total_count

@@ -1,4 +1,4 @@
-set_json_ld_context(json)
+Fedipub::Utils::Context.new.to_jbuilder(json)
 json.type 'OrderedCollectionPage'
 json.id send(url_helper, actor, page: collection.current_page)
 json.partOf send(url_helper, actor)

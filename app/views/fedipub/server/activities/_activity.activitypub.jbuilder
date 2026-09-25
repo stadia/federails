@@ -1,6 +1,6 @@
 context = true unless context == false
 addressing = true unless addressing == false
-set_json_ld_context(json) if context
+Fedipub::Utils::Context.new.to_jbuilder(json) if context
 
 json.id Fedipub::Engine.routes.url_helpers.server_actor_activity_url activity.actor, activity
 json.type activity.action

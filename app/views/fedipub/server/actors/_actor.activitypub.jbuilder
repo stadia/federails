@@ -1,12 +1,9 @@
 actor_data = actor.entity&.to_activitypub_object || {}
 
-set_json_ld_context(
-  json,
-  additional: [
-    'https://w3id.org/security/v1',
-    actor_data.delete(:@context),
-  ]
-)
+context = Fedipub::Utils::Context.new
+context.merge! 'https://w3id.org/security/v1'
+context.merge! actor_data.delete(:@context)
+context.to_jbuilder(json)
 
 json.id actor.federated_url
 json.name actor.name
