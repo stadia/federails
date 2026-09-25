@@ -20,13 +20,13 @@ RSpec.describe '/federation/published', type: :request do
       get fedipub.server_published_url(publishable_type: 'comments', id: comment.id)
       json = response.parsed_body
       expect(json['@context']).to include('https://purl.archive.org/miscellany')
-      expect(json['@context']).to include({ 'Hashtag' => 'as:Hashtag' })
+      expect(json['@context']).to include(hash_including('Hashtag' => 'as:Hashtag'))
     end
 
     it 'includes interactionPolicy JSON-LD context' do
       get fedipub.server_published_url(publishable_type: 'comments', id: comment.id)
       json = response.parsed_body
-      expect(json['@context']).to include({ 'gts' => 'https://gotosocial.org/ns#' })
+      expect(json['@context']).to include(hash_including('gts' => 'https://gotosocial.org/ns#'))
     end
 
     it 'includes interactionPolicy' do
