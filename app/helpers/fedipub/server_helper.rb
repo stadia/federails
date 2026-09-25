@@ -12,7 +12,9 @@ module Fedipub
     end
 
     def set_json_ld_context(json, additional: nil)
-      json.set! '@context', Fedipub::Utils::Context.generate(additional: additional)
+      ctx = Fedipub::Utils::Context.new
+      ctx.merge!(additional) if additional
+      ctx.to_jbuilder(json)
     end
   end
 end
