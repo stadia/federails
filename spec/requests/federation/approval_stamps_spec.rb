@@ -29,6 +29,10 @@ RSpec.describe 'Fedipub::ApprovalStamps' do
         expect(response).to have_http_status :success
       end
 
+      it 'has correct context' do
+        expect(json.dig('@context', 1, 'interactingObject', '@id')).to eq 'gts:interactingObject'
+      end
+
       it 'has a QuoteAuthorization type' do
         expect(json['type']).to eq 'QuoteAuthorization'
       end

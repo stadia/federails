@@ -1,18 +1,6 @@
-json.set! '@context', [
-  'https://www.w3.org/ns/activitystreams',
-  {
-    ApprovalStamp:     'https://w3id.org/fep/044f#ApprovalStamp',
-    gts:               'https://gotosocial.org/ns#',
-    interactingObject: {
-      '@id':   'gts:interactingObject',
-      '@type': '@id',
-    },
-    interactionTarget: {
-      '@id':   'gts:interactionTarget',
-      '@type': '@id',
-    },
-  },
-]
+context = Fedipub::Utils::Context.new.merge!(Fedipub::ApprovalStamp::JSONLD_CONTEXT)
+context.to_jbuilder(json)
+
 json.type @approval_stamp.approval_type
 json.id @approval_stamp.federated_url
 json.attributedTo @approval_stamp.fedipub_actor.federated_url

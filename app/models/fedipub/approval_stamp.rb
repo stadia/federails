@@ -6,6 +6,19 @@ module Fedipub
   # See also:
   #  - https://codeberg.org/fediverse/fep/src/branch/main/fep/044f/fep-044f.md#QuoteAuthorization
   class ApprovalStamp < ApplicationRecord
+    JSONLD_CONTEXT = {
+      ApprovalStamp:     'https://w3id.org/fep/044f#ApprovalStamp',
+      gts:               'https://gotosocial.org/ns#',
+      interactingObject: {
+        '@id':   'gts:interactingObject',
+        '@type': '@id',
+      },
+      interactionTarget: {
+        '@id':   'gts:interactionTarget',
+        '@type': '@id',
+      },
+    }.freeze
+
     TYPES = [
       'QuoteAuthorization',
     ].freeze
