@@ -243,6 +243,40 @@ class Note < ApplicationRecord
 end
 ```
 
+### Quote posts
+
+Fedipub supports consent-respecting quote posts using the [FEP-044f standard](https://codeberg.org/fediverse/fep/src/branch/main/fep/044f/fep-044f.md).
+
+If you have a Fedipub::DataEntity, you can enable quoting of that object by including the Fedipub::HasInteraction concern. Quoting objects is disallowed 
+unless you specify a policy using `manually_approve_quotes_from` and `automatically_approve_quotes_from`.
+
+```ruby
+class Note < ApplicationRecord
+  include Fedipub::DataEntity
+  include Fedipub::HasInteractionPolicy
+
+  acts_as_fedipub_data handles: 'Note' # etc
+
+  # Set manual and automatic approval lists either statically ...
+  manually_approve_quotes_from Fedipub::Collection::PUBLIC
+  # ... or dynamically based on whatever conditions or objects you want - in this case, people 
+  # who follow or are followed by the actor
+  automatically_approve_quotes_from ->(obj) { [obj.fedipub_actor.followers_url, obj.fedipub_actor.followings_url] }
+  
+  # Implement on_new_quote_request in your object to react to requests
+  # In future, this will only be activities requiring manual approval, 
+  # but for now it's everything.
+  def on_new_quote_request(activity)
+    # you can accept...
+    activity.accept_quote_request!
+    # ... or reject
+    activity.reject_quote_request!
+  end
+```
+
+Note that the interaction policy you specify is advisory, it can't provide any guarantees of what other applications will do.
+Most Fediverse apps implement and respect this specification, but there's no *guarantee*.
+
 ## Using the Fedipub client
 
 Fedipub comes with a client, enabled by default, that provides basic views to display and interact with Fedipub data,

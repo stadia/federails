@@ -32,7 +32,10 @@ Breaking changes should be prefixed by `[**BREAKING**]` (without the quotes), to
 
 ### Added
 
-- Support FEP-044f QuoteRequest activities and QuoteAuthorization approval stamps.
+- Enable quoting of posts created by Fedipub apps (FEP-044f)
+  - Including Fedipub::HasInteractionPolicy in a DataEntity enables quote controls.
+  - QuoteRequest activities are processed, and QuoteAuthorization approval stamps are 
+    created if the request is accepted.
 - Added shared inbox endpoint to receive messages addressed to multiple actors.
 - Automatically deliver to remote shared inboxes if available, to reduce traffic.
 
