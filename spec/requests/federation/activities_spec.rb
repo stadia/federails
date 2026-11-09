@@ -33,7 +33,7 @@ RSpec.describe '/federation/activities', type: :request do
     end
 
     it 'rejects unsigned requests when signatures are required' do
-      allow(Fedipub::ServerController).to receive(:require_signature?).and_return(true)
+      allow(Fedipub::Rails::ServerController).to receive(:require_signature?).and_return(true)
       get fedipub.server_actor_outbox_url(local_actor), headers: { accept: Mime[:activitypub] }
       expect(response).to have_http_status :unauthorized
     end
@@ -64,7 +64,7 @@ RSpec.describe '/federation/activities', type: :request do
     end
 
     it 'rejects unsigned requests when signatures are required' do
-      allow(Fedipub::ServerController).to receive(:require_signature?).and_return(true)
+      allow(Fedipub::Rails::ServerController).to receive(:require_signature?).and_return(true)
       get fedipub.server_actor_activity_url(activity.actor.to_param, activity.to_param), headers: { accept: Mime[:activitypub] }
       expect(response).to have_http_status :unauthorized
     end

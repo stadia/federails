@@ -33,7 +33,7 @@ RSpec.describe '/federation/actors', type: :request do
     end
 
     it 'rejects unsigned requests when signatures are required' do
-      allow(Fedipub::ServerController).to receive(:require_signature?).and_return(true)
+      allow(Fedipub::Rails::ServerController).to receive(:require_signature?).and_return(true)
       get fedipub.server_actor_url(user.fedipub_actor), headers: { accept: Mime[:activitypub] }
       expect(response).to have_http_status :unauthorized
     end
@@ -112,7 +112,7 @@ RSpec.describe '/federation/actors', type: :request do
     end
 
     it 'rejects unsigned requests when signatures are required' do
-      allow(Fedipub::ServerController).to receive(:require_signature?).and_return(true)
+      allow(Fedipub::Rails::ServerController).to receive(:require_signature?).and_return(true)
       get fedipub.followers_server_actor_url(user.fedipub_actor), headers: { accept: Mime[:activitypub] }
       expect(response).to have_http_status :unauthorized
     end
@@ -137,7 +137,7 @@ RSpec.describe '/federation/actors', type: :request do
     end
 
     it 'rejects unsigned requests when signatures are required' do
-      allow(Fedipub::ServerController).to receive(:require_signature?).and_return(true)
+      allow(Fedipub::Rails::ServerController).to receive(:require_signature?).and_return(true)
       get fedipub.following_server_actor_url(user.fedipub_actor), headers: { accept: Mime[:activitypub] }
       expect(response).to have_http_status :unauthorized
     end
@@ -188,7 +188,7 @@ RSpec.describe '/federation/actors', type: :request do
 
     it 'allows unsigned requests' do
       pending 'implementation of configuration option for requiring signatures'
-      allow(Fedipub::ServerController).to receive(:require_signature?).and_return(true)
+      allow(Fedipub::Rails::ServerController).to receive(:require_signature?).and_return(true)
       get fedipub.server_actor_url(Fedipub::Actor.application_actor), headers: { accept: Mime[:activitypub] }
       expect(response).to be_successful
     end

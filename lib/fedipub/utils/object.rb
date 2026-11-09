@@ -94,7 +94,7 @@ module Fedipub
         def local_route(url)
           route = Utils::Host.local_route(url)
 
-          return nil unless route && route[:controller] == 'fedipub/server/published' && route[:action] == 'show'
+          return nil unless route && route[:controller] == 'fedipub/rails/server/published' && route[:action] == 'show'
 
           route
         end

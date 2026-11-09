@@ -52,8 +52,8 @@ module Fediverse
       end
 
       def payload(activity)
-        Fedipub::ServerController.renderer.new.render(
-          template: 'fedipub/server/activities/show',
+        Fedipub::Rails::ServerController.renderer.new.render(
+          template: 'fedipub/rails/server/activities/show',
           assigns:  { activity: activity },
           format:   :json
         )

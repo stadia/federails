@@ -13,7 +13,7 @@ RSpec.describe '/federation/published', type: :request do
     end
 
     it 'rejects unsigned requests when signatures are required' do
-      allow(Fedipub::ServerController).to receive(:require_signature?).and_return(true)
+      allow(Fedipub::Rails::ServerController).to receive(:require_signature?).and_return(true)
       get fedipub.server_published_url(:articles, entity), headers: { accept: Mime[:activitypub] }
       expect(response).to have_http_status :unauthorized
     end

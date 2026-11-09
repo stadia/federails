@@ -133,7 +133,7 @@ end
 
 This _GET_ route _should_ render a page allowing to follow the actor passed as `uri` parameter.
 
-In the client (`app/controllers/fedipub/client/followings_controller.rb#new`), we use a page that allows signed-in
+In the client (`app/controllers/fedipub/rails/client/followings_controller.rb#new`), we use a page that allows signed-in
 actor to find another actor and follow it. In the Fedipub client implementation, we fetch the actor, save it locally
 and redirect to a page that displays it, with the "Follow" button, but you can do whatever you want, as long as the user
 has ability to follow the actor in the end.

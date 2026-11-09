@@ -1,15 +1,15 @@
 Fedipub::Engine.routes.draw do
   if Fedipub.configuration.enable_discovery
     scope path: '/' do
-      get '/.well-known/webfinger', to: 'server/web_finger#find', as: :webfinger
-      get '/.well-known/host-meta', to: 'server/web_finger#host_meta', as: :host_meta
-      get '/.well-known/nodeinfo', to: 'server/nodeinfo#index', as: :node_info
-      get '/nodeinfo/2.0', to: 'server/nodeinfo#show', as: :show_node_info
+      get '/.well-known/webfinger', to: 'rails/server/web_finger#find', as: :webfinger
+      get '/.well-known/host-meta', to: 'rails/server/web_finger#host_meta', as: :host_meta
+      get '/.well-known/nodeinfo', to: 'rails/server/nodeinfo#index', as: :node_info
+      get '/nodeinfo/2.0', to: 'rails/server/nodeinfo#show', as: :show_node_info
     end
   end
 
   if Fedipub.configuration.client_routes_path
-    scope Fedipub.configuration.client_routes_path, module: :client, as: :client do
+    scope Fedipub.configuration.client_routes_path, module: 'rails/client', as: :client do
       resources :activities, only: [:index] do
         collection do
           get :feed, to: 'activities#feed'
@@ -34,7 +34,7 @@ Fedipub::Engine.routes.draw do
     end
   end
 
-  scope Fedipub.configuration.server_routes_path, module: :server, as: :server, defaults: { format: :activitypub } do
+  scope Fedipub.configuration.server_routes_path, module: 'rails/server', as: :server, defaults: { format: :activitypub } do
     resources :actors, only: [:show] do
       member do
         get :followers

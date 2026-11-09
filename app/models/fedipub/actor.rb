@@ -196,7 +196,7 @@ module Fedipub
 
       def find_by_federation_url(federated_url)
         local_route = Utils::Host.local_route federated_url
-        return find_param(local_route[:id]) if local_route && local_route[:controller] == 'fedipub/server/actors' && local_route[:action] == 'show'
+        return find_param(local_route[:id]) if local_route && local_route[:controller] == 'fedipub/rails/server/actors' && local_route[:action] == 'show'
 
         actor = find_by federated_url: federated_url
         return actor if actor

@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe 'Fedipub::ApprovalStamps' do
+RSpec.describe 'Fedipub::Rails::Server::ApprovalStamps' do
   describe 'GET /federation/approval_stamps/:id' do
     it 'returns not found with bad UUID' do
       expect do
