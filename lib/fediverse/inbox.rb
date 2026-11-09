@@ -36,7 +36,7 @@ module Fediverse
         end
         return true unless handlers.empty?
 
-        Rails.logger.debug { "Unhandled activity type: #{payload['type']}" }
+        ::Rails.logger.debug { "Unhandled activity type: #{payload['type']}" }
         false
       end
 

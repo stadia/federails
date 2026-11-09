@@ -27,7 +27,7 @@ module Fedipub
     end
 
     def config_from(name) # rubocop:disable Metrics/MethodLength
-      config = Rails.application.config_for name
+      config = ::Rails.application.config_for name
       [
         :app_name,
         :app_version,

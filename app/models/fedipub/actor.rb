@@ -108,7 +108,7 @@ module Fedipub
       method = entity_configuration[:profile_url_method]
       return Fedipub::Engine.routes.url_helpers.server_actor_url self unless method
 
-      Rails.application.routes.url_helpers.send method, [entity]
+      ::Rails.application.routes.url_helpers.send method, [entity]
     end
 
     def at_address(prefix: '@')
@@ -154,7 +154,7 @@ module Fedipub
     # @raise [ActiveRecord::RecordNotFound] when distant data was not found
     def sync!
       if local?
-        Rails.logger.info 'Ignored attempt to sync a local actor'
+        ::Rails.logger.info 'Ignored attempt to sync a local actor'
         return false
       end
 
@@ -289,8 +289,8 @@ module Fedipub
       rsa_key = OpenSSL::PKey::RSA.new 2048
       cipher  = OpenSSL::Cipher.new('AES-128-CBC')
       {
-        private_key: if Rails.application.credentials.secret_key_base
-                       rsa_key.to_pem(cipher, Rails.application.credentials.secret_key_base)
+        private_key: if ::Rails.application.credentials.secret_key_base
+                       rsa_key.to_pem(cipher, ::Rails.application.credentials.secret_key_base)
                      else
                        rsa_key.to_pem
                      end,

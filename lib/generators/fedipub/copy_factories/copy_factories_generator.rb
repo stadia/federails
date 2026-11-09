@@ -1,5 +1,5 @@
 module Fedipub
-  class CopyFactoriesGenerator < Rails::Generators::Base
+  class CopyFactoriesGenerator < ::Rails::Generators::Base
     SOURCE_DIRECTORY = File.expand_path('../../../../spec/factories/fedipub', __dir__)
     FACTORY_DEFINITION_REGEX = /(FactoryBot.define do\n\s+factory) :(\w+),/
 
@@ -12,7 +12,7 @@ module Fedipub
     end
 
     def copy_factories
-      dest = Rails.root.join('spec', 'factories')
+      dest = ::Rails.root.join('spec', 'factories')
 
       Dir.entries(SOURCE_DIRECTORY).each do |node|
         source_path = File.join(SOURCE_DIRECTORY, node)

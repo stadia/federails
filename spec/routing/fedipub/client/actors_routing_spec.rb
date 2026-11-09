@@ -21,12 +21,12 @@ module Fedipub
         before do
           @old_state = Fedipub.configuration.client_routes_path
           Fedipub.configuration.client_routes_path = nil
-          Rails.application.reload_routes!
+          ::Rails.application.reload_routes!
         end
 
         after do
           Fedipub.configuration.client_routes_path = @old_state
-          Rails.application.reload_routes!
+          ::Rails.application.reload_routes!
         end
 
         it 'does not route to #index' do

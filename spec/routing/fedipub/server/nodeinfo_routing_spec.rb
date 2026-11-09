@@ -20,12 +20,12 @@ module Fedipub
         before do
           @old_state = Fedipub.configuration.enable_discovery
           Fedipub.configuration.enable_discovery = false
-          Rails.application.reload_routes!
+          ::Rails.application.reload_routes!
         end
 
         after do
           Fedipub.configuration.enable_discovery = @old_state
-          Rails.application.reload_routes!
+          ::Rails.application.reload_routes!
         end
 
         it 'does not route to #index' do

@@ -241,7 +241,7 @@ module Fedipub
 
     def fedipub_sync!
       if local_fedipub_entity?
-        Rails.logger.info { "Ignored attempt to sync a local #{self.class.name}" }
+        ::Rails.logger.info { "Ignored attempt to sync a local #{self.class.name}" }
         return false
       end
 

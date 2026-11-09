@@ -32,7 +32,7 @@ module Fedipub
         def local_route(url)
           return nil unless local_url? url
 
-          Rails.application.routes.recognize_path(url)
+          ::Rails.application.routes.recognize_path(url)
         rescue ActionController::RoutingError
           nil
         end

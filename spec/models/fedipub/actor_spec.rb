@@ -296,7 +296,7 @@ module Fedipub
 
         context 'with a profile_url_method defined' do
           it 'returns the value from the defined route helper' do
-            expected_url = Rails.application.routes.url_helpers.user_url(existing_local_actor.entity)
+            expected_url = ::Rails.application.routes.url_helpers.user_url(existing_local_actor.entity)
             expect(existing_local_actor.profile_url).to eq expected_url
           end
         end

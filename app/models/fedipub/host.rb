@@ -39,9 +39,9 @@ module Fedipub
 
         entry
       rescue Fediverse::NodeInfo::NoActivityPubError
-        Rails.logger.info { "#{domain} does not provide ActivityPub service" }
+        ::Rails.logger.info { "#{domain} does not provide ActivityPub service" }
       rescue Fedipub::Utils::JsonRequest::UnhandledResponseStatus, Faraday::SSLError => e
-        Rails.logger.info { "Error connecting to #{domain}: '#{e.message}'" }
+        ::Rails.logger.info { "Error connecting to #{domain}: '#{e.message}'" }
       end
     end
   end

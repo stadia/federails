@@ -9,12 +9,12 @@ module Fediverse
       def post_to_inboxes(activity)
         # Get the list of actors we need to send the activity to
         inboxes = inboxes_for(activity)
-        Rails.logger.debug('Nobody to notice') && return if inboxes.none?
+        ::Rails.logger.debug('Nobody to notice') && return if inboxes.none?
 
         # Deliver to each inbox
         message = payload(activity)
         inboxes.each do |url|
-          Rails.logger.debug { "Sending activity ##{activity.id} to inbox at #{url}" }
+          ::Rails.logger.debug { "Sending activity ##{activity.id} to inbox at #{url}" }
           post_to_inbox(inbox_url: url, message: message, from: activity.actor)
         end
       end

@@ -66,7 +66,7 @@
     <% if @actor.local? && @actor.entity_configuration[:profile_url_method] %>
       <b>Home page:</b>
       <%= link_to @actor.entity.send(@actor.entity_configuration[:username_field]),
-                  Rails.application.routes.url_helpers.send(@actor.entity_configuration[:profile_url_method], @actor.entity)
+                  ::Rails.application.routes.url_helpers.send(@actor.entity_configuration[:profile_url_method], @actor.entity)
       %>
     <% elsif @actor.profile_url %>
       <b>Federation profile URL (JSON):</b>

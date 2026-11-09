@@ -95,7 +95,7 @@ module Fediverse
         end
 
         def signature(sender:, request:)
-          private_key = OpenSSL::PKey::RSA.new sender.private_key, Rails.application.credentials.secret_key_base
+          private_key = OpenSSL::PKey::RSA.new sender.private_key, ::Rails.application.credentials.secret_key_base
           Base64.strict_encode64(
             private_key.sign(
               OpenSSL::Digest.new('SHA256'),
