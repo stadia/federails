@@ -39,6 +39,11 @@ Breaking changes should be prefixed by `[**BREAKING**]` (without the quotes), to
 - Added shared inbox endpoint to receive messages addressed to multiple actors.
 - Automatically deliver to remote shared inboxes if available, to reduce traffic.
 
+### Changed
+
+- [**BREAKING**] Renamed Fedipub::Server and Fedipub::Client namespaces to Fedipub::Rails::Server  
+  and Fedipub::Rails::Client. Copied view files may need moving to `rails` subfolders to match.
+
 ### Maintenance
 
 - Refactored FEP-844e feature list
