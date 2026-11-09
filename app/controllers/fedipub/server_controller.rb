@@ -6,7 +6,7 @@ module Fedipub
     after_action :verify_authorized
 
     protect_from_forgery with: :null_session
-    helper Fedipub::ServerHelper
+    helper Fedipub::Rails::ServerHelper
 
     rescue_from ActiveRecord::RecordNotFound, with: :error_not_found
     rescue_from Fedipub::Actor::TombstonedError,
