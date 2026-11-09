@@ -3,7 +3,7 @@ require 'fediverse/inbox'
 module Fedipub
   module Server
     class ActivitiesController < Fedipub::ServerController
-      include Fedipub::Server::RenderCollections
+      include Fedipub::Rails::Server::RenderCollections
 
       before_action :set_activity, only: [:show]
 

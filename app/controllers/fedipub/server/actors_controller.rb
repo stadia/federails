@@ -1,7 +1,7 @@
 module Fedipub
   module Server
     class ActorsController < Fedipub::ServerController
-      include Fedipub::Server::RenderCollections
+      include Fedipub::Rails::Server::RenderCollections
 
       before_action :set_actor, only: [:show, :followers, :following]
 
