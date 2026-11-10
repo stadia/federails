@@ -1,5 +1,8 @@
+require 'active_support'
+require 'active_support/concern'
+
 module Fedipub
-  module ActivityConcerns
+  module Concerns
     # Concern used internally to add QuoteRequest method to activities.
     #
     # Not for use by client apps, this is just an internal concern to split up the code.

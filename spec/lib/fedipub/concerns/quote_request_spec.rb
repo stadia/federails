@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe Fedipub::ActivityConcerns::QuoteRequest do
+RSpec.describe Fedipub::Concerns::QuoteRequest do
   let(:post) { FactoryBot.create :post }
   let(:quoter) { FactoryBot.create :distant_actor }
   let!(:request) do

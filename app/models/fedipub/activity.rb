@@ -10,7 +10,7 @@ module Fedipub
   #   - https://www.w3.org/TR/activitypub/#inbox
   class Activity < ApplicationRecord
     include Fedipub::HasUuid
-    include Fedipub::ActivityConcerns::QuoteRequest
+    include Fedipub::Concerns::QuoteRequest
 
     belongs_to :entity, polymorphic: true
     belongs_to :actor

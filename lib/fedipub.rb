@@ -13,6 +13,7 @@ require 'fedipub/utils/response_codes'
 require 'fedipub/concerns/announceable'
 require 'fedipub/concerns/application_actor'
 require 'fedipub/concerns/likeable'
+require 'fedipub/concerns/quote_request'
 
 require 'fediverse'
 
