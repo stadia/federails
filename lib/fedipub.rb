@@ -10,6 +10,8 @@ require 'fedipub/utils/object'
 require 'fedipub/utils/json_request'
 require 'fedipub/utils/response_codes'
 
+require 'fedipub/concerns/announceable'
+
 require 'fediverse'
 
 # rubocop:disable Style/ClassVars
