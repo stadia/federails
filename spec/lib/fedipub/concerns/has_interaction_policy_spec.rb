@@ -1,12 +1,12 @@
 require 'rails_helper'
 
-RSpec.describe Fedipub::HasInteractionPolicy do
+RSpec.describe Fedipub::Concerns::HasInteractionPolicy do
   let(:object) { test_class.new }
 
   context 'with no policy configured' do
     let(:test_class) do
       Class.new do
-        include Fedipub::HasInteractionPolicy
+        include Fedipub::Concerns::HasInteractionPolicy
 
         def fedipub_actor; end
       end
@@ -32,7 +32,7 @@ RSpec.describe Fedipub::HasInteractionPolicy do
   context 'with a static automatic approval policy configured' do
     let(:test_class) do
       Class.new do
-        include Fedipub::HasInteractionPolicy
+        include Fedipub::Concerns::HasInteractionPolicy
 
         automatically_approve_quotes_from Fediverse::Collection::PUBLIC
 
@@ -64,7 +64,7 @@ RSpec.describe Fedipub::HasInteractionPolicy do
   context 'with a dynamic automatic approval policy configured' do
     let(:test_class) do
       Class.new do
-        include Fedipub::HasInteractionPolicy
+        include Fedipub::Concerns::HasInteractionPolicy
 
         automatically_approve_quotes_from ->(_it) { Fediverse::Collection::PUBLIC }
 
@@ -84,7 +84,7 @@ RSpec.describe Fedipub::HasInteractionPolicy do
   context 'with a static manual approval policy configured' do
     let(:test_class) do
       Class.new do
-        include Fedipub::HasInteractionPolicy
+        include Fedipub::Concerns::HasInteractionPolicy
 
         manually_approve_quotes_from Fediverse::Collection::PUBLIC
 
@@ -116,7 +116,7 @@ RSpec.describe Fedipub::HasInteractionPolicy do
   context 'with a dynamic manual approval policy configured' do
     let(:test_class) do
       Class.new do
-        include Fedipub::HasInteractionPolicy
+        include Fedipub::Concerns::HasInteractionPolicy
 
         manually_approve_quotes_from ->(_obj) { Fediverse::Collection::PUBLIC }
 
@@ -140,7 +140,7 @@ RSpec.describe Fedipub::HasInteractionPolicy do
   context 'with both approval policies configured' do
     let(:test_class) do
       Class.new do
-        include Fedipub::HasInteractionPolicy
+        include Fedipub::Concerns::HasInteractionPolicy
 
         automatically_approve_quotes_from ->(obj) { [obj.fedipub_actor.followers_url, obj.fedipub_actor.followings_url] }
         manually_approve_quotes_from Fediverse::Collection::PUBLIC

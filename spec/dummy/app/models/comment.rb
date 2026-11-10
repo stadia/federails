@@ -1,7 +1,7 @@
 class Comment < ApplicationRecord
   include Fedipub::DataEntity
   include FederatedAndSoftDeletable
-  include Fedipub::HasInteractionPolicy
+  include Fedipub::Concerns::HasInteractionPolicy
 
   acts_as_fedipub_data handles:                 'Note',
                        actor_entity_method:     :user,
