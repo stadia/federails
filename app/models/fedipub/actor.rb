@@ -13,7 +13,7 @@ module Fedipub
     class TombstonedError < StandardError; end
 
     include Fedipub::HasUuid
-    include Fedipub::HandlesDeleteRequests
+    include Fedipub::Concerns::HandlesDeleteRequests
     include Fedipub::Concerns::Likeable
     include Fedipub::Concerns::Announceable
     include Fedipub::Concerns::ApplicationActor

@@ -99,7 +99,7 @@ module Fedipub
     class TombstonedError < StandardError; end
 
     extend ActiveSupport::Concern
-    include Fedipub::HandlesDeleteRequests
+    include Fedipub::Concerns::HandlesDeleteRequests
     include Fedipub::Concerns::Likeable
     include Fedipub::Concerns::Announceable
 
