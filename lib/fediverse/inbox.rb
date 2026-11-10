@@ -1,5 +1,12 @@
 require 'fediverse/request'
 
+require 'fedipub/activity_handlers/accept_follow_handler'
+require 'fedipub/activity_handlers/delete_handler'
+require 'fedipub/activity_handlers/follow_handler'
+require 'fedipub/activity_handlers/quote_request_handler'
+require 'fedipub/activity_handlers/undo_delete_handler'
+require 'fedipub/activity_handlers/undo_follow_handler'
+
 module Fediverse
   class Inbox
     @@handlers = {} # rubocop:todo Style/ClassVars
@@ -58,11 +65,11 @@ module Fediverse
       end
     end
 
-    register_handler 'Follow', '*', Fedipub::FollowHandler, :perform
-    register_handler 'Accept', 'Follow', Fedipub::AcceptFollowHandler, :perform
-    register_handler 'Undo', 'Follow', Fedipub::UndoFollowHandler, :perform
-    register_handler 'Delete', '*', Fedipub::DeleteHandler, :perform
-    register_handler 'Undo', 'Delete', Fedipub::UndoDeleteHandler, :perform
-    register_handler 'QuoteRequest', '*', Fedipub::QuoteRequestHandler, :perform
+    register_handler 'Follow', '*', Fedipub::ActivityHandlers::FollowHandler, :perform
+    register_handler 'Accept', 'Follow', Fedipub::ActivityHandlers::AcceptFollowHandler, :perform
+    register_handler 'Undo', 'Follow', Fedipub::ActivityHandlers::UndoFollowHandler, :perform
+    register_handler 'Delete', '*', Fedipub::ActivityHandlers::DeleteHandler, :perform
+    register_handler 'Undo', 'Delete', Fedipub::ActivityHandlers::UndoDeleteHandler, :perform
+    register_handler 'QuoteRequest', '*', Fedipub::ActivityHandlers::QuoteRequestHandler, :perform
   end
 end

@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe Fedipub::FollowHandler do
+RSpec.describe Fedipub::ActivityHandlers::FollowHandler do
   let(:local_actor) { FactoryBot.create(:user).fedipub_actor }
   let(:distant_actor) { FactoryBot.create :distant_actor }
 

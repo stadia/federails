@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe Fedipub::QuoteRequestHandler do
+RSpec.describe Fedipub::ActivityHandlers::QuoteRequestHandler do
   context 'with a valid incoming QuoteRequest activity' do
     # Bob wants to quote Alice's comment
     let(:alice) { FactoryBot.create :user }
