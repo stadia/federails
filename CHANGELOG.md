@@ -43,6 +43,8 @@ Breaking changes should be prefixed by `[**BREAKING**]` (without the quotes), to
 
 - [**BREAKING**] Renamed Fedipub::Server and Fedipub::Client namespaces to Fedipub::Rails::Server  
   and Fedipub::Rails::Client. Copied view files may need moving to `rails` subfolders to match.
+- [**BREAKING**] Moved some concerns from the `Fedipub` namespace to `Fedipub::Concerns`. If
+  you include any directly, you may need to update your code to add the extra namespace.
 
 ### Maintenance
 
