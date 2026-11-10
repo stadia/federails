@@ -11,6 +11,7 @@ require 'fedipub/utils/json_request'
 require 'fedipub/utils/response_codes'
 
 require 'fedipub/concerns/announceable'
+require 'fedipub/concerns/likeable'
 
 require 'fediverse'
 

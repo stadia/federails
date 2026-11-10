@@ -100,7 +100,7 @@ module Fedipub
 
     extend ActiveSupport::Concern
     include Fedipub::HandlesDeleteRequests
-    include Fedipub::Likeable
+    include Fedipub::Concerns::Likeable
     include Fedipub::Concerns::Announceable
 
     # Class methods automatically included in the concern.

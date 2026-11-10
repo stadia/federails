@@ -14,7 +14,7 @@ module Fedipub
 
     include Fedipub::HasUuid
     include Fedipub::HandlesDeleteRequests
-    include Fedipub::Likeable
+    include Fedipub::Concerns::Likeable
     include Fedipub::Concerns::Announceable
     include Fedipub::ApplicationActor
 
