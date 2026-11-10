@@ -16,7 +16,7 @@ module Fedipub
     include Fedipub::HandlesDeleteRequests
     include Fedipub::Concerns::Likeable
     include Fedipub::Concerns::Announceable
-    include Fedipub::ApplicationActor
+    include Fedipub::Concerns::ApplicationActor
 
     validates :federated_url, presence: { unless: -> { entity || application_actor? } }, uniqueness: { unless: :local? }
     validates :username, presence: { unless: :local? }
