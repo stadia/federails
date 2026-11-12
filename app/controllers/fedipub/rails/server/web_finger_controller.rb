@@ -14,7 +14,7 @@ module Fedipub
             @actor = Fedipub::Actor.find_by_federation_url!(resource) # rubocop:disable Rails/DynamicFindBy
           when /^acct:.+/
             @actor = Fedipub::Actor.find_local_by_username(username)
-            raise Fedipub::Actor::TombstonedError if @actor&.tombstoned?
+            raise Fedipub::Errors::TombstonedError if @actor&.tombstoned?
           end
           raise ActiveRecord::RecordNotFound if @actor.nil?
 

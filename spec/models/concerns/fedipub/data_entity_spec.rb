@@ -42,7 +42,7 @@ module Fedipub
         it 'raises an error' do
           entity.update! deleted_at: Time.current
 
-          expect { Fixtures::Classes::FakeArticleDataModel.find_untombstoned_by! id: entity.id }.to raise_error Fedipub::DataEntity::TombstonedError
+          expect { Fixtures::Classes::FakeArticleDataModel.find_untombstoned_by! id: entity.id }.to raise_error Fedipub::Errors::TombstonedError
         end
       end
 

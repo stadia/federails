@@ -10,8 +10,6 @@ module Fedipub
   # See also:
   #  - https://www.w3.org/TR/activitypub/#actor-objects
   class Actor < ApplicationRecord # rubocop:disable Metrics/ClassLength
-    class TombstonedError < StandardError; end
-
     include Fedipub::HasUuid
     include Fedipub::Concerns::HandlesDeleteRequests
     include Fedipub::Concerns::Likeable
@@ -206,7 +204,7 @@ module Fedipub
 
       def find_by_federation_url!(federated_url)
         find_by_federation_url(federated_url).tap do |actor|
-          raise Fedipub::Actor::TombstonedError if actor.tombstoned?
+          raise Fedipub::Errors::TombstonedError if actor.tombstoned?
           raise ActiveRecord::RecordNotFound if actor.nil?
         end
       end

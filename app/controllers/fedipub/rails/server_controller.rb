@@ -10,9 +10,7 @@ module Fedipub
       helper Fedipub::Rails::ServerHelper
 
       rescue_from ActiveRecord::RecordNotFound, with: :error_not_found
-      rescue_from Fedipub::Actor::TombstonedError,
-                  Fedipub::DataEntity::TombstonedError,
-                  with: :error_gone
+      rescue_from Fedipub::Errors::TombstonedError, with: :error_gone
 
       def self.require_signature?
         false
@@ -22,7 +20,7 @@ module Fedipub
 
       def verify_request_signature!
         Fediverse::Signature.verify!(request: request, require_signature: ServerController.require_signature?)
-      rescue Fediverse::Signature::BadSignature
+      rescue Fedipub::Errors::BadSignature
         head :unauthorized
       end
 

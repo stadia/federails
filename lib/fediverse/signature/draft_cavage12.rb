@@ -22,18 +22,18 @@ module Fediverse
 
           # Have we got what we need?
           components = signature_components(request)
-          raise Fediverse::Signature::BadSignature, 'Malformed signature' unless components['signature'] && components['headers']
+          raise Fedipub::Errors::BadSignature, 'Malformed signature' unless components['signature'] && components['headers']
 
           # Find the sender
           sender = find_sender_by_key_id(components['keyId'])
-          raise Fediverse::Signature::BadSignature, "Couldn't find sender" unless sender
+          raise Fedipub::Errors::BadSignature, "Couldn't find sender" unless sender
 
           # Build the expected payload
           comparison_string = signature_payload(request: request, headers: components['headers'])
 
           # Verify the payload against the signature
           result = do_verification(components['signature'], sender, comparison_string)
-          raise Fediverse::Signature::BadSignature unless result
+          raise Fedipub::Errors::BadSignature unless result
 
           result
         end

@@ -190,7 +190,7 @@ module Fedipub
         configuration = Fedipub.data_entity_configuration(self)
         entity = find_by!(**params)
 
-        raise Fedipub::DataEntity::TombstonedError if configuration[:soft_deleted_method] && entity.send(configuration[:soft_deleted_method])
+        raise Fedipub::Errors::TombstonedError if configuration[:soft_deleted_method] && entity.send(configuration[:soft_deleted_method])
 
         entity
       end

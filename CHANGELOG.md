@@ -45,6 +45,8 @@ Breaking changes should be prefixed by `[**BREAKING**]` (without the quotes), to
   and Fedipub::Rails::Client. Copied view files may need moving to `rails` subfolders to match.
 - [**BREAKING**] Moved some concerns from the `Fedipub` namespace to `Fedipub::Concerns`. If
   you include any directly, you may need to update your code to add the extra namespace.
+- [**BREAKING**] Moved all error classes into a new `Fedipub:Errors` namespace. If you catch any
+  in your own code, you may need to update the names.
 
 ### Maintenance
 

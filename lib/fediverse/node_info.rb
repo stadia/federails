@@ -1,14 +1,11 @@
 module Fediverse
   class NodeInfo
-    class NotFoundError < StandardError; end
-    class NoActivityPubError < StandardError; end
-
     class << self
       def fetch(domain)
         url = nodeinfo_url(domain)
 
         hash = Fedipub::Utils::JsonRequest.get_json url
-        raise NoActivityPubError, "#{domain} does not handle activitypub protocol" unless hash['protocols'].include? 'activitypub'
+        raise Fedipub::Errors::NoActivityPubError, "#{domain} does not handle activitypub protocol" unless hash['protocols'].include? 'activitypub'
 
         {
           domain:           domain,

@@ -29,12 +29,12 @@ module Fediverse
           # Verify the signature
           Linzer.verify!(request) do |key_id|
             sender = Fedipub::Actor.find_or_create_by_federation_url(key_id.split('#', 2).first)
-            raise Fediverse::Signature::BadSignature if sender.nil?
+            raise Fedipub::Errors::BadSignature if sender.nil?
 
             linzer_public_key(sender)
           end
         rescue Linzer::Error
-          raise Fediverse::Signature::BadSignature
+          raise Fedipub::Errors::BadSignature
         end
 
         private

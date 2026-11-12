@@ -61,19 +61,19 @@ RSpec.describe Fediverse::Signature::Rfc9421 do
 
     it 'throws signature error if sender could not be found' do
       allow(Fedipub::Actor).to receive(:find_or_create_by_federation_url).and_return(nil)
-      expect { described_class.verify!(request: signed_request) }.to raise_error(Fediverse::Signature::BadSignature)
+      expect { described_class.verify!(request: signed_request) }.to raise_error(Fedipub::Errors::BadSignature)
     end
 
     it 'throws signature error if signature is bad' do
       bad_request = signed_request
       bad_request.headers['Signature'] = 'sig1=::'
-      expect { described_class.verify!(request: signed_request) }.to raise_error(Fediverse::Signature::BadSignature)
+      expect { described_class.verify!(request: signed_request) }.to raise_error(Fedipub::Errors::BadSignature)
     end
 
     it 'throws signature error if input is wrong' do
       bad_request = signed_request
       bad_request.headers['Signature-Input'] = "sig1=(\"@method\");created=#{Time.now.utc.to_i}"
-      expect { described_class.verify!(request: signed_request) }.to raise_error(Fediverse::Signature::BadSignature)
+      expect { described_class.verify!(request: signed_request) }.to raise_error(Fedipub::Errors::BadSignature)
     end
   end
 

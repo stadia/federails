@@ -27,11 +27,11 @@ RSpec.describe Fediverse::Signature do
     end
 
     it 'short-circuits draft-cavage-12 if Rfc9421 throws a bad signature error' do # rubocop:todo RSpec/ExampleLength
-      allow(Fediverse::Signature::Rfc9421).to receive(:verify!).and_raise(Fediverse::Signature::BadSignature)
+      allow(Fediverse::Signature::Rfc9421).to receive(:verify!).and_raise(Fedipub::Errors::BadSignature)
       allow(Fediverse::Signature::DraftCavage12).to receive(:verify!).and_return true
       begin
         described_class.verify!(request: request, require_signature: true)
-      rescue Fediverse::Signature::BadSignature
+      rescue Fedipub::Errors::BadSignature
         nil
       end
       expect(Fediverse::Signature::DraftCavage12).not_to have_received(:verify!)
@@ -47,7 +47,7 @@ RSpec.describe Fediverse::Signature do
     it 'throws error if neither signature is present and if signatures are required' do
       allow(Fediverse::Signature::Rfc9421).to receive(:verify!).and_return false
       allow(Fediverse::Signature::DraftCavage12).to receive(:verify!).and_return false
-      expect { described_class.verify!(request: request, require_signature: true) }.to raise_error(Fediverse::Signature::BadSignature)
+      expect { described_class.verify!(request: request, require_signature: true) }.to raise_error(Fedipub::Errors::BadSignature)
     end
 
     it 'passes if RFC9421 passes' do

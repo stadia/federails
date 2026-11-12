@@ -47,7 +47,7 @@ module Fediverse
 
       it 'raises unhandled response error' do
         VCR.use_cassette 'fediverse/request/get_actor_200' do
-          expect { described_class.fetch(url) }.to raise_error(Errors::NotACollection)
+          expect { described_class.fetch(url) }.to raise_error(Fedipub::Errors::NotACollection)
         end
       end
     end
@@ -57,7 +57,7 @@ module Fediverse
 
       it 'raises unhandled response error' do
         VCR.use_cassette 'fediverse/collection/get_followers_404' do
-          expect { described_class.fetch(url) }.to raise_error(Fedipub::Utils::JsonRequest::UnhandledResponseStatus)
+          expect { described_class.fetch(url) }.to raise_error(Fedipub::Errors::UnhandledResponseStatus)
         end
       end
     end
