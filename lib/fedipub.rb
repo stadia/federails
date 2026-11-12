@@ -13,13 +13,15 @@ require 'fedipub/utils/response_codes'
 
 require 'fedipub/concerns/announceable'
 require 'fedipub/concerns/application_actor'
-require 'fedipub/concerns/generic_actor_entity'
 require 'fedipub/concerns/handles_delete_requests'
 require 'fedipub/concerns/has_interaction_policy'
 require 'fedipub/concerns/likeable'
 require 'fedipub/concerns/quote_request'
 
 require 'fediverse'
+
+require 'fedipub/concerns/generic_actor_entity'
+require 'fedipub/concerns/generic_data_entity'
 
 # rubocop:disable Style/ClassVars
 
