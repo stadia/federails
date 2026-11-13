@@ -192,7 +192,7 @@ class Note < ApplicationRecord
   
   acts_as_fedipub_data
 
-  on_fedipub_delete_requested -> { ::Rails.logger.info { 'Deletion requested' } }
+  on_fedipub_delete_requested -> { Fedipub.logger.info { 'Deletion requested' } }
 end
 ```
 

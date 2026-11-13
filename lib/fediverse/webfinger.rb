@@ -124,15 +124,15 @@ module Fediverse
       def get_json(url, params = {})
         Fedipub::Utils::JsonRequest.get_json(url, params: params, headers: { accept: 'application/json' })
       rescue Fedipub::Errors::UnhandledResponseStatus => e
-        ::Rails.logger.debug { e.message }
+        Fedipub.logger.debug { e.message }
 
         raise ActiveRecord::RecordNotFound
       rescue Faraday::ConnectionFailed
-        ::Rails.logger.debug { "Failed to reach server for GET #{url}" }
+        Fedipub.logger.debug { "Failed to reach server for GET #{url}" }
 
         raise ActiveRecord::RecordNotFound
       rescue JSON::ParserError
-        ::Rails.logger.debug { "Invalid JSON response for GET #{url}" }
+        Fedipub.logger.debug { "Invalid JSON response for GET #{url}" }
 
         raise ActiveRecord::RecordNotFound
       end

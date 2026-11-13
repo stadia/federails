@@ -152,7 +152,7 @@ module Fedipub
     # @raise [ActiveRecord::RecordNotFound] when distant data was not found
     def sync!
       if local?
-        ::Rails.logger.info 'Ignored attempt to sync a local actor'
+        Fedipub.logger.info 'Ignored attempt to sync a local actor'
         return false
       end
 
