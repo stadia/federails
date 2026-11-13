@@ -47,6 +47,8 @@ Breaking changes should be prefixed by `[**BREAKING**]` (without the quotes), to
   you include any directly, you may need to update your code to add the extra namespace.
 - [**BREAKING**] Moved all error classes into a new `Fedipub:Errors` namespace. If you catch any
   in your own code, you may need to update the names.
+- Decoupled logging via new `Fedipub.logger` method. Logs to stdout by default in non-Rails usage,
+  and in Rails apps automatically delegates to `Rails.logger`.
 
 ### Maintenance
 
