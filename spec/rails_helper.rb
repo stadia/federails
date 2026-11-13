@@ -89,8 +89,4 @@ RSpec.configure do |config|
   config.before(:suite) do
     FactoryBot.create :user_known
   end
-
-  config.after(:suite) do
-    DatabaseCleaner.clean_with(:truncation)
-  end
 end
