@@ -3,9 +3,8 @@ require 'rails_helper'
 RSpec.describe 'Fedipub::Rails::Server::ApprovalStamps' do
   describe 'GET /federation/approval_stamps/:id' do
     it 'returns not found with bad UUID' do
-      expect do
-        get "/federation/approval_stamps/#{SecureRandom.uuid}", headers: { accept: 'application/activity+json' }
-      end.to raise_error(ActiveRecord::RecordNotFound)
+      get "/federation/approval_stamps/#{SecureRandom.uuid}", headers: { accept: 'application/activity+json' }
+      expect(response).to have_http_status :not_found
     end
 
     describe 'with a valid quoted object' do
