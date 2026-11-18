@@ -30,6 +30,8 @@ Breaking changes should be prefixed by `[**BREAKING**]` (without the quotes), to
 
 ## [Unreleased]
 
+## [0.11.0] 2026-11-18
+
 ### Added
 
 - Enable quoting of posts created by Fedipub apps (FEP-044f)
