@@ -10,9 +10,7 @@ RSpec.describe Fedipub::Client::ActorPolicy, type: :policy do
     it 'returns all the actors' do
       FactoryBot.create_list :user, 2
       FactoryBot.create :distant_actor
-
-      # Plus the one created in the "before :suite" in rails helper
-      expect(scope.count).to eq 4
+      expect(scope.count).to eq 3
     end
   end
 

@@ -6,9 +6,7 @@ RSpec.describe Fedipub::Server::ActorPolicy, type: :policy do
 
   permissions '.scope' do
     it 'returns all the users' do
-      FactoryBot.create :user
-
-      # Plus the one created in the "before :suite" in rails helper
+      FactoryBot.create_list :user, 2
       expect(scope.count).to eq 2
     end
   end

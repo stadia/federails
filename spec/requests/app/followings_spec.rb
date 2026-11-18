@@ -14,7 +14,7 @@ require 'rails_helper'
 
 # rubocop:disable-next RSpec/MultipleMemoizedHelpers
 RSpec.describe '/followings', type: :request do
-  let(:signed_in_user) { User.find_by email: 'user@example.com' }
+  let(:signed_in_user) { FactoryBot.create :user }
   let(:target_actor) { FactoryBot.create(:user).fedipub_actor }
   let(:following) { FactoryBot.create :following, actor: signed_in_user.fedipub_actor, target_actor: target_actor }
   let(:incoming_following) { FactoryBot.create :following, actor: target_actor, target_actor: signed_in_user.fedipub_actor }
