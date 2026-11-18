@@ -15,6 +15,7 @@ module JSON
               'xsd'                       => TermDefinition.new('xsd', id: 'http://www.w3.org/2001/XMLSchema#', simple: true, prefix: true),
             })
       end
+      alias_preloaded('http://purl.archive.org/miscellany', 'https://purl.archive.org/miscellany')
     end
   end
 end

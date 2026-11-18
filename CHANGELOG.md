@@ -49,6 +49,7 @@ Breaking changes should be prefixed by `[**BREAKING**]` (without the quotes), to
   in your own code, you may need to update the names.
 - Decoupled logging via new `Fedipub.logger` method. Logs to stdout by default in non-Rails usage,
   and in Rails apps automatically delegates to `Rails.logger`.
+- Ensure preloaded vocabularies work with both HTTP and HTTPS URLs.
 
 ### Fixed
 
