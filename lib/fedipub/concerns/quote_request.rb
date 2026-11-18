@@ -11,7 +11,7 @@ module Fedipub
 
       def accept_quote_request! # rubocop:disable Metrics/MethodLength
         # Create approval stamp
-        stamp = Fedipub::ApprovalStamp.create(
+        stamp = Fedipub::ApprovalStamp.create!(
           approval_type:          'QuoteAuthorization',
           fedipub_actor:          entity.fedipub_actor,
           interaction_target:     entity,
