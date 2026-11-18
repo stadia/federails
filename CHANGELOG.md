@@ -50,6 +50,10 @@ Breaking changes should be prefixed by `[**BREAKING**]` (without the quotes), to
 - Decoupled logging via new `Fedipub.logger` method. Logs to stdout by default in non-Rails usage,
   and in Rails apps automatically delegates to `Rails.logger`.
 
+### Fixed
+
+- Require `json` gem v2 because of context parsing error when using v3.
+
 ### Maintenance
 
 - Refactored FEP-844e feature list
