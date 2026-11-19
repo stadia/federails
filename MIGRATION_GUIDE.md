@@ -16,6 +16,19 @@ desired one, do these steps (in the order you see fit)
   ```
 - Follow directions of the migration guide, for every version intermediate version 
 
+## From 0.10.0 to 0.11.0
+
+First of all, read the **[general upgrade steps](#general-steps)**
+
+- There are new migrations, so don't forget to _install_ them
+
+This release has a few naming changes, so you may need to update some code if you've used the affected classes.
+
+1. If you've copied client view files to your app, move them to a `rails` subfolder, as namespaces have changed.
+2. If you have included any concerns in your models, you may need to update their namespace to `Fedipub::Concerns`.
+3. Errors have moved to a `Fedipub:Errors` namespace. If you catch any in your own code, you may need to update the names.
+4. Calls to `Fedipub::Utils::Context.generate(additional: [...])` should be changed to `Fedipub::Utils::Context.new.merge!([...]).data`.
+
 ## From 0.9.0 to 0.10.0
 
 Update the gem (no migration, no changes on views, ect...).
