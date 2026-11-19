@@ -17,4 +17,4 @@ json.id publishable.federated_url
 json.actor publishable.fedipub_actor.federated_url
 json.to [Fediverse::Collection::PUBLIC]
 json.cc [publishable.fedipub_actor.followers_url]
-json.interactionPolicy interaction_policy if interaction_policy
+json.merge! interaction_policy if interaction_policy

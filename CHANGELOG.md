@@ -30,7 +30,13 @@ Breaking changes should be prefixed by `[**BREAKING**]` (without the quotes), to
 
 ## [Unreleased]
 
-## [0.11.0] 2026-11-18
+## [0.11.1] 2026-11-19
+
+### Fixed
+
+- Fix incorrect `interactionPolicy` structure in JSON responses
+
+## [0.11.0] 2026-11-19
 
 ### Added
 
