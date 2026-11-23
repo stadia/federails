@@ -19,7 +19,7 @@ module Fedipub
       private
 
       def verify_request_signature!
-        Fediverse::Signature.verify!(request: request, require_signature: ServerController.require_signature?)
+        Fediverse::Signature.verify!(request: request, require_signature: ServerController.require_signature?) unless @actor&.application_actor?
       rescue Fedipub::Errors::BadSignature
         head :unauthorized
       end

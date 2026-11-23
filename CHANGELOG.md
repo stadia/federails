@@ -30,6 +30,10 @@ Breaking changes should be prefixed by `[**BREAKING**]` (without the quotes), to
 
 ## [Unreleased]
 
+### Fixed
+
+- Don't verify signatures for application actor requests (avoids infinite request loop)
+
 ## [0.11.1] 2026-11-19
 
 ### Fixed

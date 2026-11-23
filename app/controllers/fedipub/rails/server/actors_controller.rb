@@ -4,7 +4,7 @@ module Fedipub
       class ActorsController < Fedipub::Rails::ServerController
         include Fedipub::Rails::Server::RenderCollections
 
-        before_action :set_actor, only: [:show, :followers, :following]
+        prepend_before_action :set_actor, only: [:show, :followers, :following]
 
         # GET /federation/actors/1
         # GET /federation/actors/1.json
