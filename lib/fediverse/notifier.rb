@@ -47,7 +47,7 @@ module Fediverse
         rescue ActiveRecord::RecordNotFound, ActiveRecord::RecordInvalid
           nil
         end
-      rescue Errors::NotACollection
+      rescue Fedipub::Errors::NotACollection, Fedipub::Errors::UnhandledResponseStatus
         []
       end
 
