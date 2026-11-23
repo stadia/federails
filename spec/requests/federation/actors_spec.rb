@@ -172,6 +172,11 @@ RSpec.describe '/federation/actors', type: :request do
       expect(response.parsed_body['id']).to match(%r{http://localhost/federation/actors/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}})
     end
 
+    it 'includes a profile url' do
+      get fedipub.server_actor_url(Fedipub::Actor.application_actor), headers: { accept: Mime[:activitypub] }
+      expect(response.parsed_body['url']).to eq response.parsed_body['id']
+    end
+
     it 'has an inbox' do
       get fedipub.server_actor_url(Fedipub::Actor.application_actor), headers: { accept: Mime[:activitypub] }
       expect(response.parsed_body['inbox']).to be_present

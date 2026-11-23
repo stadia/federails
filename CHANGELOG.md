@@ -32,6 +32,7 @@ Breaking changes should be prefixed by `[**BREAKING**]` (without the quotes), to
 
 ### Fixed
 
+- Include a valid profile URL for application actor
 - Don't verify signatures for application actor requests (avoids infinite request loop)
 - Fix incorrect error handling in collection fetch
 

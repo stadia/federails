@@ -16,7 +16,7 @@ json.endpoints do
 end
 json.followers actor.followers_url
 json.following actor.followings_url
-json.url actor.profile_url
+json.url actor.application_actor? ? actor.federated_url : actor.profile_url
 if actor.public_key
   json.publicKey do
     json.id actor.key_id
