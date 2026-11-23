@@ -30,6 +30,8 @@ Breaking changes should be prefixed by `[**BREAKING**]` (without the quotes), to
 
 ## [Unreleased]
 
+## [0.11.2] 2026-11-23
+
 ### Fixed
 
 - Include a valid profile URL for application actor
