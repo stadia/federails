@@ -165,6 +165,14 @@ module Fedipub
         end
       end
 
+      it 'creates application actor' do
+        VCR.use_cassette 'actor/find_or_create_by_account_application_actor_get' do
+          expect do
+            described_class.find_or_create_by_account('@mastodon.social@mastodon.social')
+          end.to change(described_class, :count).by 1
+        end
+      end
+
       it 'does not create existing distant actor' do # rubocop:disable RSpec/ExampleLength
         VCR.use_cassette 'actor/find_or_create_by_account_get' do
           existing_distant_actor

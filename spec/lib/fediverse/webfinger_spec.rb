@@ -136,6 +136,13 @@ module Fediverse
           expect(described_class.remote_follow_url('mtancoigne', 'mamot.fr', actor_url: 'https://example.com')).to eq 'https://mamot.fr/authorize_interaction?uri=https%3A%2F%2Fexample.com'
         end
       end
+
+      it 'fetches application actors' do
+        VCR.use_cassette 'fediverse/webfinger/application_actor_200' do
+          url = described_class.webfinger('mastodon.social', 'mastodon.social')
+          expect(url).to eq 'https://mastodon.social/actor'
+        end
+      end
     end
 
     describe '#fetch_actor_url' do
