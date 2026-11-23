@@ -27,6 +27,12 @@ RSpec.describe '/federation/actors', type: :request do
       expect(response).to be_successful
     end
 
+    it 'always tries to verify signatures' do
+      allow(Fediverse::Signature).to receive(:verify!).and_call_original
+      get fedipub.server_actor_url(user.fedipub_actor), headers: { accept: Mime[:activitypub] }
+      expect(Fediverse::Signature).to have_received(:verify!).once
+    end
+
     it 'rejects badly-signed requests' do
       get fedipub.server_actor_url(user.fedipub_actor), headers: { accept: Mime[:activitypub], signature: 'poop' }
       expect(response).to have_http_status :unauthorized
@@ -186,11 +192,10 @@ RSpec.describe '/federation/actors', type: :request do
       expect(response.parsed_body['publicKey']['publicKeyPem']).to be_present
     end
 
-    it 'allows unsigned requests' do
-      pending 'implementation of configuration option for requiring signatures'
-      allow(Fedipub::Rails::ServerController).to receive(:require_signature?).and_return(true)
+    it 'does not verify signatures' do
+      allow(Fediverse::Signature).to receive(:verify!).and_call_original
       get fedipub.server_actor_url(Fedipub::Actor.application_actor), headers: { accept: Mime[:activitypub] }
-      expect(response).to be_successful
+      expect(Fediverse::Signature).not_to have_received(:verify!)
     end
 
     context 'when checking "implements" information (FEP-844e)' do
