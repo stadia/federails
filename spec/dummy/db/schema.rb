@@ -86,6 +86,15 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_03_000000) do
     t.index ["interaction_target_type", "interaction_target_id"], name: "index_fedipub_approval_stamps_on_interaction_target"
   end
 
+  create_table "fedipub_blocks", force: :cascade do |t|
+    t.integer "actor_id", null: false
+    t.integer "blocked_actor_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["actor_id"], name: "index_fedipub_blocks_on_actor_id"
+    t.index ["blocked_actor_id"], name: "index_fedipub_blocks_on_blocked_actor_id"
+  end
+
   create_table "fedipub_followings", force: :cascade do |t|
     t.integer "actor_id", null: false
     t.integer "target_actor_id", null: false
@@ -142,6 +151,9 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_03_000000) do
   add_foreign_key "comments", "posts"
   add_foreign_key "comments", "users"
   add_foreign_key "fedipub_activities", "fedipub_actors", column: "actor_id"
+  add_foreign_key "fedipub_approval_stamps", "fedipub_actors"
+  add_foreign_key "fedipub_blocks", "fedipub_actors", column: "actor_id"
+  add_foreign_key "fedipub_blocks", "fedipub_actors", column: "blocked_actor_id"
   add_foreign_key "fedipub_followings", "fedipub_actors", column: "actor_id"
   add_foreign_key "fedipub_followings", "fedipub_actors", column: "target_actor_id"
   add_foreign_key "posts", "fedipub_actors"
