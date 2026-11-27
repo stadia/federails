@@ -14,6 +14,7 @@ require 'fedipub/utils/response_codes'
 
 require 'fedipub/concerns/announceable'
 require 'fedipub/concerns/application_actor'
+require 'fedipub/concerns/blocker'
 require 'fedipub/concerns/handles_delete_requests'
 require 'fedipub/concerns/has_interaction_policy'
 require 'fedipub/concerns/likeable'

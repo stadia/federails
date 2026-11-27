@@ -15,6 +15,7 @@ module Fedipub
     include Fedipub::Concerns::Likeable
     include Fedipub::Concerns::Announceable
     include Fedipub::Concerns::ApplicationActor
+    include Fedipub::Concerns::Blocker
 
     validates :federated_url, presence: { unless: -> { entity || application_actor? } }, uniqueness: { unless: :local? }
     validates :username, presence: { unless: :local? }
