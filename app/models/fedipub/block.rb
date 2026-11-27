@@ -1,10 +1,9 @@
 module Fedipub
   class Block < ApplicationRecord
-    belongs_to :actor, class_name: "Fedipub::Actor"
-    belongs_to :blocked_actor, class_name: "Fedipub::Actor", optional: true
+    belongs_to :actor, class_name: 'Fedipub::Actor'
+    belongs_to :blocked_actor, class_name: 'Fedipub::Actor'
 
-    validates :actor, presence: true
-    validate :actor_must_be_local, if: -> { actor.present? }
+    validate :actor_must_be_local, if: -> { actor.present? } # It always will be, but there's no point raising more errors if the actor isn't set
 
     private
 
