@@ -10,7 +10,7 @@ desired one, do these steps (in the order you see fit)
   ```sh
   bundle exec rake fedipub:install:migrations
   ```
-- Re-copy client views if you use them, and adapt them.
+- Re-copy client views if you use `fedipub-frontend`, and adapt them.
   ```sh
   rails generate fedipub:copy_client_views
   ```

@@ -70,8 +70,8 @@ module Fedipub
     # The route should lead to a page displaying the remote actor and a button to follow it.
     # Remote actor is specified in the `uri` query parameter.
     #
-    # Its value defaults to a route of the Fedipub client, so your application will break
-    # if you don't use the client routes and don't override this value.
+    # Its value defaults to a route from `fedipub-frontend`, so your application will not show
+    # remote follow links in Webfinger respones if you don't use that or don't override this value.
     #
     # @param value [String] Route method name as used in links
     # @example
