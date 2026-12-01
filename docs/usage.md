@@ -276,17 +276,3 @@ class Note < ApplicationRecord
 
 Note that the interaction policy you specify is advisory, it can't provide any guarantees of what other applications will do.
 Most Fediverse apps implement and respect this specification, but there's no *guarantee*.
-
-## Using the Fedipub client
-
-Fedipub comes with a client, enabled by default, that provides basic views to display and interact with Fedipub data,
-accessible on `/app` by default (changeable with the configuration option `client_routes_path`)
-
-If it's a good starting point, it might be disabled once you made your own integration by setting `client_routes_path`
-to a `nil` value.
-
-If you want to override the client's views, copy them in your application:
-
-```sh
-rails generate fedipub:copy_client_views
-```
