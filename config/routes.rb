@@ -8,32 +8,6 @@ Fedipub::Engine.routes.draw do
     end
   end
 
-  if Fedipub.configuration.client_routes_path
-    scope Fedipub.configuration.client_routes_path, module: 'rails/client', as: :client do
-      resources :activities, only: [:index] do
-        collection do
-          get :feed, to: 'activities#feed'
-        end
-      end
-      resources :actors, only: [:index, :show] do
-        collection do
-          get :lookup, to: 'actors#lookup'
-        end
-        resources :activities, only: [:index]
-      end
-      get :feed, to: 'activities#feed'
-      resources :followings, only: [:new, :create, :destroy] do
-        collection do
-          post :follow, to: 'followings#follow'
-        end
-
-        member do
-          put :accept, to: 'followings#accept'
-        end
-      end
-    end
-  end
-
   scope Fedipub.configuration.server_routes_path, module: 'rails/server', as: :server, defaults: { format: :activitypub } do
     resources :actors, only: [:show] do
       member do
