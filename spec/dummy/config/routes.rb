@@ -7,5 +7,5 @@ Rails.application.routes.draw do
 
   mount Fedipub::Engine => '/'
 
-  get '/', to: 'home#home'
+  get '/', to: 'home#home', as: :home
 end
