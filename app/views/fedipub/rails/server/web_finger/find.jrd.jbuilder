@@ -25,8 +25,10 @@ if @actor.profile_url
              href: @actor.profile_url
 end
 
-# Remote following
-links.push rel:      'http://ostatus.org/schema/1.0/subscribe',
-           template: "#{remote_follow_url}?uri={uri}"
+if (url = remote_follow_url)
+  # Remote following
+  links.push rel:      'http://ostatus.org/schema/1.0/subscribe',
+             template: "#{url}?uri={uri}"
+end
 
 json.links links

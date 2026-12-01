@@ -10,6 +10,9 @@ module Fedipub
         else
           ::Rails.application.routes.url_helpers.send(method_name)
         end
+      rescue NoMethodError
+        Fedipub.logger.warn "Invalid remote follow url method: `#{method_name}`"
+        nil
       end
     end
   end
