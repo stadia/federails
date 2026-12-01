@@ -52,9 +52,7 @@ module Fedipub
         :nodeinfo_metadata,
         :app_layout,
         :server_routes_path,
-        :client_routes_path,
         :remote_follow_url_method,
-        :base_client_controller,
         :remote_entities_cache_duration,
         :job_queue,
       ].each { |key| Configuration.send :"#{key}=", config[key] if config.key?(key) }

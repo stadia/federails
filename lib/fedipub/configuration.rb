@@ -51,14 +51,6 @@ module Fedipub
     mattr_accessor :server_routes_path
     @@server_routes_path = :federation
 
-    # Route path for the webapp URLs (to "Fedipub::Client::*" controllers)
-    mattr_accessor :client_routes_path
-    @@client_routes_path = :app
-
-    # Default controller to use as base for client controllers
-    mattr_accessor :base_client_controller
-    @@base_client_controller = 'ActionController::Base'
-
     # @!method self.remote_follow_url_method
     #
     # Route method for remote-following requests
