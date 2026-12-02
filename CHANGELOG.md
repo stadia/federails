@@ -37,6 +37,12 @@ Breaking changes should be prefixed by `[**BREAKING**]` (without the quotes), to
   or received from a remote server, as does `Activity#feed_for`. If you're building feeds another way, you'll need to filter 
   out blocked and blocking actors yourself.
 
+### Changed
+
+- [**BREAKING**] Fedipub::Rails::Client and related code has been removed, and moved to a new gem, 
+  [fedipub-frontend](https://gitlab.com/fedipub/fedipub-frontend). See the migration guide for instructions on 
+  what you will need to change if you're using it.
+
 ### Fixed
 
 - Process incoming `QuoteRequest` activities received in inboxes: their payload has string keys, so the actor was never found
