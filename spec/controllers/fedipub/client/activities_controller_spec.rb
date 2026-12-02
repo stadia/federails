@@ -21,7 +21,7 @@ RSpec.describe Fedipub::Rails::Client::ActivitiesController, type: :controller d
   end
 
   describe 'GET #feed' do
-    let(:user) { User.find_by(email: 'user@example.com') }
+    let(:user) { FactoryBot.create :user }
 
     before { sign_in user }
 

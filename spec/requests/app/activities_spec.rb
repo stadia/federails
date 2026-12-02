@@ -13,7 +13,7 @@ require 'rails_helper'
 # sticking to rails and rspec-rails APIs to keep things simple and stable.
 
 RSpec.describe '/app/activities', type: :request do
-  let(:signed_in_user) { User.find_by email: 'user@example.com' }
+  let(:signed_in_user) { FactoryBot.create :user }
 
   describe 'GET /index' do
     it 'renders a successful response' do

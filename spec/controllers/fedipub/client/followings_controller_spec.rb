@@ -4,7 +4,7 @@ RSpec.describe Fedipub::Rails::Client::FollowingsController, type: :controller d
   routes { Fedipub::Engine.routes }
   render_views
 
-  let(:user) { User.find_by(email: 'user@example.com') }
+  let(:user) { FactoryBot.create :user }
   let(:target_actor) { FactoryBot.create(:user).fedipub_actor }
 
   before do
