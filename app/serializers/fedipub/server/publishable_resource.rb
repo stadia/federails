@@ -6,11 +6,7 @@ module Fedipub
       attribute :@context do |publishable|
         next unless params.fetch(:context, true)
 
-        data = publishable_data(publishable)
-        activity_streams = 'https://www.w3.org/ns/activitystreams'
-        additional = Array(data.delete(:@context)).flatten.compact.uniq
-        additional.reject! { |entry| entry == activity_streams }
-        additional = additional.presence
+        additional = [interaction_policy(publishable)&.delete(:@context), publishable_data(publishable).delete(:@context)]
         Fedipub::SerializerSupport.json_ld_context(additional: additional)
       end
 
@@ -25,6 +21,10 @@ module Fedipub
         [publishable.fedipub_actor.followers_url]
       end
 
+      attribute :interactionPolicy do |publishable|
+        interaction_policy(publishable)&.tap { |policy| policy.delete(:@context) }
+      end
+
       # publishable_data is symbolized by normalize_activitypub_hash while Alba
       # attributes come back string-keyed; merging the two as-is would keep both
       # variants and emit duplicate JSON keys (e.g. "@context" twice). Strict
@@ -32,6 +32,11 @@ module Fedipub
       # Alba side before merging.
       def serializable_hash
         publishable_data(object).merge(super.deep_symbolize_keys)
+      end
+
+      def interaction_policy(publishable)
+        policy = publishable.try(:interaction_policy)
+        normalize_activitypub_hash(policy) if policy
       end
 
       def publishable_data(publishable)

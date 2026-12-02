@@ -29,9 +29,10 @@ module Fedipub
       #   - https://www.w3.org/TR/activitystreams-vocabulary/#dfn-note
       def self.to_federation(entity, content:, name: nil, custom: {}, to: nil, cc: nil)
         # Merge default and custom contexts
-        context = Utils::Context.generate(additional: custom.delete('@context'))
+        context = Utils::Context.new
+        context.merge! custom.delete('@context')
         # Merge in standard Note fields
-        custom.merge '@context'     => context,
+        custom.merge '@context'     => context.data,
                      'id'           => entity.federated_url,
                      'type'         => 'Note',
                      'name'         => name,

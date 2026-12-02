@@ -9,6 +9,7 @@ module Fedipub
         :federated_url,
         :username,
         :inbox_url,
+        :shared_inbox_url,
         :outbox_url,
         :followers_url,
         :followings_url,

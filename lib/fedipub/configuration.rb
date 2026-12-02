@@ -57,18 +57,6 @@ module Fedipub
     mattr_accessor :app_layout
     @@app_layout = nil
 
-    # Logger used by Fedipub internals.
-    # Applications can inject their own logger, for example `Rails.logger`.
-    mattr_writer :logger
-    @@logger = nil
-
-    #: () -> Logger
-    def self.logger
-      @@logger ||= Logger.new($stderr).tap do |logger|
-        logger.progname = 'fedipub'
-      end
-    end
-
     # Route path for the federation URLs (to "Fedipub::Server::*" controllers)
     mattr_accessor :server_routes_path
     @@server_routes_path = :federation

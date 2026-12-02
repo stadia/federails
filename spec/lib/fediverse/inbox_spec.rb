@@ -54,6 +54,10 @@ module Fediverse
         expect(handlers['Block']['*'].keys).to include(Fediverse::Inbox::BlockHandler)
       end
 
+      it 'registered a handler for "QuoteRequest" activities' do
+        expect(handlers['QuoteRequest']['*'].keys).to include(Fedipub::ActivityHandlers::QuoteRequestHandler)
+      end
+
       it 'registers a built-in handler for Undo Block activities' do
         expect(handlers['Undo']['Block'].keys).to include(Fediverse::Inbox::BlockHandler)
       end

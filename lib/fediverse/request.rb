@@ -24,7 +24,7 @@ module Fediverse
       def get(id)
         json = Fedipub::Utils::JsonRequest.get_json(id)
         compact_json_ld(json)
-      rescue JSON::ParserError, Fedipub::Utils::JsonRequest::UnhandledResponseStatus => e
+      rescue JSON::ParserError, Fedipub::Errors::UnhandledResponseStatus => e
         Fedipub.logger.warn { "Failed to dereference #{id}: #{e.message}" }
         nil
       end

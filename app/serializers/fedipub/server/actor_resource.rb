@@ -4,12 +4,6 @@ module Fedipub
   module Server
     class ActorResource < BaseResource
       FEP_844E_CONTEXT = 'https://w3id.org/fep/844e'.freeze
-      IMPLEMENTS = [
-        'https://www.w3.org/TR/activitypub/',
-        'https://datatracker.ietf.org/doc/html/rfc9421',
-        'https://datatracker.ietf.org/doc/html/draft-cavage-http-signatures-12',
-        FEP_844E_CONTEXT,
-      ].freeze
       # Discovery specs, only implemented when the discovery routes are enabled
       DISCOVERY_IMPLEMENTS = [
         'https://w3id.org/fep/2677', # NodeInfo
@@ -68,9 +62,9 @@ module Fedipub
       attribute :implements do |actor|
         next unless actor.application_actor?
 
-        implements = IMPLEMENTS
-        implements += DISCOVERY_IMPLEMENTS if Fedipub::Configuration.enable_discovery
-        implements.map { |url| { 'href' => url } }
+        features = Fedipub::FEATURES
+        features = features.except(*DISCOVERY_IMPLEMENTS) unless Fedipub::Configuration.enable_discovery
+        features.map { |href, name| { 'href' => href, 'name' => name } }
       end
 
       attribute :generator do |actor|

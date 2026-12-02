@@ -40,15 +40,8 @@ Fedipub.configure do |config|
 end
 ```
 
-Object-like dependencies such as the logger should be configured in the initializer rather than YAML:
-
-```rb
-Fedipub.configure do |config|
-  config.logger = Rails.logger
-end
-```
-
-If no logger is injected, Fedipub falls back to Ruby's standard `Logger`.
+Fedipub logs through `Fedipub.logger`. In Rails apps it automatically delegates to `Rails.logger`; outside Rails it logs to
+stdout. To use another logger, set `Fedipub.logger = my_logger`.
 
 For now, refer to [the source code](https://gitlab.com/fedipub/fedipub/-/blob/main/lib/fedipub/configuration.rb) 
 for the full list of options.
@@ -144,7 +137,7 @@ end
 
 This _GET_ route _should_ render a page allowing to follow the actor passed as `uri` parameter.
 
-In the client (`app/controllers/fedipub/client/followings_controller.rb#new`), we use a page that allows signed-in
+In the client (`app/controllers/fedipub/rails/client/followings_controller.rb#new`), we use a page that allows signed-in
 actor to find another actor and follow it. In the Fedipub client implementation, we fetch the actor, save it locally
 and redirect to a page that displays it, with the "Follow" button, but you can do whatever you want, as long as the user
 has ability to follow the actor in the end.
@@ -227,7 +220,7 @@ class Note < ApplicationRecord
   
   acts_as_fedipub_data
 
-  on_fedipub_delete_requested -> { logger.info { 'Deletion requested' } }
+  on_fedipub_delete_requested -> { Fedipub.logger.info { 'Deletion requested' } }
 end
 ```
 
@@ -277,6 +270,40 @@ class Note < ApplicationRecord
   end
 end
 ```
+
+### Quote posts
+
+Fedipub supports consent-respecting quote posts using the [FEP-044f standard](https://codeberg.org/fediverse/fep/src/branch/main/fep/044f/fep-044f.md).
+
+If you have a Fedipub::DataEntity, you can enable quoting of that object by including the Fedipub::HasInteraction concern. Quoting objects is disallowed 
+unless you specify a policy using `manually_approve_quotes_from` and `automatically_approve_quotes_from`.
+
+```ruby
+class Note < ApplicationRecord
+  include Fedipub::DataEntity
+  include Fedipub::HasInteractionPolicy
+
+  acts_as_fedipub_data handles: 'Note' # etc
+
+  # Set manual and automatic approval lists either statically ...
+  manually_approve_quotes_from Fedipub::Collection::PUBLIC
+  # ... or dynamically based on whatever conditions or objects you want - in this case, people 
+  # who follow or are followed by the actor
+  automatically_approve_quotes_from ->(obj) { [obj.fedipub_actor.followers_url, obj.fedipub_actor.followings_url] }
+  
+  # Implement on_new_quote_request in your object to react to requests
+  # In future, this will only be activities requiring manual approval, 
+  # but for now it's everything.
+  def on_new_quote_request(activity)
+    # you can accept...
+    activity.accept_quote_request!
+    # ... or reject
+    activity.reject_quote_request!
+  end
+```
+
+Note that the interaction policy you specify is advisory, it can't provide any guarantees of what other applications will do.
+Most Fediverse apps implement and respect this specification, but there's no *guarantee*.
 
 ## Using the Fedipub client
 

@@ -25,10 +25,10 @@ module Fediverse
         let(:fake_entity) { FakeEntity.new('some_url') }
         let(:fake_activity) { FakeActivity.new(id: 1, actor: local_actor, to: [distant_target_actor.federated_url], action: 'Create', entity: fake_entity) }
 
-        it 'calls post_to_inbox for each recipient' do
+        it 'calls post_to_inbox for each recipient, preferring shared inbox' do
           allow(described_class).to receive(:post_to_inbox).and_return(instance_double(Faraday::Response, status: 200, body: ''))
           described_class.post_to_inboxes(fake_activity)
-          expect(described_class).to have_received(:post_to_inbox).with(hash_including(inbox_url: distant_target_actor.inbox_url)).once
+          expect(described_class).to have_received(:post_to_inbox).with(hash_including(inbox_url: distant_target_actor.shared_inbox_url)).once
         end
       end
 
@@ -40,12 +40,46 @@ module Fediverse
           FactoryBot.create :following, actor: distant_target_actor, target_actor: local_actor
         end
 
-        it 'calls post_to_inbox for each recipient' do
+        it 'calls post_to_inbox for each recipient, preferring shared inboxes' do
           VCR.use_cassette('fediverse/notifier/get_collection_200') do
             allow(described_class).to receive(:post_to_inbox).and_return(instance_double(Faraday::Response, status: 200, body: ''))
             described_class.post_to_inboxes(fake_activity)
             expect(described_class).to have_received(:post_to_inbox).with(hash_including(inbox_url: 'https://3dp.chat/inbox')).once
           end
+        end
+      end
+
+      context 'when notifying multiple actors on different servers' do
+        let(:fake_entity) { FakeEntity.new('some_url') }
+        let(:actors) do
+          [
+            # First two are on the same server
+            FactoryBot.create(:distant_actor),
+            FactoryBot.create(:distant_actor),
+            # Same server but no shared inbox url
+            FactoryBot.create(:distant_actor, shared_inbox_url: nil, inbox_url: 'https://example.com/actor/1/inbox'),
+            # Different server
+            FactoryBot.create(:distant_actor, server: 'elsewhere.com', shared_inbox_url: 'https://elsewhere.com/inbox'),
+          ]
+        end
+        let(:fake_activity) { FakeActivity.new(id: 1, actor: local_actor, to: actors.map(&:federated_url), action: 'Create', entity: fake_entity) }
+
+        it 'delivers to shared inbox for first and second actor' do
+          expect(described_class.send(:inboxes_for, fake_activity)).to include('https://example.com/inbox')
+        end
+
+        it 'delivers directly to actor without shared inbox' do
+          expect(described_class.send(:inboxes_for, fake_activity)).to include('https://example.com/actor/1/inbox')
+        end
+
+        it 'delivers to shared inbox for actor on different server' do
+          expect(described_class.send(:inboxes_for, fake_activity)).to include('https://elsewhere.com/inbox')
+        end
+
+        it 'calls post_to_inbox once per distinct inbox' do
+          allow(described_class).to receive(:post_to_inbox).and_return(instance_double(Faraday::Response, status: 200, body: ''))
+          described_class.post_to_inboxes(fake_activity)
+          expect(described_class).to have_received(:post_to_inbox).exactly(3).times
         end
       end
 
@@ -82,8 +116,8 @@ module Fediverse
       end
 
       context 'when using bto, bcc, and audience addressing' do
-        let(:bto_actor) { FactoryBot.create :distant_actor }
-        let(:bcc_actor) { FactoryBot.create :distant_actor }
+        let(:bto_actor) { FactoryBot.create :distant_actor, shared_inbox_url: nil }
+        let(:bcc_actor) { FactoryBot.create :distant_actor, shared_inbox_url: nil }
         let(:fake_entity) { FakeEntity.new('some_url') }
         let(:fake_activity) do
           FakeActivity.new(
@@ -157,7 +191,7 @@ module Fediverse
 
       it 'returns an empty list when fetching a collection returns an unhandled status' do
         allow(Collection).to receive(:fetch).and_raise(
-          Fedipub::Utils::JsonRequest::UnhandledResponseStatus,
+          Fedipub::Errors::UnhandledResponseStatus,
           'Unhandled status code 500 for GET https://example.com/collection'
         )
 

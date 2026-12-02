@@ -82,6 +82,9 @@ module Fedipub::Engine::GeneratedUrlHelpersModule
   def server_actor_url(*args); end
 
   sig { params(args: T.untyped).returns(String) }
+  def server_approval_stamp_url(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
   def server_published_url(*args); end
 
   sig { params(args: T.untyped).returns(String) }

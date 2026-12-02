@@ -4,7 +4,7 @@ require 'webmock/rspec'
 RSpec.describe Fedipub::Utils::JsonRequest do
   describe 'UnhandledResponseStatus' do
     it 'has no status when none was supplied' do
-      expect(described_class::UnhandledResponseStatus.new('Missing collection').status).to be_nil
+      expect(Fedipub::Errors::UnhandledResponseStatus.new('Missing collection').status).to be_nil
     end
   end
 
@@ -12,7 +12,7 @@ RSpec.describe Fedipub::Utils::JsonRequest do
     context 'when status code is unexpected' do
       it 'raises an error' do
         VCR.use_cassette 'fediverse/request/get_404' do
-          expect { described_class.get_json('http://example.com/something.json') }.to raise_error(described_class::UnhandledResponseStatus) { |error| expect(error.status).to eq 404 }
+          expect { described_class.get_json('http://example.com/something.json') }.to raise_error(Fedipub::Errors::UnhandledResponseStatus) { |error| expect(error.status).to eq 404 }
         end
       end
     end

@@ -38,7 +38,7 @@ module Fediverse
         return false unless actor.updated_at < Fedipub::Configuration.remote_entities_cache_duration.ago
 
         refreshed = actor.sync!
-        raise Fediverse::Signature::BadSignature, "Signer #{actor.federated_url} is gone" if !refreshed && actor.tombstoned?
+        raise Fedipub::Errors::BadSignature, "Signer #{actor.federated_url} is gone" if !refreshed && actor.tombstoned?
 
         check_signature(actor, signature_value, to_verify)
       end

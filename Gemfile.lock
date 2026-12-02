@@ -1,10 +1,11 @@
 PATH
   remote: .
   specs:
-    fedipub (0.10.0)
+    fedipub (0.11.0)
       alba (~> 4.0)
       faraday
       faraday-follow_redirects
+      json (~> 2.0)
       json-ld (>= 3.2.0)
       json-ld-preloaded (>= 3.2.0)
       linzer (~> 0.8)

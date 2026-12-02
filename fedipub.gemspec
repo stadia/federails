@@ -23,6 +23,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'alba', '~> 4.0'
   spec.add_dependency 'faraday'
   spec.add_dependency 'faraday-follow_redirects'
+  spec.add_dependency 'json', '~> 2.0' # Pinned to v2 because of json-ld error on v3: https://github.com/ruby-rdf/json-ld/issues/68
   spec.add_dependency 'json-ld', '>= 3.2.0'
   spec.add_dependency 'json-ld-preloaded', '>= 3.2.0'
   spec.add_dependency 'linzer', '~> 0.8'

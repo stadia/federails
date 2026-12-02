@@ -27,11 +27,11 @@ RSpec.describe Fediverse::Signature do
     end
 
     it 'short-circuits draft-cavage-12 if Rfc9421 throws a bad signature error' do
-      allow(Fediverse::Signature::Rfc9421).to receive(:verify!).and_raise(Fediverse::Signature::BadSignature)
+      allow(Fediverse::Signature::Rfc9421).to receive(:verify!).and_raise(Fedipub::Errors::BadSignature)
       allow(Fediverse::Signature::DraftCavage12).to receive(:verify!).and_return true
       begin
         described_class.verify!(request: request, require_signature: true)
-      rescue Fediverse::Signature::BadSignature
+      rescue Fedipub::Errors::BadSignature
         nil
       end
       expect(Fediverse::Signature::DraftCavage12).not_to have_received(:verify!)
@@ -47,7 +47,7 @@ RSpec.describe Fediverse::Signature do
     it 'throws error if neither signature is present and if signatures are required' do
       allow(Fediverse::Signature::Rfc9421).to receive(:verify!).and_return false
       allow(Fediverse::Signature::DraftCavage12).to receive(:verify!).and_return false
-      expect { described_class.verify!(request: request, require_signature: true) }.to raise_error(Fediverse::Signature::BadSignature)
+      expect { described_class.verify!(request: request, require_signature: true) }.to raise_error(Fedipub::Errors::BadSignature)
     end
 
     it 'passes if RFC9421 passes' do
@@ -92,18 +92,18 @@ RSpec.describe Fediverse::Signature do
     end
 
     it 'rejects a missing key id' do
-      expect { described_class.find_sender(nil) }.to raise_error(Fediverse::Signature::BadSignature)
+      expect { described_class.find_sender(nil) }.to raise_error(Fedipub::Errors::BadSignature)
     end
 
     it 'rejects actors without a public key' do
       allow(Fedipub::Actor).to receive(:find_or_create_by_federation_url).and_return(FactoryBot.create(:distant_actor))
-      expect { described_class.find_sender('https://example.com/actor#main-key') }.to raise_error(Fediverse::Signature::BadSignature, /no public key/)
+      expect { described_class.find_sender('https://example.com/actor#main-key') }.to raise_error(Fedipub::Errors::BadSignature, /no public key/)
     end
 
     [Faraday::TimeoutError, Faraday::SSLError, ActiveRecord::RecordNotFound, JSON::ParserError, URI::InvalidURIError].each do |error|
       it "converts #{error} into a bad signature" do
         allow(Fedipub::Actor).to receive(:find_or_create_by_federation_url).and_raise(error)
-        expect { described_class.find_sender('https://example.com/actor#main-key') }.to raise_error(Fediverse::Signature::BadSignature, /#{error}/)
+        expect { described_class.find_sender('https://example.com/actor#main-key') }.to raise_error(Fedipub::Errors::BadSignature, /#{error}/)
       end
     end
   end
@@ -131,14 +131,14 @@ RSpec.describe Fediverse::Signature do
     it 'reports a gone signer instead of retrying its unchanged key' do
       allow(Fediverse::Webfinger).to receive(:fetch_actor_url).with(remote.federated_url).and_raise(Fediverse::Webfinger::GoneError)
 
-      expect { described_class.refresh_stale_sender!(remote) }.to raise_error(Fediverse::Signature::BadSignature, /Signer .* is gone/)
+      expect { described_class.refresh_stale_sender!(remote) }.to raise_error(Fedipub::Errors::BadSignature, /Signer .* is gone/)
       expect(remote.reload).to be_tombstoned
       expect(remote.updated_at).to be > 1.minute.ago
     end
 
     it 'converts refresh failures into bad signatures and still bumps the timestamp' do
       allow(remote).to receive(:sync!).and_raise(Faraday::TimeoutError)
-      expect { described_class.refresh_stale_sender!(remote) }.to raise_error(Fediverse::Signature::BadSignature, /Unable to refresh/)
+      expect { described_class.refresh_stale_sender!(remote) }.to raise_error(Fedipub::Errors::BadSignature, /Unable to refresh/)
       expect(remote.reload.updated_at).to be > 1.minute.ago
     end
   end

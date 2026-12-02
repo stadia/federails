@@ -42,7 +42,7 @@ module Fedipub
         it 'raises an error' do
           entity.update! deleted_at: Time.current
 
-          expect { Fixtures::Classes::FakeArticleDataModel.find_untombstoned_by! id: entity.id }.to raise_error Fedipub::DataEntity::TombstonedError
+          expect { Fixtures::Classes::FakeArticleDataModel.find_untombstoned_by! id: entity.id }.to raise_error Fedipub::Errors::TombstonedError
         end
       end
 
@@ -146,8 +146,8 @@ module Fedipub
       it 'successfully defines an Inbox hook for incoming Create activities' do
         allow(Fixtures::Classes::FakeDataModel).to receive(:handle_incoming_fediverse_data)
 
-        Fediverse::Inbox.dispatch_request 'type' => 'Create', 'object' => { 'type' => 'TestThing' }
-        Fediverse::Inbox.dispatch_request 'type' => 'Create', 'object' => { 'type' => 'OtherThing' }
+        Fediverse::Inbox.dispatch_request({ 'type' => 'Create', 'object' => { 'type' => 'TestThing' } })
+        Fediverse::Inbox.dispatch_request({ 'type' => 'Create', 'object' => { 'type' => 'OtherThing' } })
 
         expect(Fixtures::Classes::FakeDataModel).to have_received(:handle_incoming_fediverse_data).once
       end
@@ -155,8 +155,8 @@ module Fedipub
       it 'successfully defines an Inbox hook for incoming Update activities' do
         allow(Fixtures::Classes::FakeDataModel).to receive(:handle_incoming_fediverse_data)
 
-        Fediverse::Inbox.dispatch_request 'type' => 'Update', 'actor' => 'https://example.com/actor', 'object' => { 'id' => 'https://example.com/object', 'type' => 'TestThing' }
-        Fediverse::Inbox.dispatch_request 'type' => 'Update', 'actor' => 'https://example.com/actor', 'object' => { 'id' => 'https://example.com/other', 'type' => 'OtherThing' }
+        Fediverse::Inbox.dispatch_request({ 'type' => 'Update', 'actor' => 'https://example.com/actor', 'object' => { 'id' => 'https://example.com/object', 'type' => 'TestThing' } })
+        Fediverse::Inbox.dispatch_request({ 'type' => 'Update', 'actor' => 'https://example.com/actor', 'object' => { 'id' => 'https://example.com/other', 'type' => 'OtherThing' } })
 
         expect(Fixtures::Classes::FakeDataModel).to have_received(:handle_incoming_fediverse_data).once
       end
@@ -182,7 +182,7 @@ module Fedipub
       it 'passes the social activity actor to registered callback methods' do
         klass = Class.new do
           include ActiveSupport::Callbacks
-          include Fedipub::HandlesSocialActivities
+          include Fedipub::Concerns::HandlesSocialActivities
 
           attr_reader :received_actor
 

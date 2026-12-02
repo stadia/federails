@@ -216,7 +216,7 @@ module Fediverse
 
         it 'passes follow_activity to keyword-capable callbacks' do
           modern_host_class = Class.new do
-            extend Fedipub::ActorEntity::ClassMethods
+            extend Fedipub::Concerns::GenericActorEntity::ClassMethods
 
             after_followed :accept_follow
 
@@ -232,7 +232,7 @@ module Fediverse
 
         it 'falls back to the legacy one-argument callback shape' do
           legacy_host_class = Class.new do
-            extend Fedipub::ActorEntity::ClassMethods
+            extend Fedipub::Concerns::GenericActorEntity::ClassMethods
 
             after_followed :accept_follow
 
@@ -248,7 +248,7 @@ module Fediverse
 
         it 'returns without raising when after_followed is not configured' do
           host_class = Class.new do
-            extend Fedipub::ActorEntity::ClassMethods
+            extend Fedipub::Concerns::GenericActorEntity::ClassMethods
           end
 
           expect do
@@ -258,7 +258,7 @@ module Fediverse
 
         it 'raises NoMethodError when the configured callback is not defined on the instance' do
           host_class = Class.new do
-            extend Fedipub::ActorEntity::ClassMethods
+            extend Fedipub::Concerns::GenericActorEntity::ClassMethods
 
             after_followed :missing_callback
           end
