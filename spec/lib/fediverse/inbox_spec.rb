@@ -19,7 +19,7 @@ module Fediverse
       end
 
       it 'registered a handler for "Reject" activities on "Follow" object' do
-        expect(handlers['Reject']['Follow'].keys).to include(Fediverse::Inbox::FollowHandler)
+        expect(handlers['Reject']['Follow'].keys).to include(Fedipub::ActivityHandlers::RejectFollowHandler)
       end
 
       it 'registered a handler for "Undo" activities on "Follow" object' do

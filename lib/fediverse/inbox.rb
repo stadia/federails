@@ -10,6 +10,7 @@ require 'fedipub/activity_handlers/accept_follow_handler'
 require 'fedipub/activity_handlers/delete_handler'
 require 'fedipub/activity_handlers/follow_handler'
 require 'fedipub/activity_handlers/quote_request_handler'
+require 'fedipub/activity_handlers/reject_follow_handler'
 require 'fedipub/activity_handlers/undo_delete_handler'
 require 'fedipub/activity_handlers/undo_follow_handler'
 
@@ -51,7 +52,7 @@ module Fediverse
         dispatched_at = Time.current
 
         if payload['type'] == 'Delete'
-          result = DeleteHandler.dispatch_delete_request(payload)
+          result = Fedipub::ActivityHandlers::DeleteHandler.perform(payload)
           record_processed_activity(payload, dispatched_at) if result
           return result
         end
@@ -236,6 +237,12 @@ module Fediverse
       end
     end
 
+    register_handler 'Follow', '*', Fedipub::ActivityHandlers::FollowHandler, :perform
+    register_handler 'Accept', 'Follow', Fedipub::ActivityHandlers::AcceptFollowHandler, :perform
+    register_handler 'Reject', 'Follow', Fedipub::ActivityHandlers::RejectFollowHandler, :perform
+    register_handler 'Undo', 'Follow', Fedipub::ActivityHandlers::UndoFollowHandler, :perform
+    register_handler 'Delete', '*', Fedipub::ActivityHandlers::DeleteHandler, :perform
+    register_handler 'Undo', 'Delete', Fedipub::ActivityHandlers::UndoDeleteHandler, :perform
     register_handler 'Like', '*', Fediverse::Inbox::LikeHandler, :handle_like
     register_handler 'Undo', 'Like', Fediverse::Inbox::LikeHandler, :handle_undo_like
     register_handler 'Announce', '*', Fediverse::Inbox::AnnounceHandler, :handle_announce
@@ -245,6 +252,3 @@ module Fediverse
     register_handler 'QuoteRequest', '*', Fedipub::ActivityHandlers::QuoteRequestHandler, :perform
   end
 end
-
-require 'fediverse/inbox/follow_handler'
-require 'fediverse/inbox/delete_handler'

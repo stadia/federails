@@ -87,7 +87,7 @@ RSpec/MultipleMemoizedHelpers:
 Sorbet/BlockMethodDefinition:
   Exclude:
     - 'app/models/concerns/fedipub/has_uuid.rb'
-    - 'spec/lib/fediverse/inbox/follow_handler_spec.rb'
+    - 'spec/lib/fedipub/activity_handlers/follow_handler_spec.rb'
     - 'spec/lib/fediverse/inbox_spec.rb'
     - 'spec/lib/fediverse/linked_data_signature_spec.rb'
     - 'spec/lib/fediverse/signature_verification_spec.rb'
