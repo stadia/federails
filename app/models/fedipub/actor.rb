@@ -12,7 +12,7 @@ module Fedipub
   #
   # See also:
   #  - https://www.w3.org/TR/activitypub/#actor-objects
-  class Actor < ApplicationRecord
+  class Actor < ApplicationRecord # rubocop:disable Metrics/ClassLength
     include Fedipub::HasUuid
     include Fedipub::Concerns::HandlesDeleteRequests
     include Fedipub::Concerns::Likeable

@@ -3,6 +3,9 @@
 module Fedipub
   module Utils
     class Context
+      # @rbs @urls: Array[String]
+      # @rbs @object: Hash[Symbol | String, untyped]
+
       def initialize
         @urls = ['https://www.w3.org/ns/activitystreams']
         @object = {}

@@ -10,10 +10,10 @@
 # Configuration parameters: AllowedMethods, AllowedPatterns, CountRepeatedAttributes, Max.
 Metrics/AbcSize:
   Exclude:
-    - 'app/controllers/concerns/fedipub/server/render_collections.rb'
-    - 'app/controllers/fedipub/client/followings_controller.rb'
-    - 'app/controllers/fedipub/server/activities_controller.rb'
-    - 'app/controllers/fedipub/server/web_finger_controller.rb'
+    - 'app/controllers/concerns/fedipub/rails/server/render_collections.rb'
+    - 'app/controllers/fedipub/rails/client/followings_controller.rb'
+    - 'app/controllers/fedipub/rails/server/activities_controller.rb'
+    - 'app/controllers/fedipub/rails/server/web_finger_controller.rb'
     - 'app/models/concerns/fedipub/actor_entity.rb'
     - 'app/models/fedipub/activity.rb'
     - 'app/models/fedipub/actor.rb'
@@ -23,6 +23,9 @@ Metrics/AbcSize:
     - 'lib/fediverse/notifier.rb'
     - 'lib/fediverse/signature.rb'
     - 'lib/fediverse/webfinger.rb'
+    - 'lib/fedipub/activity_handlers/quote_request_handler.rb'
+    - 'lib/fedipub/concerns/generic_actor_entity.rb'
+    - 'lib/fedipub/concerns/quote_request.rb'
 
 # Offense count: 5
 # Configuration parameters: CountComments, CountAsOne.
@@ -38,10 +41,10 @@ Metrics/CyclomaticComplexity:
 # Configuration parameters: CountComments, Max, CountAsOne, AllowedMethods, AllowedPatterns.
 Metrics/MethodLength:
   Exclude:
-    - 'app/controllers/fedipub/server/activities_controller.rb'
-    - 'app/controllers/fedipub/server/nodeinfo_controller.rb'
-    - 'app/controllers/fedipub/server/shared_inbox_controller.rb'
-    - 'app/controllers/fedipub/server/web_finger_controller.rb'
+    - 'app/controllers/fedipub/rails/server/activities_controller.rb'
+    - 'app/controllers/fedipub/rails/server/nodeinfo_controller.rb'
+    - 'app/controllers/fedipub/rails/server/shared_inbox_controller.rb'
+    - 'app/controllers/fedipub/rails/server/web_finger_controller.rb'
     - 'app/models/concerns/fedipub/actor_entity.rb'
     - 'app/models/concerns/fedipub/data_entity.rb'
     - 'app/models/fedipub/activity.rb'
@@ -51,6 +54,9 @@ Metrics/MethodLength:
     - 'lib/fediverse/notifier.rb'
     - 'lib/fediverse/signature.rb'
     - 'lib/fediverse/webfinger.rb'
+    - 'lib/fedipub/activity_handlers/quote_request_handler.rb'
+    - 'lib/fedipub/concerns/generic_actor_entity.rb'
+    - 'lib/fedipub/concerns/generic_data_entity.rb'
 
 # Offense count: 5
 # Configuration parameters: CountKeywordArgs, MaxOptionalParameters.
@@ -89,11 +95,13 @@ Sorbet/BlockMethodDefinition:
     - 'spec/requests/federation/inbox_signature_spec.rb'
     - 'spec/serializers/fedipub/server/activity_resource_spec.rb'
     - 'spec/serializers/fedipub/server/publishable_resource_spec.rb'
+    - 'lib/fedipub/concerns/has_interaction_policy.rb'
+    - 'spec/lib/fedipub/concerns/has_interaction_policy_spec.rb'
 
 # Offense count: 6
 Sorbet/ConstantsFromStrings:
   Exclude:
-    - 'app/controllers/fedipub/client_controller.rb'
+    - 'app/controllers/fedipub/rails/client_controller.rb'
     - 'app/models/fedipub/activity.rb'
     - 'lib/fedipub/utils/object.rb'
     - 'sorbet/tapioca/require.rb'
@@ -131,16 +139,16 @@ Style/RbsInline/RequireRbsInlineComment:
 # Offense count: 22
 Style/RbsInline/UntypedInstanceVariable:
   Exclude:
-    - 'app/controllers/concerns/fedipub/server/verify_signature.rb'
-    - 'app/controllers/fedipub/client/activities_controller.rb'
-    - 'app/controllers/fedipub/client/actors_controller.rb'
-    - 'app/controllers/fedipub/client/followings_controller.rb'
-    - 'app/controllers/fedipub/server/activities_controller.rb'
-    - 'app/controllers/fedipub/server/actors_controller.rb'
-    - 'app/controllers/fedipub/server/followings_controller.rb'
-    - 'app/controllers/fedipub/server/nodeinfo_controller.rb'
-    - 'app/controllers/fedipub/server/published_controller.rb'
-    - 'app/controllers/fedipub/server/web_finger_controller.rb'
+    - 'app/controllers/concerns/fedipub/rails/server/verify_signature.rb'
+    - 'app/controllers/fedipub/rails/client/activities_controller.rb'
+    - 'app/controllers/fedipub/rails/client/actors_controller.rb'
+    - 'app/controllers/fedipub/rails/client/followings_controller.rb'
+    - 'app/controllers/fedipub/rails/server/activities_controller.rb'
+    - 'app/controllers/fedipub/rails/server/actors_controller.rb'
+    - 'app/controllers/fedipub/rails/server/followings_controller.rb'
+    - 'app/controllers/fedipub/rails/server/nodeinfo_controller.rb'
+    - 'app/controllers/fedipub/rails/server/published_controller.rb'
+    - 'app/controllers/fedipub/rails/server/web_finger_controller.rb'
     - 'app/models/concerns/fedipub/actor_entity.rb'
     - 'app/serializers/fedipub/server/ordered_collection_resource.rb'
     - 'lib/fediverse/node_info.rb'

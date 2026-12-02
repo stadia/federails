@@ -12,6 +12,9 @@ module Fedipub
 
       # Class methods automatically included in the concern.
       module ClassMethods
+        # @rbs @after_followed: Symbol?
+        # @rbs @after_follow_accepted: Symbol?
+
         # Parameter kinds that can receive the `follow_activity` keyword argument.
         FOLLOW_ACTIVITY_KWARG_TYPES = [:keyreq, :key].freeze
         private_constant :FOLLOW_ACTIVITY_KWARG_TYPES

@@ -20,7 +20,7 @@ RSpec.describe Fedipub::Utils::Context do
                                                                              ])
   end
 
-  it 'merges multiple pieces of object data' do # rubocop:disable RSpec/ExampleLength
+  it 'merges multiple pieces of object data' do
     ctx = described_class.new
     ctx.merge!({ Hashtag: 'as:Hashtag' }) # rubocop:disable Performance/RedundantMerge
     ctx.merge!({ # rubocop:disable Performance/RedundantMerge

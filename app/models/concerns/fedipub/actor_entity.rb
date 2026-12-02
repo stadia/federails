@@ -52,6 +52,5 @@ module Fedipub
 
       Fedipub::Activity.create!(actor: fedipub_actor, action: 'Update', entity: fedipub_actor)
     end
-
   end
 end

@@ -42,7 +42,6 @@ RSpec.describe Fedipub::Rails::Server::ActorsController, type: :acceptance do
          followers:          { type: :string, description: 'URL to the followers list' },
          following:          { type: :string, description: 'URL to the followings list' },
          url:                { type: :string, required: false, description: 'URL to a human readable profile' },
-         endpoints:          { type: :object, required: false, description: 'Additional endpoints (e.g., sharedInbox)' },
          publicKey:          { type: :object, required: false, description: 'Public key used for signing messages', attributes: :public_key },
          liked:              { type: :string, required: false, description: 'URL to the liked collection' },
          featured:           { type: :string, required: false, description: 'URL to the featured collection' },

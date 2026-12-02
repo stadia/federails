@@ -133,7 +133,7 @@ RSpec.describe '/federation/actors', type: :request do
             '@id'   => 'toot:attributionDomains',
             '@type' => '@id',
           },
-          'toot'               => 'http://joinmastodon.org/ns#',
+          'toot'               => 'http://joinmastodon.org/ns#'
         )
       )
     end
