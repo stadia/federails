@@ -40,15 +40,8 @@ Fedipub.configure do |config|
 end
 ```
 
-Object-like dependencies such as the logger should be configured in the initializer rather than YAML:
-
-```rb
-Fedipub.configure do |config|
-  config.logger = Rails.logger
-end
-```
-
-If no logger is injected, Fedipub falls back to Ruby's standard `Logger`.
+Fedipub logs through `Fedipub.logger`. In Rails apps it automatically delegates to `Rails.logger`; outside Rails it logs to
+stdout. To use another logger, set `Fedipub.logger = my_logger`.
 
 For now, refer to [the source code](https://gitlab.com/fedipub/fedipub/-/blob/main/lib/fedipub/configuration.rb) 
 for the full list of options.

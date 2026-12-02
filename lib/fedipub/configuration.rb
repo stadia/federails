@@ -2,7 +2,6 @@
 # rbs_inline: enabled
 
 require 'active_support/core_ext/integer/time'
-require 'logger'
 
 module Fedipub
   # rubocop:disable Style/ClassVars
@@ -56,18 +55,6 @@ module Fedipub
     # Application layout
     mattr_accessor :app_layout
     @@app_layout = nil
-
-    # Logger used by Fedipub internals.
-    # Applications can inject their own logger, for example `::Rails.logger`.
-    mattr_writer :logger
-    @@logger = nil
-
-    #: () -> Logger
-    def self.logger
-      @@logger ||= ::Logger.new($stdout).tap do |logger|
-        logger.progname = 'fedipub'
-      end
-    end
 
     # Route path for the federation URLs (to "Fedipub::Rails::Server::*" controllers)
     mattr_accessor :server_routes_path

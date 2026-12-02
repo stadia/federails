@@ -32,6 +32,8 @@ Breaking changes should be prefixed by `[**BREAKING**]` (without the quotes), to
 
 ### Changed
 
+- [**BREAKING**] `Fedipub.logger` is GitLab's `Fedipub::Logger` singleton; `Fedipub::Configuration.logger` and
+  `config.logger` are removed. Set `Fedipub.logger = my_logger` instead
 - [**BREAKING**] Inbox activity handling lives in GitLab's `Fedipub::ActivityHandlers::*Handler` classes
   (`Follow`, `AcceptFollow`, `UndoFollow`, `Delete`, `UndoDelete`, plus this fork's `RejectFollow`, `Like`, `UndoLike`,
   `Announce`, `UndoAnnounce`, `Block` and `UndoBlock`) with a single `perform` method; the `Fediverse::Inbox::*Handler`

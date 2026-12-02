@@ -10,6 +10,7 @@ require 'fedipub/features'
 require 'fedipub/engine'
 require 'fedipub/configuration'
 require 'fedipub/errors'
+require 'fedipub/logger'
 require 'fedipub/utils/object'
 require 'fedipub/utils/json_request'
 require 'fedipub/utils/actor'
@@ -43,18 +44,6 @@ module Fedipub
     def configure(&)
       yield @@configuration
     end
-
-    # rubocop:disable Rails/Delegate
-    #: () -> Logger
-    def logger
-      Configuration.logger
-    end
-
-    #: (Logger?) -> void
-    def logger=(logger)
-      Configuration.logger = logger
-    end
-    # rubocop:enable Rails/Delegate
 
     #: (Symbol | String) -> void
     def config_from(name) # rubocop:disable Metrics/MethodLength
