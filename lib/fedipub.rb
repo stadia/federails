@@ -39,7 +39,7 @@ module Fedipub
       yield @@configuration
     end
 
-    delegate :config_from, to: :Configuration
+    delegate :config_from, to: Fedipub::Configuration
 
     # @return [Boolean] True if the given model is a possible actor
     #

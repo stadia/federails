@@ -10,11 +10,28 @@ desired one, do these steps (in the order you see fit)
   ```sh
   bundle exec rake fedipub:install:migrations
   ```
-- Re-copy client views if you use `fedipub-frontend`, and adapt them.
-  ```sh
-  rails generate fedipub:frontend:copy_views
-  ```
 - Follow directions of the migration guide, for every version intermediate version 
+
+## From 0.11.0 to 0.12.0
+
+If you're using `Fedipub::Rails::Client`, you'll need to change to using the `fedipub-frontend` gem. In your Gemfile:
+
+```
+gem "fedipub-frontend", "~> 0.12"
+```
+
+Then you'll need to add it to your routes alongside Fedipub, mounting it at the same path you had in your
+`client_routes_path` configuration.
+
+```
+mount Fedipub::Frontend::Engine => '/app'
+```
+
+Update the existing Fedipub client configuration options, either in your `fedipub.yml` or other config:
+
+* remove `client_routes_path`
+* rename `base_client_controller` to `frontend_base_controller`
+* rename `app_layout` to `frontend_layout`
 
 ## From 0.10.0 to 0.11.0
 
