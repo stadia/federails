@@ -12,7 +12,7 @@ desired one, do these steps (in the order you see fit)
   ```
 - Re-copy client views if you use `fedipub-frontend`, and adapt them.
   ```sh
-  rails generate fedipub:copy_client_views
+  rails generate fedipub:frontend:copy_views
   ```
 - Follow directions of the migration guide, for every version intermediate version 
 
