@@ -48,6 +48,8 @@ It _may_ work on other versions, but we won't provide support.
 
 Extensions add extra features to Fedipub:
 
+- [Fedipub Frontend](https://gitlab.com/fedipub/fedipub-frontend/)
+  > Quickstart controllers and views for Rails apps using Fedipub
 - [Fedipub Moderation](https://gitlab.com/fedipub/fedipub-moderation/)
   > A gem that provides trust & safety for Fedipub
 
