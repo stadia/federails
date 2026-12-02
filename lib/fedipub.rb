@@ -50,7 +50,6 @@ module Fedipub
         :enable_discovery,
         :open_registrations,
         :nodeinfo_metadata,
-        :app_layout,
         :server_routes_path,
         :remote_follow_url_method,
         :remote_entities_cache_duration,

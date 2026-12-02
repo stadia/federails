@@ -43,10 +43,6 @@ module Fedipub
       @@nodeinfo_metadata.is_a?(Proc) ? @@nodeinfo_metadata.call : @@nodeinfo_metadata
     end
 
-    # Application layout
-    mattr_accessor :app_layout
-    @@app_layout = nil
-
     # Route path for the federation URLs (to "Fedipub::Server::*" controllers)
     mattr_accessor :server_routes_path
     @@server_routes_path = :federation
