@@ -102,6 +102,29 @@ module Fedipub
     def self.register_data_type(klass, config = {})
       @@data_types[klass.name] = config.merge(class: klass)
     end
+
+    def self.config_from(name)
+      config = ::Rails.application.config_for name
+      file_keys.each { |key| send :"#{key}=", config[key] if config.key?(key) }
+    end
+
+    # List of key names to be loaded from fedipub.yml
+    def self.file_keys # rubocop:disable Metrics/MethodLength
+      [
+        :app_name,
+        :app_version,
+        :force_ssl,
+        :site_host,
+        :site_port,
+        :enable_discovery,
+        :open_registrations,
+        :nodeinfo_metadata,
+        :server_routes_path,
+        :remote_follow_url_method,
+        :remote_entities_cache_duration,
+        :job_queue,
+      ].freeze
+    end
   end
   # rubocop:enable Style/ClassVars
 end

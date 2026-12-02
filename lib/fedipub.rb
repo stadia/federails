@@ -39,23 +39,7 @@ module Fedipub
       yield @@configuration
     end
 
-    def config_from(name) # rubocop:disable Metrics/MethodLength
-      config = ::Rails.application.config_for name
-      [
-        :app_name,
-        :app_version,
-        :force_ssl,
-        :site_host,
-        :site_port,
-        :enable_discovery,
-        :open_registrations,
-        :nodeinfo_metadata,
-        :server_routes_path,
-        :remote_follow_url_method,
-        :remote_entities_cache_duration,
-        :job_queue,
-      ].each { |key| Configuration.send :"#{key}=", config[key] if config.key?(key) }
-    end
+    delegate :config_from, to: :Configuration
 
     # @return [Boolean] True if the given model is a possible actor
     #
