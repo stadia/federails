@@ -4,7 +4,7 @@ module Fixtures
     class FakeArticleDataModel < ApplicationRecord
       self.table_name = 'posts'
       include Fedipub::DataEntity
-      include Fedipub::HandlesDeleteRequests
+      include Fedipub::Concerns::HandlesDeleteRequests
 
       acts_as_fedipub_data handles:                 'CustomNote',
                            actor_entity_method:     :user,

@@ -33,7 +33,7 @@ RSpec.describe '/federation/actors', type: :request do
     end
 
     it 'rejects badly-signed requests when signatures are required' do
-      allow(Fedipub::ServerController).to receive(:require_signature?).and_return(true)
+      allow(Fedipub::Rails::ServerController).to receive(:require_signature?).and_return(true)
       get fedipub.server_actor_url(user.fedipub_actor), headers: { accept: Mime[:activitypub], signature: 'poop' }
       expect(response).to have_http_status :unauthorized
     end
@@ -44,13 +44,13 @@ RSpec.describe '/federation/actors', type: :request do
     end
 
     it 'serves requests whose signer cannot be fetched when signatures are optional' do
-      allow(Fediverse::Signature).to receive(:verify_sender!).and_raise(Fediverse::Signature::BadSignature, 'Unable to fetch signer')
+      allow(Fediverse::Signature).to receive(:verify_sender!).and_raise(Fedipub::Errors::BadSignature, 'Unable to fetch signer')
       get fedipub.server_actor_url(user.fedipub_actor), headers: { accept: Mime[:activitypub] }
       expect(response).to be_successful
     end
 
     it 'logs why a signature was rejected when signatures are required' do
-      allow(Fedipub::ServerController).to receive(:require_signature?).and_return(true)
+      allow(Fedipub::Rails::ServerController).to receive(:require_signature?).and_return(true)
       allow(Fedipub.logger).to receive(:warn)
       get fedipub.server_actor_url(user.fedipub_actor), headers: { accept: Mime[:activitypub], signature: 'poop' }
       expect(response).to have_http_status :unauthorized
@@ -78,14 +78,14 @@ RSpec.describe '/federation/actors', type: :request do
     end
 
     it 'rejects a badly-signed HEAD when signatures are required' do
-      allow(Fedipub::ServerController).to receive(:require_signature?).and_return(true)
+      allow(Fedipub::Rails::ServerController).to receive(:require_signature?).and_return(true)
       head fedipub.server_actor_url(user.fedipub_actor), headers: { accept: Mime[:activitypub], signature: 'poop' }
       expect(response).to have_http_status :unauthorized
     end
 
     [false, true].each do |legacy_signature|
       it "verifies a required #{legacy_signature ? 'draft-cavage-12' : 'RFC9421'} GET and stores its signer without a profile URL", :stub_remote do
-        allow(Fedipub::ServerController).to receive(:require_signature?).and_return(true)
+        allow(Fedipub::Rails::ServerController).to receive(:require_signature?).and_return(true)
         url = 'https://remote.example/instance'
         key = OpenSSL::PKey::RSA.new(2048)
         signer = FactoryBot.build :distant_actor, federated_url: url, private_key: key.to_pem
@@ -107,7 +107,7 @@ RSpec.describe '/federation/actors', type: :request do
     end
 
     it 'rejects unsigned requests when signatures are required' do
-      allow(Fedipub::ServerController).to receive(:require_signature?).and_return(true)
+      allow(Fedipub::Rails::ServerController).to receive(:require_signature?).and_return(true)
       get fedipub.server_actor_url(user.fedipub_actor), headers: { accept: Mime[:activitypub] }
       expect(response).to have_http_status :unauthorized
     end
@@ -128,13 +128,13 @@ RSpec.describe '/federation/actors', type: :request do
       get fedipub.server_actor_url(user.fedipub_actor), headers: { accept: Mime[:activitypub] }
       json = response.parsed_body
       expect(json['@context']).to include(
-        {
+        hash_including(
           'attributionDomains' => {
             '@id'   => 'toot:attributionDomains',
             '@type' => '@id',
           },
           'toot'               => 'http://joinmastodon.org/ns#',
-        }
+        )
       )
     end
 
@@ -200,13 +200,13 @@ RSpec.describe '/federation/actors', type: :request do
     end
 
     it 'rejects badly-signed requests when signatures are required' do
-      allow(Fedipub::ServerController).to receive(:require_signature?).and_return(true)
+      allow(Fedipub::Rails::ServerController).to receive(:require_signature?).and_return(true)
       get fedipub.followers_server_actor_url(user.fedipub_actor), headers: { accept: Mime[:activitypub], signature: 'poop' }
       expect(response).to have_http_status :unauthorized
     end
 
     it 'rejects unsigned requests when signatures are required' do
-      allow(Fedipub::ServerController).to receive(:require_signature?).and_return(true)
+      allow(Fedipub::Rails::ServerController).to receive(:require_signature?).and_return(true)
       get fedipub.followers_server_actor_url(user.fedipub_actor), headers: { accept: Mime[:activitypub] }
       expect(response).to have_http_status :unauthorized
     end
@@ -295,13 +295,13 @@ RSpec.describe '/federation/actors', type: :request do
     end
 
     it 'rejects badly-signed requests when signatures are required' do
-      allow(Fedipub::ServerController).to receive(:require_signature?).and_return(true)
+      allow(Fedipub::Rails::ServerController).to receive(:require_signature?).and_return(true)
       get fedipub.following_server_actor_url(user.fedipub_actor), headers: { accept: Mime[:activitypub], signature: 'poop' }
       expect(response).to have_http_status :unauthorized
     end
 
     it 'rejects unsigned requests when signatures are required' do
-      allow(Fedipub::ServerController).to receive(:require_signature?).and_return(true)
+      allow(Fedipub::Rails::ServerController).to receive(:require_signature?).and_return(true)
       get fedipub.following_server_actor_url(user.fedipub_actor), headers: { accept: Mime[:activitypub] }
       expect(response).to have_http_status :unauthorized
     end
@@ -404,6 +404,11 @@ RSpec.describe '/federation/actors', type: :request do
       expect(response.parsed_body['inbox']).to be_present
     end
 
+    it 'has a shared inbox' do
+      get fedipub.server_actor_url(Fedipub::Actor.application_actor), headers: { accept: Mime[:activitypub] }
+      expect(response.parsed_body.dig('endpoints', 'sharedInbox')).to eq Fedipub::Engine.routes.url_helpers.server_shared_inbox_url
+    end
+
     it 'has an outbox' do
       get fedipub.server_actor_url(Fedipub::Actor.application_actor), headers: { accept: Mime[:activitypub] }
       expect(response.parsed_body['outbox']).to be_present
@@ -415,13 +420,13 @@ RSpec.describe '/federation/actors', type: :request do
     end
 
     it 'allows unsigned requests' do
-      allow(Fedipub::ServerController).to receive(:require_signature?).and_return(true)
+      allow(Fedipub::Rails::ServerController).to receive(:require_signature?).and_return(true)
       get fedipub.server_actor_url(Fedipub::Actor.application_actor), headers: { accept: Mime[:activitypub] }
       expect(response).to be_successful
     end
 
     it 'still requires signatures for its collections' do
-      allow(Fedipub::ServerController).to receive(:require_signature?).and_return(true)
+      allow(Fedipub::Rails::ServerController).to receive(:require_signature?).and_return(true)
       get fedipub.followers_server_actor_url(Fedipub::Actor.application_actor), headers: { accept: Mime[:activitypub] }
       expect(response).to have_http_status :unauthorized
     end
@@ -448,6 +453,10 @@ RSpec.describe '/federation/actors', type: :request do
 
       it 'implements draft-cavage-12' do
         expect(implemented_hrefs).to include 'https://datatracker.ietf.org/doc/html/draft-cavage-http-signatures-12'
+      end
+
+      it 'implements FEP-044f (consent-respecting quote posts)' do
+        expect(implemented_hrefs).to include('https://w3id.org/fep/044f')
       end
 
       it 'implements FEP-844e (capability discovery)' do

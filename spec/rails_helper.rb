@@ -86,16 +86,4 @@ RSpec.configure do |config|
   # arbitrary gems may also be filtered via:
   # config.filter_gems_from_backtrace("gem name")
 
-  config.before(:suite) do
-    FactoryBot.create :user_known
-  end
-
-  config.after(:suite) do
-    DatabaseCleaner.clean_with(:truncation)
-  end
-end
-
-VCR.configure do |config|
-  config.cassette_library_dir = 'spec/fixtures/vcr_cassettes'
-  config.hook_into :faraday, :webmock
 end

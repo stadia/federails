@@ -21,18 +21,6 @@ module Fedipub
         def_delegators :instance, :get_json, :get, :post
       end
 
-      # The response did not match the expected status, or a collection resource was missing.
-      class UnhandledResponseStatus < StandardError
-        # @return [Integer, nil] HTTP status, or nil when no response status was supplied (e.g. Collection)
-        #: Integer?
-        attr_reader :status
-
-        def initialize(message = nil, status: nil)
-          @status = status
-          super(message)
-        end
-      end
-
       # Makes a GET request and returns a +Hash+ from the parsed body
       #
       # @param url [String] Target URL
@@ -48,7 +36,7 @@ module Fedipub
       # @raise [JSON::ParserError] when the response body is not valid JSON
       def get_json(url, params: {}, headers: {}, expected_status: 200, from: nil)
         response = get url: url, params: params, headers: headers, from: from
-        raise UnhandledResponseStatus.new("Unhandled status code #{response.status} for GET #{url}", status: response.status) if expected_status && response.status != expected_status
+        raise Fedipub::Errors::UnhandledResponseStatus.new("Unhandled status code #{response.status} for GET #{url}", status: response.status) if expected_status && response.status != expected_status
 
         JSON.parse(response.body)
       end

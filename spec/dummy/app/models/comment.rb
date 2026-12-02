@@ -1,12 +1,15 @@
 class Comment < ApplicationRecord
   include Fedipub::DataEntity
   include FederatedAndSoftDeletable
+  include Fedipub::Concerns::HasInteractionPolicy
 
   acts_as_fedipub_data handles:                 'Note',
                        actor_entity_method:     :user,
                        should_federate_method:  :federate?,
                        soft_deleted_method:     :soft_deleted?,
                        soft_delete_date_method: :deleted_at?
+
+  automatically_approve_quotes_from Fediverse::Collection::PUBLIC
 
   validates :content, presence: true, allow_blank: false
   validates :post, presence: true, allow_blank: false, unless: :parent_id

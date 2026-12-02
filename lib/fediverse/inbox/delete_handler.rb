@@ -43,5 +43,5 @@ module Fediverse
   end
 end
 
-Fediverse::Inbox.register_handler 'Delete', '*', Fediverse::Inbox::DeleteHandler, :handle_delete_request
-Fediverse::Inbox.register_handler 'Undo', 'Delete', Fediverse::Inbox::DeleteHandler, :handle_undelete_request
+Fediverse::Inbox.register_handler 'Delete', '*', Fedipub::ActivityHandlers::DeleteHandler, :perform
+Fediverse::Inbox.register_handler 'Undo', 'Delete', Fedipub::ActivityHandlers::UndoDeleteHandler, :perform

@@ -6,6 +6,13 @@ require 'fediverse/inbox/like_handler'
 require 'fediverse/inbox/announce_handler'
 require 'fediverse/inbox/block_handler'
 
+require 'fedipub/activity_handlers/accept_follow_handler'
+require 'fedipub/activity_handlers/delete_handler'
+require 'fedipub/activity_handlers/follow_handler'
+require 'fedipub/activity_handlers/quote_request_handler'
+require 'fedipub/activity_handlers/undo_delete_handler'
+require 'fedipub/activity_handlers/undo_follow_handler'
+
 module Fediverse
   class Inbox
     @@handlers = {} # rubocop:todo Style/ClassVars
@@ -37,7 +44,8 @@ module Fediverse
       # @return [true] when the activity was successfully handled
       # @return [:duplicate] when the activity has already been processed
       # @return [false] when no handler matched or verification failed
-      def dispatch_request(payload)
+      # @param actor_id [String, nil] Actor route parameter, absent for shared inbox delivery
+      def dispatch_request(payload, actor_id: nil) # rubocop:disable Lint/UnusedMethodArgument
         return :duplicate if payload['id'].present? && Fedipub::Activity.exists?(federated_url: payload['id'])
 
         dispatched_at = Time.current
@@ -185,7 +193,7 @@ module Fediverse
       #: (String) -> bool
       def local_collection_url?(url)
         route = Fedipub::Utils::Host.local_route(url)
-        route.present? && route[:controller] == 'fedipub/server/actors' && route[:action] == 'followers'
+        route.present? && route[:controller] == 'fedipub/rails/server/actors' && route[:action] == 'followers'
       rescue URI::InvalidURIError, ActionController::RoutingError
         false
       end
@@ -196,7 +204,7 @@ module Fediverse
         route = Fedipub::Utils::Host.local_route(url)
         return false if route.blank?
 
-        %w[fedipub/server/actors fedipub/server/followings fedipub/server/activities fedipub/server/published].include?(route[:controller])
+        %w[fedipub/rails/server/actors fedipub/rails/server/followings fedipub/rails/server/activities fedipub/rails/server/published].include?(route[:controller])
       rescue URI::InvalidURIError, ActionController::RoutingError
         false
       end
@@ -234,6 +242,7 @@ module Fediverse
     register_handler 'Undo', 'Announce', Fediverse::Inbox::AnnounceHandler, :handle_undo_announce
     register_handler 'Block', '*', Fediverse::Inbox::BlockHandler, :handle_block
     register_handler 'Undo', 'Block', Fediverse::Inbox::BlockHandler, :handle_undo_block
+    register_handler 'QuoteRequest', '*', Fedipub::ActivityHandlers::QuoteRequestHandler, :perform
   end
 end
 

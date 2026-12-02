@@ -6,8 +6,10 @@ require 'pagy'
 require 'pundit'
 
 require 'fedipub/version'
+require 'fedipub/features'
 require 'fedipub/engine'
 require 'fedipub/configuration'
+require 'fedipub/errors'
 require 'fedipub/utils/object'
 require 'fedipub/utils/json_request'
 require 'fedipub/utils/actor'
@@ -16,7 +18,17 @@ require 'fedipub/data_transformer/note'
 require 'fedipub/maintenance/actors_updater'
 require 'fedipub/maintenance/hosts_updater'
 
+require 'fedipub/concerns/announceable'
+require 'fedipub/concerns/application_actor'
+require 'fedipub/concerns/handles_delete_requests'
+require 'fedipub/concerns/has_interaction_policy'
+require 'fedipub/concerns/likeable'
+require 'fedipub/concerns/quote_request'
+
 require 'fediverse'
+
+require 'fedipub/concerns/generic_actor_entity'
+require 'fedipub/concerns/generic_data_entity'
 
 # rubocop:disable Style/ClassVars
 
@@ -37,11 +49,16 @@ module Fedipub
     def logger
       Configuration.logger
     end
+
+    #: (Logger?) -> void
+    def logger=(logger)
+      Configuration.logger = logger
+    end
     # rubocop:enable Rails/Delegate
 
     #: (Symbol | String) -> void
     def config_from(name) # rubocop:disable Metrics/MethodLength
-      config = Rails.application.config_for name
+      config = ::Rails.application.config_for name
       [
         :app_name,
         :app_version,

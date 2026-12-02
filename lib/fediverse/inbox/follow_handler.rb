@@ -146,7 +146,7 @@ module Fediverse
   end
 end
 
-Fediverse::Inbox.register_handler 'Follow', '*', Fediverse::Inbox::FollowHandler, :handle_create_follow_request
-Fediverse::Inbox.register_handler 'Accept', 'Follow', Fediverse::Inbox::FollowHandler, :handle_accept_follow_request
+Fediverse::Inbox.register_handler 'Follow', '*', Fedipub::ActivityHandlers::FollowHandler, :perform
+Fediverse::Inbox.register_handler 'Accept', 'Follow', Fedipub::ActivityHandlers::AcceptFollowHandler, :perform
 Fediverse::Inbox.register_handler 'Reject', 'Follow', Fediverse::Inbox::FollowHandler, :handle_reject_follow_request
-Fediverse::Inbox.register_handler 'Undo', 'Follow', Fediverse::Inbox::FollowHandler, :handle_undo_follow_request
+Fediverse::Inbox.register_handler 'Undo', 'Follow', Fedipub::ActivityHandlers::UndoFollowHandler, :perform

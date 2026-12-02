@@ -5,7 +5,8 @@ class Post < ApplicationRecord
   acts_as_fedipub_data handles:                 'Note',
                        actor_entity_method:     :user,
                        soft_deleted_method:     :soft_deleted?,
-                       soft_delete_date_method: :deleted_at?
+                       soft_delete_date_method: :deleted_at?,
+                       route_path_segment:      :posts
 
   validates :title, presence: true, allow_blank: false
   validates :content, presence: true, allow_blank: false
@@ -29,5 +30,9 @@ class Post < ApplicationRecord
                           .merge federated_url: hash['id'],
                                  title:         hash['published'] || 'A post',
                                  content:       hash['content']
+  end
+
+  def on_new_quote_request(activity)
+    # This could be used to auto-approve quotes, or whatever
   end
 end

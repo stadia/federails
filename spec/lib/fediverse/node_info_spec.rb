@@ -47,7 +47,7 @@ RSpec.describe Fediverse::NodeInfo do
       end
 
       it 'raises an exception' do
-        expect { described_class.fetch(domain) }.to raise_error Fediverse::NodeInfo::NoActivityPubError
+        expect { described_class.fetch(domain) }.to raise_error Fedipub::Errors::NoActivityPubError
       end
     end
 
@@ -106,11 +106,11 @@ RSpec.describe Fediverse::NodeInfo do
 
     context 'when node has no nodeinfo' do
       before do
-        allow(Fedipub::Utils::JsonRequest).to receive(:get_json).with(wk_nodeinfo_url).and_raise(Fedipub::Utils::JsonRequest::UnhandledResponseStatus).once
+        allow(Fedipub::Utils::JsonRequest).to receive(:get_json).with(wk_nodeinfo_url).and_raise(Fedipub::Errors::UnhandledResponseStatus).once
       end
 
       it 'raises an exception' do
-        expect { described_class.fetch(domain) }.to raise_error Fedipub::Utils::JsonRequest::UnhandledResponseStatus
+        expect { described_class.fetch(domain) }.to raise_error Fedipub::Errors::UnhandledResponseStatus
       end
     end
   end

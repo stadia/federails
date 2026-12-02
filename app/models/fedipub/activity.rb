@@ -13,6 +13,7 @@ module Fedipub
   #   - https://www.w3.org/TR/activitypub/#inbox
   class Activity < ApplicationRecord
     include Fedipub::HasUuid
+    include Fedipub::Concerns::QuoteRequest
 
     validates :federated_url, uniqueness: true, allow_nil: true
 

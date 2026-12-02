@@ -28,7 +28,7 @@ module Fediverse
         # Verifies each signature label in turn and returns the sender of the first valid one.
         #
         # @return [Fedipub::Actor, false] the signer, or false if the request has no RFC9421 signature
-        # @raise [Fediverse::Signature::BadSignature] when no signature label is valid
+        # @raise [Fedipub::Errors::BadSignature] when no signature label is valid
         def verify!(request:) # rubocop:todo Metrics/AbcSize
           # Do we have a signature to verify?
           return false if !request.headers.key?('Signature-Input') || !request.headers.key?('Signature')
@@ -37,12 +37,12 @@ module Fediverse
           headers = { 'signature-input' => message.header('signature-input'), 'signature' => message.header('signature') }
           errors = signature_labels(headers).map do |label|
             return verify_label!(request, message, headers, label)
-          rescue Fediverse::Signature::BadSignature, Linzer::Error => e
+          rescue Fedipub::Errors::BadSignature, Linzer::Error => e
             "#{label}: #{e.message}"
           end
-          raise Fediverse::Signature::BadSignature, errors.join('; ')
+          raise Fedipub::Errors::BadSignature, errors.join('; ')
         rescue Linzer::Error => e
-          raise Fediverse::Signature::BadSignature, e.message
+          raise Fedipub::Errors::BadSignature, e.message
         end
 
         private
@@ -75,22 +75,22 @@ module Fediverse
           missing = %w[@method @target-uri]
           missing += ['content-digest'] if Fediverse::Signature.body?(request)
           missing -= signature.components
-          raise Fediverse::Signature::BadSignature, "Signature does not cover #{missing.join(', ')}" if missing.any?
+          raise Fedipub::Errors::BadSignature, "Signature does not cover #{missing.join(', ')}" if missing.any?
         end
 
         def check_created!(signature)
           created = signature.created
-          raise Fediverse::Signature::BadSignature, 'Signature is missing the created parameter' unless created
+          raise Fedipub::Errors::BadSignature, 'Signature is missing the created parameter' unless created
 
           age = Time.now.to_i - created
-          raise Fediverse::Signature::BadSignature, "Signature created #{age}s ago" if age > MAX_AGE
-          raise Fediverse::Signature::BadSignature, 'Signature created in the future' if age < -CLOCK_SKEW_MARGIN
-          raise Fediverse::Signature::BadSignature, 'Signature has expired' if signature.expired?
+          raise Fedipub::Errors::BadSignature, "Signature created #{age}s ago" if age > MAX_AGE
+          raise Fedipub::Errors::BadSignature, 'Signature created in the future' if age < -CLOCK_SKEW_MARGIN
+          raise Fedipub::Errors::BadSignature, 'Signature has expired' if signature.expired?
         end
 
         # Converts key to right structure for Linzer to use
         def linzer_private_key(sender)
-          private_key = OpenSSL::PKey::RSA.new sender.private_key, Rails.application.credentials.secret_key_base
+          private_key = OpenSSL::PKey::RSA.new sender.private_key, ::Rails.application.credentials.secret_key_base
           Linzer.new_rsa_v1_5_sha256_key(private_key.to_pem, sender.key_id)
         end
 
@@ -98,7 +98,7 @@ module Fediverse
           public_key = OpenSSL::PKey::RSA.new(sender.public_key)
           Linzer.new_rsa_v1_5_sha256_key(public_key.to_pem, sender.key_id)
         rescue OpenSSL::PKey::PKeyError => e
-          raise Fediverse::Signature::BadSignature, "Invalid public key for #{sender.federated_url}: #{e.message}"
+          raise Fedipub::Errors::BadSignature, "Invalid public key for #{sender.federated_url}: #{e.message}"
         end
 
         def components(request)

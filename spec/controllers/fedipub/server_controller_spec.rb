@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe Fedipub::ServerController, type: :controller do
+RSpec.describe Fedipub::Rails::ServerController, type: :controller do
   controller do
     define_method(:create) do
       skip_authorization
@@ -10,7 +10,7 @@ RSpec.describe Fedipub::ServerController, type: :controller do
 
   [:post, :put, :patch, :delete].each do |method|
     it "rejects a badly-signed optional #{method.upcase} request" do
-      routes.draw { match 'write' => 'fedipub/server#create', via: method }
+      routes.draw { match 'write' => 'fedipub/rails/server#create', via: method }
       request.headers['Signature'] = 'poop'
 
       public_send(method, :create)

@@ -6,12 +6,7 @@ module Fedipub
       attribute :@context do |publishable|
         next unless params.fetch(:context, true)
 
-        data = publishable_data(publishable)
-        activity_streams = 'https://www.w3.org/ns/activitystreams'
-        additional = Array(data.delete(:@context)).flatten.compact.uniq
-        additional.reject! { |entry| entry == activity_streams }
-        additional = additional.presence
-        Fedipub::SerializerSupport.json_ld_context(additional: additional)
+        Fedipub::SerializerSupport.json_ld_context(additional: publishable_data(publishable)[:@context])
       end
 
       attribute :id, &:federated_url
@@ -31,11 +26,14 @@ module Fedipub
       # JSON-LD consumers (Fedify/Hollo, ...) choke on that, so normalize the
       # Alba side before merging.
       def serializable_hash
-        publishable_data(object).merge(super.deep_symbolize_keys)
+        publishable_data(object).except(:@context).merge(super.deep_symbolize_keys)
       end
 
       def publishable_data(publishable)
-        normalize_activitypub_hash(publishable.to_activitypub_object || {})
+        content = normalize_activitypub_hash(publishable.to_activitypub_object || {})
+        policy = normalize_activitypub_hash(publishable.try(:interaction_policy) || {})
+        contexts = [content.delete(:@context), policy.delete(:@context)]
+        content.merge(policy).merge('@context': contexts)
       end
     end
   end

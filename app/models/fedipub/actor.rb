@@ -13,13 +13,11 @@ module Fedipub
   # See also:
   #  - https://www.w3.org/TR/activitypub/#actor-objects
   class Actor < ApplicationRecord
-    class TombstonedError < StandardError; end
-
     include Fedipub::HasUuid
-    include Fedipub::HandlesDeleteRequests
-    include Fedipub::Likeable
-    include Fedipub::Announceable
-    include Fedipub::ApplicationActor
+    include Fedipub::Concerns::HandlesDeleteRequests
+    include Fedipub::Concerns::Likeable
+    include Fedipub::Concerns::Announceable
+    include Fedipub::Concerns::ApplicationActor
 
     validates :federated_url, presence: { unless: -> { entity || application_actor? } }, uniqueness: { unless: :local? }
     validates :username, presence: { unless: :local? }
@@ -110,6 +108,11 @@ module Fedipub
       use_entity_attributes? || application_actor? ? Fedipub::Engine.routes.url_helpers.server_actor_outbox_url(self) : attributes['outbox_url']
     end
 
+    def preferred_inbox_url
+      # Prefer to deliver to shared inboxes for efficiency
+      shared_inbox_url || inbox_url
+    end
+
     #: () -> String?
     def followers_url
       use_entity_attributes? || application_actor? ? Fedipub::Engine.routes.url_helpers.followers_server_actor_url(self) : attributes['followers_url']
@@ -136,7 +139,7 @@ module Fedipub
       method = entity_configuration[:profile_url_method]
       return Fedipub::Engine.routes.url_helpers.server_actor_url self unless method
 
-      Rails.application.routes.url_helpers.send method, [entity]
+      ::Rails.application.routes.url_helpers.send method, [entity]
     end
 
     #: (?prefix: String) -> String
@@ -260,7 +263,7 @@ module Fedipub
         return find_by_account(federated_url) if federated_url.present? && !federated_url.match?(%r{\Ahttps?://}i) && Fediverse::Webfinger.split_account(federated_url)
 
         local_route = Utils::Host.local_route federated_url
-        return find_param(local_route[:id]) if local_route && local_route[:controller] == 'fedipub/server/actors' && local_route[:action] == 'show'
+        return find_param(local_route[:id]) if local_route && local_route[:controller] == 'fedipub/rails/server/actors' && local_route[:action] == 'show'
 
         actor = find_by federated_url: federated_url
         return actor if actor
@@ -271,7 +274,7 @@ module Fedipub
       #: (String?) -> Fedipub::Actor
       def find_by_federation_url!(federated_url)
         find_by_federation_url(federated_url).tap do |actor|
-          raise Fedipub::Actor::TombstonedError if actor.tombstoned?
+          raise Fedipub::Errors::TombstonedError if actor&.tombstoned?
           raise ActiveRecord::RecordNotFound if actor.nil?
         end
       end
@@ -381,8 +384,8 @@ module Fedipub
       rsa_key = OpenSSL::PKey::RSA.new 2048
       cipher  = OpenSSL::Cipher.new('AES-128-CBC')
       {
-        private_key: if Rails.application.credentials.secret_key_base
-                       rsa_key.to_pem(cipher, Rails.application.credentials.secret_key_base)
+        private_key: if ::Rails.application.credentials.secret_key_base
+                       rsa_key.to_pem(cipher, ::Rails.application.credentials.secret_key_base)
                      else
                        rsa_key.to_pem
                      end,

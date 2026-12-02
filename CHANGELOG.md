@@ -77,6 +77,42 @@ Breaking changes should be prefixed by `[**BREAKING**]` (without the quotes), to
   activities stored before the rename kept `Federails::Actor` / `Federails::Activity` and their `entity` silently
   resolved to `nil`.
 
+## [0.11.0] 2026-11-18
+
+### Added
+
+- Enable quoting of posts created by Fedipub apps (FEP-044f)
+  - Including `Fedipub::Concerns::HasInteractionPolicy` in a DataEntity enables quote controls.
+  - QuoteRequest activities are processed, and QuoteAuthorization approval stamps are
+    created if the request is accepted.
+- Added shared inbox endpoint to receive messages addressed to multiple actors.
+- Automatically deliver to remote shared inboxes if available, to reduce traffic.
+
+### Changed
+
+- [**BREAKING**] Renamed Fedipub::Server and Fedipub::Client namespaces to Fedipub::Rails::Server
+  and Fedipub::Rails::Client. Copied view files may need moving to `rails` subfolders to match.
+- [**BREAKING**] Moved some concerns from the `Fedipub` namespace to `Fedipub::Concerns`. If
+  you include any directly, you may need to update your code to add the extra namespace.
+- [**BREAKING**] Moved all error classes into a new `Fedipub:Errors` namespace. If you catch any
+  in your own code, you may need to update the names.
+- [**BREAKING**] Refactored & improved JSON-LD context management. If you created any contexts using
+  `Fedipub::Utils::Context.generate(additional: [...])` in your code, you should replace it with
+  `Fedipub::Utils::Context.new.merge!([...]).data`
+- Decoupled logging via new `Fedipub.logger` method. Logs to stdout by default in non-Rails usage,
+  and in Rails apps automatically delegates to `Rails.logger`.
+- Ensure preloaded vocabularies work with both HTTP and HTTPS URLs.
+
+### Fixed
+
+- Require `json` gem v2 because of context parsing error when using v3.
+
+### Maintenance
+
+- Refactored FEP-844e feature list
+- Refactored activity handlers into separate service classes
+- Preload ActivityPub miscellany JSON-LD schema
+
 ## [0.10.0] 2026-09-22
 
 ### Added

@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe Fedipub::Client::FollowingsController, type: :controller do
+RSpec.describe Fedipub::Rails::Client::FollowingsController, type: :controller do
   routes { Fedipub::Engine.routes }
   render_views
 

@@ -144,7 +144,7 @@ end
 
 This _GET_ route _should_ render a page allowing to follow the actor passed as `uri` parameter.
 
-In the client (`app/controllers/fedipub/client/followings_controller.rb#new`), we use a page that allows signed-in
+In the client (`app/controllers/fedipub/rails/client/followings_controller.rb#new`), we use a page that allows signed-in
 actor to find another actor and follow it. In the Fedipub client implementation, we fetch the actor, save it locally
 and redirect to a page that displays it, with the "Follow" button, but you can do whatever you want, as long as the user
 has ability to follow the actor in the end.
@@ -227,7 +227,7 @@ class Note < ApplicationRecord
   
   acts_as_fedipub_data
 
-  on_fedipub_delete_requested -> { logger.info { 'Deletion requested' } }
+  on_fedipub_delete_requested -> { Fedipub.logger.info { 'Deletion requested' } }
 end
 ```
 
@@ -277,6 +277,35 @@ class Note < ApplicationRecord
   end
 end
 ```
+
+### Quote posts
+
+Fedipub supports consent-respecting quote posts using the [FEP-044f standard](https://codeberg.org/fediverse/fep/src/branch/main/fep/044f/fep-044f.md).
+
+If you have a `Fedipub::DataEntity`, you can enable quoting of that object by including `Fedipub::Concerns::HasInteractionPolicy`.
+Quoting is disallowed by default unless you configure a policy with `manually_approve_quotes_from` or `automatically_approve_quotes_from`.
+
+```ruby
+class Note < ApplicationRecord
+  include Fedipub::DataEntity
+  include Fedipub::Concerns::HasInteractionPolicy
+
+  acts_as_fedipub_data handles: 'Note' # etc
+
+  # Set manual and automatic approval lists either statically ...
+  manually_approve_quotes_from Fediverse::Collection::PUBLIC
+  # ... or dynamically, for example based on the actor's followers and follows.
+  automatically_approve_quotes_from ->(obj) { [obj.fedipub_actor.followers_url, obj.fedipub_actor.followings_url] }
+
+  def on_new_quote_request(activity)
+    # Queue a moderation decision, then call either activity.accept_quote_request!
+    # or activity.reject_quote_request!, not both.
+  end
+end
+```
+
+Note that the interaction policy you specify is advisory, it can't provide any guarantees of what other applications will do.
+Most Fediverse apps implement and respect this specification, but there's no *guarantee*.
 
 ## Using the Fedipub client
 

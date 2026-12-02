@@ -253,6 +253,13 @@ module Fediverse
         end
       end
 
+      it 'saves shared inbox url' do
+        VCR.use_cassette 'fediverse/webfinger/fetch_actor_url_get' do
+          actor = described_class.fetch_actor_url('https://mamot.fr/users/mtancoigne')
+          expect(actor.shared_inbox_url).to eq 'https://mamot.fr/inbox'
+        end
+      end
+
       it 'raises an error when failing' do
         VCR.use_cassette 'fediverse/webfinger/webfinger_get_404' do
           expect do

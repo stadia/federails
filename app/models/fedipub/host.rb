@@ -8,9 +8,9 @@ module Fedipub
     # Errors that only mean a single remote host is unusable right now. They are
     # logged and swallowed so that one misbehaving host cannot abort a batch update.
     SYNC_FAILURES = [
-      Fediverse::NodeInfo::NoActivityPubError,
+      Fedipub::Errors::NoActivityPubError,
       JSON::ParserError,
-      Fedipub::Utils::JsonRequest::UnhandledResponseStatus,
+      Fedipub::Errors::UnhandledResponseStatus,
       Faraday::SSLError,
       Faraday::ConnectionFailed,
       Faraday::TimeoutError,
@@ -67,7 +67,7 @@ module Fedipub
       def log_sync_failure(domain, error)
         Fedipub.logger.info do
           case error
-          when Fediverse::NodeInfo::NoActivityPubError
+          when Fedipub::Errors::NoActivityPubError
             "#{domain} does not provide ActivityPub service"
           when JSON::ParserError
             # Non-JSON body: HTML error page, Cloudflare interstitial, login wall.

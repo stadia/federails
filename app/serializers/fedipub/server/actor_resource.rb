@@ -8,6 +8,7 @@ module Fedipub
         'https://www.w3.org/TR/activitypub/',
         'https://datatracker.ietf.org/doc/html/rfc9421',
         'https://datatracker.ietf.org/doc/html/draft-cavage-http-signatures-12',
+        'https://w3id.org/fep/044f', # Consent-respecting quote posts
         FEP_844E_CONTEXT,
       ].freeze
       # Discovery specs, only implemented when the discovery routes are enabled
@@ -70,7 +71,7 @@ module Fedipub
 
         implements = IMPLEMENTS
         implements += DISCOVERY_IMPLEMENTS if Fedipub::Configuration.enable_discovery
-        implements.map { |url| { 'href' => url } }
+        implements.map { |url| { 'href' => url, 'name' => Fedipub::FEATURES[url] }.compact }
       end
 
       attribute :generator do |actor|
