@@ -2,17 +2,20 @@
 # rbs_inline: enabled
 
 require 'fediverse/request'
-require 'fediverse/inbox/like_handler'
-require 'fediverse/inbox/announce_handler'
-require 'fediverse/inbox/block_handler'
 
 require 'fedipub/activity_handlers/accept_follow_handler'
+require 'fedipub/activity_handlers/announce_handler'
+require 'fedipub/activity_handlers/block_handler'
 require 'fedipub/activity_handlers/delete_handler'
 require 'fedipub/activity_handlers/follow_handler'
+require 'fedipub/activity_handlers/like_handler'
 require 'fedipub/activity_handlers/quote_request_handler'
 require 'fedipub/activity_handlers/reject_follow_handler'
+require 'fedipub/activity_handlers/undo_announce_handler'
+require 'fedipub/activity_handlers/undo_block_handler'
 require 'fedipub/activity_handlers/undo_delete_handler'
 require 'fedipub/activity_handlers/undo_follow_handler'
+require 'fedipub/activity_handlers/undo_like_handler'
 
 module Fediverse
   class Inbox
@@ -243,12 +246,12 @@ module Fediverse
     register_handler 'Undo', 'Follow', Fedipub::ActivityHandlers::UndoFollowHandler, :perform
     register_handler 'Delete', '*', Fedipub::ActivityHandlers::DeleteHandler, :perform
     register_handler 'Undo', 'Delete', Fedipub::ActivityHandlers::UndoDeleteHandler, :perform
-    register_handler 'Like', '*', Fediverse::Inbox::LikeHandler, :handle_like
-    register_handler 'Undo', 'Like', Fediverse::Inbox::LikeHandler, :handle_undo_like
-    register_handler 'Announce', '*', Fediverse::Inbox::AnnounceHandler, :handle_announce
-    register_handler 'Undo', 'Announce', Fediverse::Inbox::AnnounceHandler, :handle_undo_announce
-    register_handler 'Block', '*', Fediverse::Inbox::BlockHandler, :handle_block
-    register_handler 'Undo', 'Block', Fediverse::Inbox::BlockHandler, :handle_undo_block
+    register_handler 'Like', '*', Fedipub::ActivityHandlers::LikeHandler, :perform
+    register_handler 'Undo', 'Like', Fedipub::ActivityHandlers::UndoLikeHandler, :perform
+    register_handler 'Announce', '*', Fedipub::ActivityHandlers::AnnounceHandler, :perform
+    register_handler 'Undo', 'Announce', Fedipub::ActivityHandlers::UndoAnnounceHandler, :perform
+    register_handler 'Block', '*', Fedipub::ActivityHandlers::BlockHandler, :perform
+    register_handler 'Undo', 'Block', Fedipub::ActivityHandlers::UndoBlockHandler, :perform
     register_handler 'QuoteRequest', '*', Fedipub::ActivityHandlers::QuoteRequestHandler, :perform
   end
 end

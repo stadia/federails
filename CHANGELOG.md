@@ -32,9 +32,10 @@ Breaking changes should be prefixed by `[**BREAKING**]` (without the quotes), to
 
 ### Changed
 
-- [**BREAKING**] Inbox Follow/Delete handling lives in GitLab's `Fedipub::ActivityHandlers::*Handler` classes
-  (`Follow`, `AcceptFollow`, `UndoFollow`, `Delete`, `UndoDelete`, plus this fork's `RejectFollow`) with a single `perform`
-  method; `Fediverse::Inbox::FollowHandler` and `Fediverse::Inbox::DeleteHandler` are removed. Behavior is unchanged
+- [**BREAKING**] Inbox activity handling lives in GitLab's `Fedipub::ActivityHandlers::*Handler` classes
+  (`Follow`, `AcceptFollow`, `UndoFollow`, `Delete`, `UndoDelete`, plus this fork's `RejectFollow`, `Like`, `UndoLike`,
+  `Announce`, `UndoAnnounce`, `Block` and `UndoBlock`) with a single `perform` method; the `Fediverse::Inbox::*Handler`
+  modules are removed. Behavior is unchanged
 - Incoming HTTP signatures must cover `(request-target) host date` for draft-cavage-12, or `@method @target-uri` for
   RFC9421, plus the body digest (`digest` / `content-digest`) on requests with a body
 - draft-cavage-12 signatures with a `Date` more than 12 hours old or 1 hour in the future are rejected; RFC9421 signatures

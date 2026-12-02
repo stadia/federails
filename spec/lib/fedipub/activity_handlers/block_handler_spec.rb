@@ -1,7 +1,6 @@
 require 'rails_helper'
-require 'fediverse/inbox/block_handler'
 
-RSpec.describe Fediverse::Inbox::BlockHandler do
+RSpec.describe Fedipub::ActivityHandlers::BlockHandler do
   let(:distant_actor) { FactoryBot.create :distant_actor }
   let(:local_actor) { FactoryBot.create(:user).fedipub_actor }
 
@@ -12,7 +11,7 @@ RSpec.describe Fediverse::Inbox::BlockHandler do
       .with(local_actor.federated_url).and_return(local_actor)
   end
 
-  describe '.handle_block' do
+  describe '.perform' do
     let(:activity) do
       {
         'id'     => 'https://example.com/activities/block-1',
@@ -23,7 +22,7 @@ RSpec.describe Fediverse::Inbox::BlockHandler do
     end
 
     it 'creates a block record' do
-      expect { described_class.handle_block(activity) }
+      expect { described_class.perform(activity) }
         .to change(Fedipub::Block, :count).by(1)
 
       block = Fedipub::Block.last
@@ -32,12 +31,12 @@ RSpec.describe Fediverse::Inbox::BlockHandler do
     end
 
     it 'returns true on success' do
-      expect(described_class.handle_block(activity)).to be true
+      expect(described_class.perform(activity)).to be true
     end
 
     it 'is idempotent' do
-      described_class.handle_block(activity)
-      expect { described_class.handle_block(activity) }
+      described_class.perform(activity)
+      expect { described_class.perform(activity) }
         .not_to change(Fedipub::Block, :count)
     end
 
@@ -48,42 +47,9 @@ RSpec.describe Fediverse::Inbox::BlockHandler do
       end
 
       it 'destroys followings in both directions' do
-        expect { described_class.handle_block(activity) }
+        expect { described_class.perform(activity) }
           .to change(Fedipub::Following, :count).by(-2)
       end
-    end
-  end
-
-  describe '.handle_undo_block' do
-    let!(:block) do
-      Fedipub::Block.create!(actor: distant_actor, target_actor: local_actor)
-    end
-
-    let(:activity) do
-      {
-        'id'     => 'https://example.com/activities/undo-block-1',
-        'type'   => 'Undo',
-        'actor'  => distant_actor.federated_url,
-        'object' => {
-          'type'   => 'Block',
-          'actor'  => distant_actor.federated_url,
-          'object' => local_actor.federated_url,
-        },
-      }
-    end
-
-    it 'destroys the block record' do
-      expect { described_class.handle_undo_block(activity) }
-        .to change(Fedipub::Block, :count).by(-1)
-    end
-
-    it 'returns true on success' do
-      expect(described_class.handle_undo_block(activity)).to be true
-    end
-
-    it 'returns false when block not found' do
-      block.destroy!
-      expect(described_class.handle_undo_block(activity)).to be false
     end
   end
 end
