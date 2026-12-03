@@ -178,8 +178,13 @@ RSpec.describe Fedipub::Server::ActivityResource do
       expect(json_result.dig('object', 'interactionPolicy')).to eq({ 'canQuote' => { 'automaticApproval' => [Fediverse::Collection::PUBLIC] } })
     end
 
-    it 'defines the interaction policy terms in the object context' do
-      expect(json_result.dig('object', '@context')).to include(hash_including('interactionPolicy' => { '@id' => 'gts:interactionPolicy', '@type' => '@id' }))
+    it 'preserves the object and interaction policy terms in a flat JSON-LD context' do
+      expect(json_result.dig('object', '@context')).to match([
+        'https://www.w3.org/ns/activitystreams',
+        'https://purl.archive.org/miscellany',
+        hash_including('Hashtag' => 'as:Hashtag'),
+        hash_including('interactionPolicy' => { '@id' => 'gts:interactionPolicy', '@type' => '@id' }),
+      ])
     end
   end
 

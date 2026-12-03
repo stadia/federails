@@ -71,7 +71,7 @@ module Fedipub
         return entity.to_activitypub_object unless entity.respond_to?(:interaction_policy)
 
         data = Fedipub::Server::PublishableResource.new(entity).publishable_data(entity)
-        contexts = data.delete(:@context).compact
+        contexts = data.delete(:@context).flatten.compact
         contexts.empty? ? data : data.merge('@context': contexts)
       end
     end
