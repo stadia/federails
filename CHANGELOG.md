@@ -36,6 +36,7 @@ Breaking changes should be prefixed by `[**BREAKING**]` (without the quotes), to
 - Don't deliver activities received from distant actors (e.g. stored `QuoteRequest` activities) to inboxes
 - Quote approval stamps reference the quoting post by its id when the `QuoteRequest` embeds it as `instrument`
 - A dynamic quote policy returning `nil` allows nobody, instead of advertising the policy's `Proc` itself
+- The approval stamp JSON-LD context defines `QuoteAuthorization`, the type of the stamps it serves
 
 ## [0.11.2] 2026-11-23
 

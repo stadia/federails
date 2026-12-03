@@ -9,13 +9,14 @@ module Fedipub
     include Fedipub::HasUuid
 
     JSONLD_CONTEXT = {
-      ApprovalStamp:     'https://w3id.org/fep/044f#ApprovalStamp',
-      gts:               'https://gotosocial.org/ns#',
-      interactingObject: {
+      ApprovalStamp:      'https://w3id.org/fep/044f#ApprovalStamp',
+      QuoteAuthorization: 'https://w3id.org/fep/044f#QuoteAuthorization',
+      gts:                'https://gotosocial.org/ns#',
+      interactingObject:  {
         '@id':   'gts:interactingObject',
         '@type': '@id',
       },
-      interactionTarget: {
+      interactionTarget:  {
         '@id':   'gts:interactionTarget',
         '@type': '@id',
       },
