@@ -8,11 +8,12 @@ module Fedipub
   module ActivityHandlers
     class QuoteRequestHandler
       def self.perform(activity)
-        activity_hash = Fediverse::Request.dereference(activity)
+        # Inbox payloads are parsed JSON with string keys
+        activity_hash = Fediverse::Request.dereference(activity).deep_stringify_keys
 
         # Get the objects and actors involved
-        quoting_actor = Fedipub::Actor.find_or_create_by_object activity_hash[:actor]
-        object = Fedipub::Utils::Object.find_or_initialize(activity_hash[:object])
+        quoting_actor = Fedipub::Actor.find_or_create_by_object activity_hash['actor']
+        object = Fedipub::Utils::Object.find_or_initialize(activity_hash['object'])
         return unless object&.persisted? && quoting_actor&.persisted? && object.try(:local_fedipub_entity?) && object.federated_url.present?
 
         # An incoming request is stored for approval, not sent as a local activity.
@@ -21,10 +22,10 @@ module Fedipub
             action:        'QuoteRequest',
             actor:         quoting_actor,
             entity:        object,
-            federated_url: activity_hash[:id],
-            to:            activity_hash[:to],
-            cc:            activity_hash[:cc],
-            instrument:    activity_hash[:instrument]
+            federated_url: activity_hash['id'],
+            to:            activity_hash['to'],
+            cc:            activity_hash['cc'],
+            instrument:    activity_hash['instrument']
           )
           object.try(:on_new_quote_request, request)
           request

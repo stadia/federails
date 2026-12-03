@@ -45,12 +45,17 @@ module Fedipub
         # in automatic, which means disallow all quotes.
         #
         # See https://codeberg.org/fediverse/fep/src/branch/main/fep/044f/fep-044f.md#advertising-a-quote-policy
-        Array(automatic_quote_approvals&.try(:call, self) || automatic_quote_approvals || (manual_quote_approval_policy.present? ? nil : fedipub_actor.federated_url)).compact_blank
+        Array(resolve_quote_approvals(automatic_quote_approvals) || (manual_quote_approval_policy.present? ? nil : fedipub_actor.federated_url)).compact_blank
       end
 
       def manual_quote_approval_policy
         # Try to call as method, or use static value, or if neither, default to nil
-        Array(manual_quote_approvals&.try(:call, self) || manual_quote_approvals || nil).compact_blank
+        Array(resolve_quote_approvals(manual_quote_approvals)).compact_blank
+      end
+
+      # A callable setting is evaluated per object; its nil result means "nobody", not the callable itself
+      def resolve_quote_approvals(setting)
+        setting.respond_to?(:call) ? setting.call(self) : setting
       end
 
       def interaction_policy_context(automatically_approves_quotes: false, manually_approves_quotes: false) # rubocop:todo Metrics/MethodLength

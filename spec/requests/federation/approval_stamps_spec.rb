@@ -32,6 +32,10 @@ RSpec.describe 'Fedipub::Rails::Server::ApprovalStamps' do
         expect(json.dig('@context', 1, 'interactingObject', '@id')).to eq 'gts:interactingObject'
       end
 
+      it 'defines the QuoteAuthorization term' do
+        expect(json.dig('@context', 1, 'QuoteAuthorization')).to eq 'https://w3id.org/fep/044f#QuoteAuthorization'
+      end
+
       it 'has a QuoteAuthorization type' do
         expect(json['type']).to eq 'QuoteAuthorization'
       end

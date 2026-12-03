@@ -167,4 +167,24 @@ RSpec.describe Fedipub::Concerns::HasInteractionPolicy do
       ]
     end
   end
+
+  context 'with a dynamic policy returning nil' do
+    let(:test_class) do
+      Class.new do
+        include Fedipub::Concerns::HasInteractionPolicy
+
+        manually_approve_quotes_from ->(_obj) {}
+
+        def fedipub_actor; end
+      end
+    end
+
+    before do
+      allow(object).to receive(:fedipub_actor).and_return(instance_double(Fedipub::Actor, federated_url: 'https://example.com/actor/1'))
+    end
+
+    it 'falls back to advertising quote denial' do
+      expect(object.interaction_policy.dig(:interactionPolicy, :canQuote)).to eq({ automaticApproval: ['https://example.com/actor/1'] })
+    end
+  end
 end

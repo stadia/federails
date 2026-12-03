@@ -53,12 +53,17 @@ RSpec.describe Fedipub::ActivityHandlers::QuoteRequestHandler do
 
     it 'stores instrument' do
       stored_activity = described_class.perform(incoming_activity)
-      expect(stored_activity.instrument[:id]).to eq 'https://example.com/users/bob/statuses/1'
+      expect(stored_activity.instrument['id']).to eq 'https://example.com/users/bob/statuses/1'
     end
 
     it 'stores quoting actor details' do
       stored_activity = described_class.perform(incoming_activity)
       expect(stored_activity.actor).to eq bob
+    end
+
+    it 'handles string-keyed payloads as parsed from the inbox' do
+      stored_activity = described_class.perform(incoming_activity.deep_stringify_keys)
+      expect(stored_activity).to have_attributes(actor: bob, federated_url: 'https://example.com/users/bob/statuses/1/quote')
     end
 
     it 'calls on_new_quote_request on object' do
