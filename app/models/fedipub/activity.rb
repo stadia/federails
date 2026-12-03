@@ -20,6 +20,10 @@ module Fedipub
       Following.accepted.where(actor: actor).find_each do |following|
         actor_ids << following.target_actor_id
       end
+      # Filter out blocked or blocking actors
+      (Block.where(actor: actor).pluck(:blocked_actor_id) + Block.where(blocked_actor: actor).pluck(:actor_id)).each do |id|
+        actor_ids.delete(id)
+      end
       where(actor_id: actor_ids)
     }
 

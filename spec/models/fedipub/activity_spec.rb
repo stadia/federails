@@ -59,5 +59,27 @@ module Fedipub
         end
       end
     end
+
+    context 'when building a feed' do
+      let(:post) { FactoryBot.create :post, fedipub_actor: bob }
+
+      before do
+        FactoryBot.create :following, :accepted, actor: alice, target_actor: bob
+      end
+
+      it 'includes activities from followed users' do
+        expect(described_class.feed_for(alice)).to include described_class.find_by(action: 'Create', entity: post)
+      end
+
+      it 'excludes activities from users that have blocked us' do
+        bob.block! alice
+        expect(described_class.feed_for(alice)).not_to include described_class.find_by(action: 'Create', entity: post)
+      end
+
+      it 'excludes activities from users that we have blocked' do
+        alice.block! bob
+        expect(described_class.feed_for(alice)).not_to include described_class.find_by(action: 'Create', entity: post)
+      end
+    end
   end
 end

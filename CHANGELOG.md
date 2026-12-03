@@ -33,8 +33,9 @@ Breaking changes should be prefixed by `[**BREAKING**]` (without the quotes), to
 ### Added
 
 - Actor#block! added to support blocking other actors; includes a new `fedipub_blocks` database table and migration. `Like`, 
-  `Dislike`, `Follow`, `QuoteRequest` and `Announce` all check for blocks before creating activities, whether locally created 
-  or received from a remote server.
+  `Dislike`, `Follow`, `QuoteRequest` and `Announce` all check for blocks before creating activities, whether locally created
+  or received from a remote server, as does `Activity#feed_for`. If you're building feeds another way, you'll need to filter 
+  out blocked and blocking actors yourself.
 
 ### Fixed
 
