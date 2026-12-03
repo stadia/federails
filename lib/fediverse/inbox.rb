@@ -1,6 +1,7 @@
 require 'fediverse/request'
 
 require 'fedipub/activity_handlers/accept_follow_handler'
+require 'fedipub/activity_handlers/block_handler'
 require 'fedipub/activity_handlers/delete_handler'
 require 'fedipub/activity_handlers/follow_handler'
 require 'fedipub/activity_handlers/quote_request_handler'
