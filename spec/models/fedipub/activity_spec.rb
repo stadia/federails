@@ -16,6 +16,21 @@ module Fedipub
       end
     end
 
+    it 'is not valid if entity blocks activity actor' do
+      alice.block! bob
+      activity = described_class.build(actor: bob, entity: alice, action: 'Follow')
+      activity.validate
+      expect(activity.errors[:entity]).to include 'is invalid'
+    end
+
+    it 'is not valid if entity actor blocks activity actor' do
+      alice.block! bob
+      note = FactoryBot.create :post, fedipub_actor: alice
+      activity = described_class.build(actor: bob, entity: note, action: 'Like')
+      activity.validate
+      expect(activity.errors[:entity]).to include 'is invalid'
+    end
+
     context 'when using default addressing' do
       it 'has public collection in to: field' do
         activity = described_class.create(actor: alice, entity: alice, action: 'Create')

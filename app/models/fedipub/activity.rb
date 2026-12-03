@@ -27,6 +27,7 @@ module Fedipub
     after_create_commit :post_to_inboxes, if: -> { actor.local? }
 
     before_validation :set_default_addressing, on: :create
+    validate :check_if_blocked
 
     serialize :cc, coder: YAML
     serialize :to, coder: YAML
@@ -43,6 +44,11 @@ module Fedipub
     end
 
     private
+
+    def check_if_blocked
+      errors.add(:entity, 'is invalid') if entity.try(:blocks?, actor) ||
+                                           entity.try(:fedipub_actor)&.blocks?(actor)
+    end
 
     # Sets up default public-and-followers addressing unless to and cc are already set
     #
