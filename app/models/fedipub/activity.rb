@@ -23,7 +23,8 @@ module Fedipub
       where(actor_id: actor_ids)
     }
 
-    after_create_commit :post_to_inboxes
+    # Activities received from distant actors are only stored: we can't sign them, and they are not ours to deliver
+    after_create_commit :post_to_inboxes, if: -> { actor.local? }
 
     before_validation :set_default_addressing, on: :create
 

@@ -5,6 +5,17 @@ module Fedipub
     let(:alice) { FactoryBot.create :local_actor }
     let(:bob) { FactoryBot.create :local_actor }
 
+    describe 'delivery' do
+      it 'delivers activities of local actors' do
+        expect { described_class.create!(actor: alice, entity: bob, action: 'Create') }.to have_enqueued_job(NotifyInboxJob)
+      end
+
+      it 'does not deliver activities received from distant actors' do
+        distant_actor = FactoryBot.create :distant_actor
+        expect { described_class.create!(actor: distant_actor, entity: alice, action: 'QuoteRequest') }.not_to have_enqueued_job(NotifyInboxJob)
+      end
+    end
+
     context 'when using default addressing' do
       it 'has public collection in to: field' do
         activity = described_class.create(actor: alice, entity: alice, action: 'Create')

@@ -33,6 +33,7 @@ Breaking changes should be prefixed by `[**BREAKING**]` (without the quotes), to
 ### Fixed
 
 - Process incoming `QuoteRequest` activities received in inboxes: their payload has string keys, so the actor was never found
+- Don't deliver activities received from distant actors (e.g. stored `QuoteRequest` activities) to inboxes
 
 ## [0.11.2] 2026-11-23
 
