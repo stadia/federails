@@ -30,6 +30,10 @@ Breaking changes should be prefixed by `[**BREAKING**]` (without the quotes), to
 
 ## [Unreleased]
 
+### Fixed
+
+- Process incoming `QuoteRequest` activities received in inboxes: their payload has string keys, so the actor was never found
+
 ## [0.11.2] 2026-11-23
 
 ### Fixed
