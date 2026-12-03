@@ -19,7 +19,6 @@ module Fedipub
 
     it_behaves_like 'Announceable', :local_actor
     it_behaves_like 'Likeable', :local_actor
-    it_behaves_like 'Blocker'
 
     context 'when actors without UUIDs exist' do
       before do

@@ -24,6 +24,16 @@ module Fedipub
 
         Block.create!(actor: self, blocked_actor: blocked_actor)
       end
+
+      # Does this actor block another?
+      def blocks?(blocked)
+        Block.where(actor: self, blocked_actor: blocked).any?
+      end
+
+      # Is this actor blocked by another?
+      def blocked_by?(actor)
+        Block.where(actor: actor, blocked_actor: self).any?
+      end
     end
   end
 end

@@ -1,6 +1,8 @@
-# Shared example to break up code, but this is only used by Actor
+require 'rails_helper'
 
-RSpec.shared_examples 'Blocker' do
+# Separated out to break up code, but this concern is only used by Actor
+
+RSpec.describe Fedipub::Concerns::Blocker do
   let(:actor) { FactoryBot.create :local_actor }
 
   context 'with a known evil actor' do
@@ -18,6 +20,16 @@ RSpec.shared_examples 'Blocker' do
     it 'blocks the evil actor' do
       new_block = actor.block!(evil)
       expect(new_block.blocked_actor).to eq evil
+    end
+
+    it 'can query if the actor blocked the evil actor' do
+      actor.block!(evil)
+      expect(actor.blocks?(evil)).to be true
+    end
+
+    it 'can query if the evil actor is blocked by the actor' do
+      actor.block!(evil)
+      expect(evil.blocked_by?(actor)).to be true
     end
   end
 
