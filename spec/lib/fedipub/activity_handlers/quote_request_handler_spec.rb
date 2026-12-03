@@ -56,6 +56,11 @@ RSpec.describe Fedipub::ActivityHandlers::QuoteRequestHandler do
       expect(stored_activity.instrument['id']).to eq 'https://example.com/users/bob/statuses/1'
     end
 
+    it 'stores the QuoteRequest id' do
+      stored_activity = described_class.perform(incoming_activity)
+      expect(stored_activity.federated_url).to eq 'https://example.com/users/bob/statuses/1/quote'
+    end
+
     it 'stores quoting actor details' do
       stored_activity = described_class.perform(incoming_activity)
       expect(stored_activity.actor).to eq bob

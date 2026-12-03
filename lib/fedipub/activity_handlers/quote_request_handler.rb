@@ -7,7 +7,7 @@
 module Fedipub
   module ActivityHandlers
     class QuoteRequestHandler
-      def self.perform(activity)
+      def self.perform(activity) # rubocop:disable Metrics/MethodLength
         # Payloads received in inboxes are parsed JSON, with string keys
         activity_hash = Fediverse::Request.dereference(activity).deep_stringify_keys
 
@@ -19,10 +19,11 @@ module Fedipub
         # Store the activity
         activity = object.send(:create_fedipub_activity,
                                'QuoteRequest',
-                               actor:      quoting_actor,
-                               to:         activity_hash['to'],
-                               cc:         activity_hash['cc'],
-                               instrument: activity_hash['instrument'])
+                               actor:         quoting_actor,
+                               federated_url: activity_hash['id'],
+                               to:            activity_hash['to'],
+                               cc:            activity_hash['cc'],
+                               instrument:    activity_hash['instrument'])
 
         # Inform the object that there's a new quote request
         object.try(:on_new_quote_request, activity) if activity.persisted?

@@ -132,6 +132,22 @@ RSpec.describe 'fedipub/rails/server/activities/show', type: :view do
     end
   end
 
+  context 'when rendering an Accept of a distant QuoteRequest' do
+    let(:quote_request) do
+      Fedipub::Activity.create! actor: distant_actor, action: 'QuoteRequest', entity: local_actor,
+                                federated_url: 'https://example.com/users/bob/statuses/1/quote'
+    end
+    let(:json_result) do
+      assign(:activity, Fedipub::Activity.create!(actor: local_actor, action: 'Accept', entity: quote_request, to: [distant_actor.federated_url]))
+      render
+      JSON.parse(rendered)
+    end
+
+    it 'refers to the QuoteRequest by the id its server gave it' do
+      expect(json_result.dig('object', 'id')).to eq 'https://example.com/users/bob/statuses/1/quote'
+    end
+  end
+
   context 'when rendering an activity with result and instrument' do
     let!(:activity) do
       FactoryBot.create(

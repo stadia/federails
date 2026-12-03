@@ -169,11 +169,12 @@ module Fedipub
 
     private
 
-    def create_fedipub_activity(action, actor: fedipub_actor, to: nil, cc: nil, instrument: nil, result: nil) # rubocop:disable Metrics/ParameterLists
+    def create_fedipub_activity(action, actor: fedipub_actor, to: nil, cc: nil, instrument: nil, result: nil, federated_url: nil) # rubocop:disable Metrics/ParameterLists
       ensure_fedipub_configuration!
       return unless local_fedipub_entity? && send(fedipub_data_configuration[:should_federate_method])
 
-      Activity.create! actor: actor, action: action, entity: self, to: to, cc: cc, instrument: instrument, result: result
+      Activity.create! actor: actor, action: action, entity: self, to: to, cc: cc, instrument: instrument, result: result,
+                       federated_url: federated_url
     end
   end
 end

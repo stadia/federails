@@ -37,6 +37,8 @@ Breaking changes should be prefixed by `[**BREAKING**]` (without the quotes), to
 - Quote approval stamps reference the quoting post by its id when the `QuoteRequest` embeds it as `instrument`
 - A dynamic quote policy returning `nil` allows nobody, instead of advertising the policy's `Proc` itself
 - The approval stamp JSON-LD context defines `QuoteAuthorization`, the type of the stamps it serves
+- `Accept` / `Reject` responses to a `QuoteRequest` refer to the request by the id its server gave it, instead of a local URL
+  - New migration: `add_federated_url_to_fedipub_activities` stores the id of activities received from distant actors
 
 ## [0.11.2] 2026-11-23
 

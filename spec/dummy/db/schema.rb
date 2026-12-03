@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_09_24_090802) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_03_000000) do
   create_table "comments", force: :cascade do |t|
     t.text "content", null: false
     t.integer "user_id"
@@ -39,8 +39,10 @@ ActiveRecord::Schema[7.2].define(version: 2026_09_24_090802) do
     t.string "cc"
     t.string "result"
     t.string "instrument"
+    t.string "federated_url"
     t.index ["actor_id"], name: "index_fedipub_activities_on_actor_id"
     t.index ["entity_type", "entity_id"], name: "index_fedipub_activities_on_entity"
+    t.index ["federated_url"], name: "index_fedipub_activities_on_federated_url"
     t.index ["uuid"], name: "index_fedipub_activities_on_uuid", unique: true
   end
 
