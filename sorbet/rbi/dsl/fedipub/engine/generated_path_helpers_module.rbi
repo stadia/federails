@@ -82,6 +82,9 @@ module Fedipub::Engine::GeneratedPathHelpersModule
   def server_actor_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }
+  def server_approval_stamp_path(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
   def server_published_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }

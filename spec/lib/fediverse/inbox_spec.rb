@@ -11,51 +11,51 @@ module Fediverse
       let(:handlers) { described_class.class_variable_get :@@handlers }
 
       it 'registered a handler for all "Follow" activities' do
-        expect(handlers['Follow']['*'].keys).to include(Fediverse::Inbox::FollowHandler)
+        expect(handlers['Follow']['*'].keys).to include(Fedipub::ActivityHandlers::FollowHandler)
       end
 
       it 'registered a handler for "Accept" activities on "Follow" object' do
-        expect(handlers['Accept']['Follow'].keys).to include(Fediverse::Inbox::FollowHandler)
+        expect(handlers['Accept']['Follow'].keys).to include(Fedipub::ActivityHandlers::AcceptFollowHandler)
       end
 
       it 'registered a handler for "Reject" activities on "Follow" object' do
-        expect(handlers['Reject']['Follow'].keys).to include(Fediverse::Inbox::FollowHandler)
+        expect(handlers['Reject']['Follow'].keys).to include(Fedipub::ActivityHandlers::RejectFollowHandler)
       end
 
       it 'registered a handler for "Undo" activities on "Follow" object' do
-        expect(handlers['Undo']['Follow'].keys).to include(Fediverse::Inbox::FollowHandler)
+        expect(handlers['Undo']['Follow'].keys).to include(Fedipub::ActivityHandlers::UndoFollowHandler)
       end
 
       it 'registered a handler for "Delete" activities on all activities' do
-        expect(handlers['Delete']['*'].keys).to include(Fediverse::Inbox::DeleteHandler)
+        expect(handlers['Delete']['*'].keys).to include(Fedipub::ActivityHandlers::DeleteHandler)
       end
 
       it 'registered a handler for "Undo" activities on "Delete" activities' do
-        expect(handlers['Undo']['Delete'].keys).to include(Fediverse::Inbox::DeleteHandler)
+        expect(handlers['Undo']['Delete'].keys).to include(Fedipub::ActivityHandlers::UndoDeleteHandler)
       end
 
       it 'registers a built-in handler for Like activities' do
-        expect(handlers['Like']['*'].keys).to include(Fediverse::Inbox::LikeHandler)
+        expect(handlers['Like']['*'].keys).to include(Fedipub::ActivityHandlers::LikeHandler)
       end
 
       it 'registers a built-in handler for Undo Like activities' do
-        expect(handlers['Undo']['Like'].keys).to include(Fediverse::Inbox::LikeHandler)
+        expect(handlers['Undo']['Like'].keys).to include(Fedipub::ActivityHandlers::UndoLikeHandler)
       end
 
       it 'registers a built-in handler for Announce activities' do
-        expect(handlers['Announce']['*'].keys).to include(Fediverse::Inbox::AnnounceHandler)
+        expect(handlers['Announce']['*'].keys).to include(Fedipub::ActivityHandlers::AnnounceHandler)
       end
 
       it 'registers a built-in handler for Undo Announce activities' do
-        expect(handlers['Undo']['Announce'].keys).to include(Fediverse::Inbox::AnnounceHandler)
+        expect(handlers['Undo']['Announce'].keys).to include(Fedipub::ActivityHandlers::UndoAnnounceHandler)
       end
 
       it 'registers a built-in handler for Block activities' do
-        expect(handlers['Block']['*'].keys).to include(Fediverse::Inbox::BlockHandler)
+        expect(handlers['Block']['*'].keys).to include(Fedipub::ActivityHandlers::BlockHandler)
       end
 
       it 'registers a built-in handler for Undo Block activities' do
-        expect(handlers['Undo']['Block'].keys).to include(Fediverse::Inbox::BlockHandler)
+        expect(handlers['Undo']['Block'].keys).to include(Fedipub::ActivityHandlers::UndoBlockHandler)
       end
     end
 

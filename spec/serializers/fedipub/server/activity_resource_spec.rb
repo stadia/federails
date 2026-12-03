@@ -169,6 +169,34 @@ RSpec.describe Fedipub::Server::ActivityResource do
     end
   end
 
+  context 'when rendering a Create activity for an entity with an interaction policy' do
+    let(:comment) { FactoryBot.create :comment }
+    let(:activity) { FactoryBot.create :activity, :create, actor: comment.fedipub_actor, entity: comment }
+    let(:json_result) { render_activity(activity) }
+
+    it 'embeds the interaction policy in the object' do
+      expect(json_result.dig('object', 'interactionPolicy')).to eq({ 'canQuote' => { 'automaticApproval' => [Fediverse::Collection::PUBLIC] } })
+    end
+
+    it 'defines the interaction policy terms in the object context' do
+      expect(json_result.dig('object', '@context')).to include(hash_including('interactionPolicy' => { '@id' => 'gts:interactionPolicy', '@type' => '@id' }))
+    end
+  end
+
+  context 'when rendering an Accept of a distant activity' do
+    let(:distant_actor) { FactoryBot.create :distant_actor }
+    let(:quote_request) do
+      Fedipub::Activity.create! actor: distant_actor, action: 'QuoteRequest', entity: local_actor,
+                                federated_url: 'https://example.com/users/bob/statuses/1/quote'
+    end
+    let(:activity) { Fedipub::Activity.create! actor: local_actor, action: 'Accept', entity: quote_request, to: [distant_actor.federated_url] }
+    let(:json_result) { render_activity(activity) }
+
+    it 'keeps the distant activity id' do
+      expect(json_result.dig('object', 'id')).to eq 'https://example.com/users/bob/statuses/1/quote'
+    end
+  end
+
   context 'when rendering an Update activity for an actor' do
     let(:entity) { Fixtures::Classes::FakeUserModel.create!(email: 'before@example.com') }
     let(:activity) do

@@ -138,7 +138,7 @@ module Fediverse
           collection_to_actors(actor_url, max_depth: max_depth - 1)
         end
         .flatten
-      rescue Errors::NotACollection, URI::InvalidURIError, Fedipub::Utils::JsonRequest::UnhandledResponseStatus
+      rescue Fedipub::Errors::NotACollection, URI::InvalidURIError, Fedipub::Errors::UnhandledResponseStatus
         []
       end
 
@@ -155,7 +155,7 @@ module Fediverse
       def forwarding_sender_for(collection_urls)
         collection_urls.filter_map do |url|
           route = Fedipub::Utils::Host.local_route(url)
-          next unless route.present? && route[:controller] == 'fedipub/server/actors' && route[:action] == 'followers'
+          next unless route.present? && route[:controller] == 'fedipub/rails/server/actors' && route[:action] == 'followers'
 
           Fedipub::Actor.find_param(route[:id])
         rescue ActiveRecord::RecordNotFound
@@ -260,7 +260,7 @@ module Fediverse
       #: (String) -> Array[Fedipub::Actor]?
       def actors_for_local_collection(url)
         route = Fedipub::Utils::Host.local_route(url)
-        return unless route.present? && route[:controller] == 'fedipub/server/actors'
+        return unless route.present? && route[:controller] == 'fedipub/rails/server/actors'
 
         actor = Fedipub::Actor.find_param(route[:id])
         followings = case route[:action]

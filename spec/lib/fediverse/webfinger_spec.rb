@@ -173,6 +173,13 @@ module Fediverse
           described_class.remote_follow_url('mtancoigne', 'mamot.fr')
         end.to raise_error ActiveRecord::RecordNotFound
       end
+
+      it 'fetches application actors' do
+        VCR.use_cassette 'fediverse/webfinger/application_actor_200' do
+          url = described_class.webfinger('mastodon.social', 'mastodon.social')
+          expect(url).to eq 'https://mastodon.social/actor'
+        end
+      end
     end
 
     describe '#fetch_actor_url' do
@@ -250,6 +257,13 @@ module Fediverse
         VCR.use_cassette 'fediverse/webfinger/fetch_actor_url_get' do
           actor = described_class.fetch_actor_url('https://mamot.fr/users/mtancoigne')
           expect(actor.public_key).to include 'BEGIN PUBLIC KEY'
+        end
+      end
+
+      it 'saves shared inbox url' do
+        VCR.use_cassette 'fediverse/webfinger/fetch_actor_url_get' do
+          actor = described_class.fetch_actor_url('https://mamot.fr/users/mtancoigne')
+          expect(actor.shared_inbox_url).to eq 'https://mamot.fr/inbox'
         end
       end
 

@@ -165,6 +165,14 @@ module Fedipub
         end
       end
 
+      it 'creates application actor' do
+        VCR.use_cassette 'actor/find_or_create_by_account_application_actor_get' do
+          expect do
+            described_class.find_or_create_by_account('@mastodon.social@mastodon.social')
+          end.to change(described_class, :count).by 1
+        end
+      end
+
       it 'does not create existing distant actor' do
         VCR.use_cassette 'actor/find_or_create_by_account_get' do
           existing_distant_actor
@@ -323,7 +331,7 @@ module Fedipub
 
         context 'with a profile_url_method defined' do
           it 'returns the value from the defined route helper' do
-            expected_url = Rails.application.routes.url_helpers.user_url(existing_local_actor.entity)
+            expected_url = ::Rails.application.routes.url_helpers.user_url(existing_local_actor.entity)
             expect(existing_local_actor.profile_url).to eq expected_url
           end
         end
@@ -362,6 +370,7 @@ module Fedipub
         end
 
         it 'returns nil when not set' do
+          existing_distant_actor.update!(shared_inbox_url: nil)
           expect(existing_distant_actor.shared_inbox_url).to be_nil
         end
       end
@@ -476,7 +485,7 @@ module Fedipub
 
       context 'with a distant actor' do
         before do
-          existing_distant_actor.update! username: 'old_username'
+          existing_distant_actor.update! username: 'old_username', shared_inbox_url: nil
         end
 
         it 'updates the actor' do
@@ -496,6 +505,12 @@ module Fedipub
           expect(existing_distant_actor.reload).not_to be_tombstoned
           expect(Fedipub.logger).to have_received(:info) do |&block|
             expect(block.call).to include('Restored', distant_url)
+          end
+        end
+
+        it 'fills in missing shared inbox url' do
+          VCR.use_cassette 'actor/find_or_create_by_federation_url_get' do
+            expect { existing_distant_actor.sync! }.to change { existing_distant_actor.reload.shared_inbox_url }.from(nil).to('https://mamot.fr/inbox')
           end
         end
 
@@ -587,7 +602,7 @@ module Fedipub
 
       context 'with a distant actor that cannot be found' do
         before do
-          not_found = Fedipub::Utils::JsonRequest::UnhandledResponseStatus.new('Unhandled status code 404', status: 404)
+          not_found = Fedipub::Errors::UnhandledResponseStatus.new('Unhandled status code 404', status: 404)
           allow(Fedipub::Utils::JsonRequest).to receive(:get_json).with(distant_url, anything).and_raise(not_found)
         end
 

@@ -152,7 +152,7 @@ module Fediverse
       # @raise [ActiveRecord::RecordNotFound] when the response is invalid
       def get_json(url, params = {})
         Fedipub::Utils::JsonRequest.get_json(url, params: params, headers: { accept: 'application/json' })
-      rescue Fedipub::Utils::JsonRequest::UnhandledResponseStatus => e
+      rescue Fedipub::Errors::UnhandledResponseStatus => e
         Fedipub.logger.debug { e.message }
         raise GoneError, "#{url} is gone" if e.status == 410
 

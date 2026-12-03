@@ -36,7 +36,7 @@ module Fedipub
           return nil unless local_url? url
 
           uri = URI.parse(url)
-          Rails.application.routes.recognize_path(uri.path, method: :get)
+          ::Rails.application.routes.recognize_path(uri.path, method: :get)
         rescue URI::InvalidURIError, ActionController::RoutingError
           nil
         end

@@ -79,6 +79,13 @@ RSpec.describe 'POST federation/actors/:actor_id/inbox with a Note to become a P
             expect { make_request }.not_to change(Fedipub::Actor, :count)
           end
         end
+
+        it 'provides the actor ID to the inbox object' do
+          allow(Fediverse::Inbox).to receive(:dispatch_request).and_call_original
+          Post.new
+          VCR.use_cassette('dummy/fediverse/request/get_note_comment_200') { make_request }
+          expect(Fediverse::Inbox).to have_received(:dispatch_request).with(anything, actor_id: local_actor.id.to_s)
+        end
       end
 
       context 'when the actor does not exist' do

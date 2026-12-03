@@ -5,7 +5,7 @@ module Fedipub
     module_function
 
     def json_ld_context(additional: nil)
-      Fedipub::Utils::Context.generate(additional: additional)
+      Fedipub::Utils::Context.new.merge!(additional).data
     end
 
     def route_helpers

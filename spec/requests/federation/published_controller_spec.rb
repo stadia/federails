@@ -8,13 +8,13 @@ RSpec.describe '/federation/published', type: :request do
     let(:entity) { Fixtures::Classes::FakeArticleDataModel.create! fedipub_actor: actor, title: 'title', content: 'content', user: user }
 
     it 'rejects badly-signed requests when signatures are required' do
-      allow(Fedipub::ServerController).to receive(:require_signature?).and_return(true)
+      allow(Fedipub::Rails::ServerController).to receive(:require_signature?).and_return(true)
       get fedipub.server_published_url(:articles, entity), headers: { accept: Mime[:activitypub], signature: 'poop' }
       expect(response).to have_http_status :unauthorized
     end
 
     it 'rejects unsigned requests when signatures are required' do
-      allow(Fedipub::ServerController).to receive(:require_signature?).and_return(true)
+      allow(Fedipub::Rails::ServerController).to receive(:require_signature?).and_return(true)
       get fedipub.server_published_url(:articles, entity), headers: { accept: Mime[:activitypub] }
       expect(response).to have_http_status :unauthorized
     end
@@ -76,7 +76,7 @@ RSpec.describe '/federation/published', type: :request do
         get fedipub.server_published_url(publishable_type: 'articles', id: deleted_entity.id, format: :json)
 
         expect(response).to have_http_status(:gone)
-        expect(response.parsed_body['error']).to eq 'Fedipub::DataEntity::TombstonedError'
+        expect(response.parsed_body['error']).to eq 'Fedipub::Errors::TombstonedError'
       end
     end
   end

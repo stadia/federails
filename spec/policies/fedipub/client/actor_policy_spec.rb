@@ -8,11 +8,10 @@ RSpec.describe Fedipub::Client::ActorPolicy, type: :policy do
 
   permissions '.scope' do
     it 'returns all the actors' do
-      FactoryBot.create_list :user, 2
-      FactoryBot.create :distant_actor
+      local_actors = FactoryBot.create_list(:user, 2).map(&:fedipub_actor)
+      distant_actor = FactoryBot.create :distant_actor
 
-      # Plus the one created in the "before :suite" in rails helper
-      expect(scope.count).to eq 4
+      expect(scope.all).to contain_exactly(*local_actors, distant_actor)
     end
   end
 

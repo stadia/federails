@@ -10,7 +10,7 @@ RSpec.describe '/well-known', type: :request do
     end
 
     it 'rejects badly-signed requests when signatures are required' do
-      allow(Fedipub::ServerController).to receive(:require_signature?).and_return(true)
+      allow(Fedipub::Rails::ServerController).to receive(:require_signature?).and_return(true)
       get fedipub.webfinger_url, params: { resource: "acct:#{user.id}@localhost" }, headers: { signature: 'poop' }
       expect(response).to have_http_status :unauthorized
     end
@@ -21,7 +21,7 @@ RSpec.describe '/well-known', type: :request do
     end
 
     it 'rejects unsigned requests when signatures are required' do
-      allow(Fedipub::ServerController).to receive(:require_signature?).and_return(true)
+      allow(Fedipub::Rails::ServerController).to receive(:require_signature?).and_return(true)
       get fedipub.webfinger_url, params: { resource: "acct:#{user.id}@localhost" }
       expect(response).to have_http_status :unauthorized
     end
@@ -121,7 +121,7 @@ RSpec.describe '/well-known', type: :request do
           get fedipub.webfinger_url, params: { resource: actor.federated_url }, headers: { accept: accept }
           expect(response).to have_http_status :gone
           if accept == 'application/json'
-            expect(response.parsed_body['error']).to eq 'Fedipub::Actor::TombstonedError'
+            expect(response.parsed_body['error']).to eq 'Fedipub::Errors::TombstonedError'
           else
             expect(response.body).to be_blank
           end
@@ -131,7 +131,7 @@ RSpec.describe '/well-known', type: :request do
           get fedipub.webfinger_url, params: { resource: actor.acct_uri }, headers: { accept: accept }
           expect(response).to have_http_status :gone
           if accept == 'application/json'
-            expect(response.parsed_body['error']).to eq 'Fedipub::Actor::TombstonedError'
+            expect(response.parsed_body['error']).to eq 'Fedipub::Errors::TombstonedError'
           else
             expect(response.body).to be_blank
           end
@@ -185,13 +185,13 @@ RSpec.describe '/well-known', type: :request do
     end
 
     it 'rejects badly-signed requests when signatures are required' do
-      allow(Fedipub::ServerController).to receive(:require_signature?).and_return(true)
+      allow(Fedipub::Rails::ServerController).to receive(:require_signature?).and_return(true)
       get fedipub.host_meta_url, headers: { signature: 'poop' }
       expect(response).to have_http_status :unauthorized
     end
 
     it 'rejects unsigned requests when signatures are required' do
-      allow(Fedipub::ServerController).to receive(:require_signature?).and_return(true)
+      allow(Fedipub::Rails::ServerController).to receive(:require_signature?).and_return(true)
       get fedipub.host_meta_url
       expect(response).to have_http_status :unauthorized
     end

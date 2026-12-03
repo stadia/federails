@@ -68,7 +68,7 @@ RSpec.describe Fedipub::Utils::Host do
         url = "#{actor.followers_url}?page=1"
 
         expect(described_class.local_route(url)).to include(
-          controller: 'fedipub/server/actors',
+          controller: 'fedipub/rails/server/actors',
           action:     'followers',
           id:         actor.to_param
         )

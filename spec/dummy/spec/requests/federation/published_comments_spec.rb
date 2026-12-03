@@ -20,7 +20,19 @@ RSpec.describe '/federation/published', type: :request do
       get fedipub.server_published_url(publishable_type: 'comments', id: comment.id)
       json = response.parsed_body
       expect(json['@context']).to include('https://purl.archive.org/miscellany')
-      expect(json['@context']).to include({ 'Hashtag' => 'as:Hashtag' })
+      expect(json['@context']).to include(hash_including('Hashtag' => 'as:Hashtag'))
+    end
+
+    it 'includes interactionPolicy JSON-LD context' do
+      get fedipub.server_published_url(publishable_type: 'comments', id: comment.id)
+      json = response.parsed_body
+      expect(json['@context']).to include(hash_including('gts' => 'https://gotosocial.org/ns#'))
+    end
+
+    it 'includes interactionPolicy' do
+      get fedipub.server_published_url(publishable_type: 'comments', id: comment.id)
+      json = response.parsed_body
+      expect(json['interactionPolicy']).to eq({ 'canQuote' => { 'automaticApproval' => ['https://www.w3.org/ns/activitystreams#Public'] } })
     end
 
     context 'when the comment does not exist' do

@@ -1,21 +1,14 @@
 require 'rails_helper'
 
 RSpec.describe Fedipub do
-  describe '#logger' do
-    let(:original_logger) { Fedipub::Configuration.logger }
+  describe '.logger=' do
+    let!(:original_logger) { described_class.logger }
 
-    after do
-      described_class.configure do |config|
-        config.logger = original_logger
-      end
-    end
+    after { described_class.logger = original_logger }
 
-    it 'returns the configured logger' do
-      custom_logger = Logger.new($stdout)
-
-      described_class.configure do |config|
-        config.logger = custom_logger
-      end
+    it 'replaces the logger used by Fedipub' do
+      custom_logger = Logger.new(nil)
+      described_class.logger = custom_logger
 
       expect(described_class.logger).to be custom_logger
     end

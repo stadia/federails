@@ -9,7 +9,11 @@ module Fedipub
         Fedipub::SerializerSupport.json_ld_context if include_context?
       end
 
+      # A distant activity (e.g. a received Follow or QuoteRequest nested in an Accept) keeps its own id
       attribute :id do |activity|
+        remote_id = activity.try(:federated_url)
+        next remote_id if remote_id.present? && !activity.actor.local?
+
         Fedipub::SerializerSupport.route_helpers.server_actor_activity_url(activity.actor, activity)
       end
 
@@ -55,11 +59,20 @@ module Fedipub
         when Fedipub::Actor
           Fedipub::Server::ActorResource.new(entity).serializable_hash.except(:@context)
         else
-          return entity.to_activitypub_object if entity.respond_to?(:to_activitypub_object)
+          return activitypub_object(entity) if entity.respond_to?(:to_activitypub_object)
           return entity.federated_url if entity.respond_to?(:federated_url)
 
           nil
         end
+      end
+
+      # Same object as PublishableResource renders, so delivered posts carry their interactionPolicy too
+      def activitypub_object(entity)
+        return entity.to_activitypub_object unless entity.respond_to?(:interaction_policy)
+
+        data = Fedipub::Server::PublishableResource.new(entity).publishable_data(entity)
+        contexts = data.delete(:@context).compact
+        contexts.empty? ? data : data.merge('@context': contexts)
       end
     end
   end

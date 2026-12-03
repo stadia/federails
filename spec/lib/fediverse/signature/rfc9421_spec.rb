@@ -61,19 +61,19 @@ RSpec.describe Fediverse::Signature::Rfc9421 do
 
     it 'throws signature error if sender could not be found' do
       allow(Fedipub::Actor).to receive(:find_or_create_by_federation_url).and_return(nil)
-      expect { described_class.verify!(request: signed_request) }.to raise_error(Fediverse::Signature::BadSignature)
+      expect { described_class.verify!(request: signed_request) }.to raise_error(Fedipub::Errors::BadSignature)
     end
 
     it 'throws signature error if signature is bad' do
       bad_request = signed_request
       bad_request.headers['Signature'] = 'sig1=::'
-      expect { described_class.verify!(request: signed_request) }.to raise_error(Fediverse::Signature::BadSignature)
+      expect { described_class.verify!(request: signed_request) }.to raise_error(Fedipub::Errors::BadSignature)
     end
 
     it 'throws signature error if input is wrong' do
       bad_request = signed_request
       bad_request.headers['Signature-Input'] = "sig1=(\"@method\");created=#{Time.now.utc.to_i}"
-      expect { described_class.verify!(request: signed_request) }.to raise_error(Fediverse::Signature::BadSignature)
+      expect { described_class.verify!(request: signed_request) }.to raise_error(Fedipub::Errors::BadSignature)
     end
   end
 
@@ -140,12 +140,12 @@ RSpec.describe Fediverse::Signature::Rfc9421 do
 
     it 'rejects signatures that do not cover the target URI' do
       expect { described_class.verify!(request: incoming_request(components: %w[@method])) }
-        .to raise_error(Fediverse::Signature::BadSignature, /@target-uri/)
+        .to raise_error(Fedipub::Errors::BadSignature, /@target-uri/)
     end
 
     it 'rejects signatures on requests with a body that do not cover the content digest' do
       expect { described_class.verify!(request: incoming_request(components: %w[@method @target-uri], body: '{}')) }
-        .to raise_error(Fediverse::Signature::BadSignature, /content-digest/)
+        .to raise_error(Fedipub::Errors::BadSignature, /content-digest/)
     end
   end
 
@@ -180,19 +180,19 @@ RSpec.describe Fediverse::Signature::Rfc9421 do
 
     it 'does not refresh a recently updated sender' do
       allow(Linzer).to receive(:verify).and_raise(Linzer::VerifyError, 'bad')
-      expect { described_class.verify!(request: request) }.to raise_error(Fediverse::Signature::BadSignature)
+      expect { described_class.verify!(request: request) }.to raise_error(Fedipub::Errors::BadSignature)
       expect(sender).not_to have_received(:sync!)
     end
 
     it 'converts sender lookup failures into bad signatures' do
       allow(Fedipub::Actor).to receive(:find_or_create_by_federation_url).and_raise(ActiveRecord::RecordNotFound)
-      expect { described_class.verify!(request: request) }.to raise_error(Fediverse::Signature::BadSignature)
+      expect { described_class.verify!(request: request) }.to raise_error(Fedipub::Errors::BadSignature)
     end
 
     it 'converts an invalid public key into a bad signature' do
       allow(described_class).to receive(:linzer_public_key).and_call_original
       sender.public_key = 'not a key'
-      expect { described_class.verify!(request: request) }.to raise_error(Fediverse::Signature::BadSignature, /Invalid public key/)
+      expect { described_class.verify!(request: request) }.to raise_error(Fedipub::Errors::BadSignature, /Invalid public key/)
     end
 
     it 'converts an invalid public key fetched while refreshing into a bad signature' do
@@ -200,7 +200,7 @@ RSpec.describe Fediverse::Signature::Rfc9421 do
       allow(described_class).to receive(:linzer_public_key).and_call_original
       allow(Linzer).to receive(:verify).and_raise(Linzer::VerifyError, 'bad')
       allow(sender).to receive(:sync!) { sender.public_key = 'not a key' }
-      expect { described_class.verify!(request: request) }.to raise_error(Fediverse::Signature::BadSignature, /Invalid public key/)
+      expect { described_class.verify!(request: request) }.to raise_error(Fedipub::Errors::BadSignature, /Invalid public key/)
     end
   end
 
@@ -221,12 +221,12 @@ RSpec.describe Fediverse::Signature::Rfc9421 do
 
     it 'rejects signatures created too far in the future' do
       request.headers['Signature-Input'] = request.headers['Signature-Input'].sub(/created=\d+/, "created=#{2.hours.from_now.to_i}")
-      expect { described_class.verify!(request: request) }.to raise_error(Fediverse::Signature::BadSignature, /future/)
+      expect { described_class.verify!(request: request) }.to raise_error(Fedipub::Errors::BadSignature, /future/)
     end
 
     it 'rejects signatures created too long ago' do
       request.headers['Signature-Input'] = request.headers['Signature-Input'].sub(/created=\d+/, "created=#{1.hour.ago.to_i}")
-      expect { described_class.verify!(request: request) }.to raise_error(Fediverse::Signature::BadSignature, /ago/)
+      expect { described_class.verify!(request: request) }.to raise_error(Fedipub::Errors::BadSignature, /ago/)
     end
   end
 end

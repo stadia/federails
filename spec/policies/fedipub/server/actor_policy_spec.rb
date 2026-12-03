@@ -5,11 +5,10 @@ RSpec.describe Fedipub::Server::ActorPolicy, type: :policy do
   let(:scope) { Fedipub::Server::ActorPolicy::Scope.new(nil, Fedipub::Actor).resolve }
 
   permissions '.scope' do
-    it 'returns all the users' do
-      FactoryBot.create :user
+    it 'returns all the actors' do
+      actors = FactoryBot.create_list(:user, 2).map(&:fedipub_actor)
 
-      # Plus the one created in the "before :suite" in rails helper
-      expect(scope.count).to eq 2
+      expect(scope).to match_array(actors)
     end
   end
 

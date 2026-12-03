@@ -83,13 +83,13 @@ RSpec.describe Fediverse::Signature::DraftCavage12 do
 
     it 'throws signature error if sender could not be found' do
       allow(Fedipub::Actor).to receive(:find_or_create_by_federation_url).and_return(nil)
-      expect { described_class.verify!(request: signed_request) }.to raise_error(Fediverse::Signature::BadSignature)
+      expect { described_class.verify!(request: signed_request) }.to raise_error(Fedipub::Errors::BadSignature)
     end
 
     it 'fails verification if signature is bad' do
       bad_request = signed_request
       bad_request.headers['Signature'] = 'sig1=::'
-      expect { described_class.verify!(request: bad_request) }.to raise_error(Fediverse::Signature::BadSignature)
+      expect { described_class.verify!(request: bad_request) }.to raise_error(Fedipub::Errors::BadSignature)
     end
   end
 
@@ -184,17 +184,17 @@ RSpec.describe Fediverse::Signature::DraftCavage12 do
 
     it 'rejects signatures that do not cover the request target' do
       expect { described_class.verify!(request: incoming_request(headers: 'host date')) }
-        .to raise_error(Fediverse::Signature::BadSignature, /\(request-target\)/)
+        .to raise_error(Fedipub::Errors::BadSignature, /\(request-target\)/)
     end
 
     it 'rejects signatures on requests with a body that do not cover the digest' do
       expect { described_class.verify!(request: incoming_request(headers: '(request-target) host date', body: '{}')) }
-        .to raise_error(Fediverse::Signature::BadSignature, /digest/)
+        .to raise_error(Fedipub::Errors::BadSignature, /digest/)
     end
 
     it 'rejects signatures with an expired date' do
       expect { described_class.verify!(request: incoming_request(headers: '(request-target) host date', date: 2.days.ago.httpdate)) }
-        .to raise_error(Fediverse::Signature::BadSignature, /date/)
+        .to raise_error(Fedipub::Errors::BadSignature, /date/)
     end
 
     it 'includes the query string in the request target' do
@@ -217,14 +217,14 @@ RSpec.describe Fediverse::Signature::DraftCavage12 do
       allow(described_class).to receive(:do_verification).and_return(false)
       allow(sender).to receive(:sync!)
       expect { described_class.verify!(request: incoming_request(headers: '(request-target) host date')) }
-        .to raise_error(Fediverse::Signature::BadSignature)
+        .to raise_error(Fedipub::Errors::BadSignature)
       expect(sender).not_to have_received(:sync!)
     end
 
     it 'converts sender lookup failures into bad signatures' do
       allow(Fedipub::Actor).to receive(:find_or_create_by_federation_url).and_raise(ActiveRecord::RecordNotFound)
       expect { described_class.verify!(request: incoming_request(headers: '(request-target) host date')) }
-        .to raise_error(Fediverse::Signature::BadSignature)
+        .to raise_error(Fedipub::Errors::BadSignature)
     end
   end
 

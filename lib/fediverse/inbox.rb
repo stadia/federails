@@ -2,9 +2,20 @@
 # rbs_inline: enabled
 
 require 'fediverse/request'
-require 'fediverse/inbox/like_handler'
-require 'fediverse/inbox/announce_handler'
-require 'fediverse/inbox/block_handler'
+
+require 'fedipub/activity_handlers/accept_follow_handler'
+require 'fedipub/activity_handlers/announce_handler'
+require 'fedipub/activity_handlers/block_handler'
+require 'fedipub/activity_handlers/delete_handler'
+require 'fedipub/activity_handlers/follow_handler'
+require 'fedipub/activity_handlers/like_handler'
+require 'fedipub/activity_handlers/quote_request_handler'
+require 'fedipub/activity_handlers/reject_follow_handler'
+require 'fedipub/activity_handlers/undo_announce_handler'
+require 'fedipub/activity_handlers/undo_block_handler'
+require 'fedipub/activity_handlers/undo_delete_handler'
+require 'fedipub/activity_handlers/undo_follow_handler'
+require 'fedipub/activity_handlers/undo_like_handler'
 
 module Fediverse
   class Inbox
@@ -37,13 +48,14 @@ module Fediverse
       # @return [true] when the activity was successfully handled
       # @return [:duplicate] when the activity has already been processed
       # @return [false] when no handler matched or verification failed
-      def dispatch_request(payload)
+      # @param actor_id [String, nil] Actor route parameter, absent for shared inbox delivery
+      def dispatch_request(payload, actor_id: nil) # rubocop:disable Lint/UnusedMethodArgument
         return :duplicate if payload['id'].present? && Fedipub::Activity.exists?(federated_url: payload['id'])
 
         dispatched_at = Time.current
 
         if payload['type'] == 'Delete'
-          result = DeleteHandler.dispatch_delete_request(payload)
+          result = Fedipub::ActivityHandlers::DeleteHandler.perform(payload)
           record_processed_activity(payload, dispatched_at) if result
           return result
         end
@@ -185,7 +197,7 @@ module Fediverse
       #: (String) -> bool
       def local_collection_url?(url)
         route = Fedipub::Utils::Host.local_route(url)
-        route.present? && route[:controller] == 'fedipub/server/actors' && route[:action] == 'followers'
+        route.present? && route[:controller] == 'fedipub/rails/server/actors' && route[:action] == 'followers'
       rescue URI::InvalidURIError, ActionController::RoutingError
         false
       end
@@ -196,7 +208,7 @@ module Fediverse
         route = Fedipub::Utils::Host.local_route(url)
         return false if route.blank?
 
-        %w[fedipub/server/actors fedipub/server/followings fedipub/server/activities fedipub/server/published].include?(route[:controller])
+        %w[fedipub/rails/server/actors fedipub/rails/server/followings fedipub/rails/server/activities fedipub/rails/server/published].include?(route[:controller])
       rescue URI::InvalidURIError, ActionController::RoutingError
         false
       end
@@ -228,14 +240,18 @@ module Fediverse
       end
     end
 
-    register_handler 'Like', '*', Fediverse::Inbox::LikeHandler, :handle_like
-    register_handler 'Undo', 'Like', Fediverse::Inbox::LikeHandler, :handle_undo_like
-    register_handler 'Announce', '*', Fediverse::Inbox::AnnounceHandler, :handle_announce
-    register_handler 'Undo', 'Announce', Fediverse::Inbox::AnnounceHandler, :handle_undo_announce
-    register_handler 'Block', '*', Fediverse::Inbox::BlockHandler, :handle_block
-    register_handler 'Undo', 'Block', Fediverse::Inbox::BlockHandler, :handle_undo_block
+    register_handler 'Follow', '*', Fedipub::ActivityHandlers::FollowHandler, :perform
+    register_handler 'Accept', 'Follow', Fedipub::ActivityHandlers::AcceptFollowHandler, :perform
+    register_handler 'Reject', 'Follow', Fedipub::ActivityHandlers::RejectFollowHandler, :perform
+    register_handler 'Undo', 'Follow', Fedipub::ActivityHandlers::UndoFollowHandler, :perform
+    register_handler 'Delete', '*', Fedipub::ActivityHandlers::DeleteHandler, :perform
+    register_handler 'Undo', 'Delete', Fedipub::ActivityHandlers::UndoDeleteHandler, :perform
+    register_handler 'Like', '*', Fedipub::ActivityHandlers::LikeHandler, :perform
+    register_handler 'Undo', 'Like', Fedipub::ActivityHandlers::UndoLikeHandler, :perform
+    register_handler 'Announce', '*', Fedipub::ActivityHandlers::AnnounceHandler, :perform
+    register_handler 'Undo', 'Announce', Fedipub::ActivityHandlers::UndoAnnounceHandler, :perform
+    register_handler 'Block', '*', Fedipub::ActivityHandlers::BlockHandler, :perform
+    register_handler 'Undo', 'Block', Fedipub::ActivityHandlers::UndoBlockHandler, :perform
+    register_handler 'QuoteRequest', '*', Fedipub::ActivityHandlers::QuoteRequestHandler, :perform
   end
 end
-
-require 'fediverse/inbox/follow_handler'
-require 'fediverse/inbox/delete_handler'

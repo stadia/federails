@@ -1,0 +1,221 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: http://mastodon.social/.well-known/webfinger?resource=acct%3Amastodon.social%40mastodon.social
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Content-Type:
+      - application/ld+json; profile="https://www.w3.org/ns/activitystreams"
+      Accept:
+      - application/json
+      User-Agent:
+      - Faraday v2.15.1
+      Accept-Signature:
+      - sig1=()
+      signature:
+      - 'sig1=:Wt1P+bKqifbjZyI27BCtGkf87Zp8SKDhAbN6AqBkbU0gVkgu0EOgNB2Pt+BRY99zHEOWKE2znbK5EI9Q6GfIYSdEp5yLn6zpb1h/v1nEZSTqPGsByt1RGng01z643nfA+Gm9YhDDfavzO88ged06euxwg+6DqM0Vo1i0OXajX2cjLyf6X3f3031TlOsUVkKgIMKLYFYwASLEh6TyzLJJxRDCOnuhHbUQ59NUXEMOmwaLMwi1kPyfO742CpbDwy1B6wHywe3jIX5RRi7ubWuTcO4RD281WIVQHU95aN/Te26qAJ++0aZL0nfM5FGJEzcUZj1jCB67yU2WQ9od/sXkgQ==:'
+      signature-input:
+      - sig1=("@method" "@target-uri");created=1795454773;keyid="http://localhost/federation/actors/aadb61a5-f41f-4ce7-b49d-b51a7b419418#main-key";alg="rsa-v1_5-sha256"
+  response:
+    status:
+      code: 301
+      message: Moved Permanently
+    headers:
+      connection:
+      - close
+      content-length:
+      - '0'
+      server:
+      - Varnish
+      retry-after:
+      - '0'
+      location:
+      - https://mastodon.social/.well-known/webfinger?resource=acct%3Amastodon.social%40mastodon.social
+      accept-ranges:
+      - bytes
+      date:
+      - Mon, 23 Nov 2026 17:26:13 GMT
+      via:
+      - 1.1 varnish
+      x-served-by:
+      - cache-lcy-egml8630076-LCY
+      x-cache:
+      - HIT
+      x-cache-hits:
+      - '0'
+      x-timer:
+      - S1795454774.536428,VS0,VE0
+      strict-transport-security:
+      - max-age=31557600
+      alt-svc:
+      - h3=":443";ma=86400,h3-29=":443";ma=86400,h3-27=":443";ma=86400
+    body:
+      encoding: UTF-8
+      string: ''
+  recorded_at: Mon, 23 Nov 2026 17:26:13 GMT
+- request:
+    method: get
+    uri: https://mastodon.social/.well-known/webfinger?resource=acct%3Amastodon.social%40mastodon.social
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Content-Type:
+      - application/ld+json; profile="https://www.w3.org/ns/activitystreams"
+      Accept:
+      - application/json
+      User-Agent:
+      - Faraday v2.15.1
+      Accept-Signature:
+      - sig1=()
+      signature:
+      - 'sig1=:Wt1P+bKqifbjZyI27BCtGkf87Zp8SKDhAbN6AqBkbU0gVkgu0EOgNB2Pt+BRY99zHEOWKE2znbK5EI9Q6GfIYSdEp5yLn6zpb1h/v1nEZSTqPGsByt1RGng01z643nfA+Gm9YhDDfavzO88ged06euxwg+6DqM0Vo1i0OXajX2cjLyf6X3f3031TlOsUVkKgIMKLYFYwASLEh6TyzLJJxRDCOnuhHbUQ59NUXEMOmwaLMwi1kPyfO742CpbDwy1B6wHywe3jIX5RRi7ubWuTcO4RD281WIVQHU95aN/Te26qAJ++0aZL0nfM5FGJEzcUZj1jCB67yU2WQ9od/sXkgQ==:'
+      signature-input:
+      - sig1=("@method" "@target-uri");created=1795454773;keyid="http://localhost/federation/actors/aadb61a5-f41f-4ce7-b49d-b51a7b419418#main-key";alg="rsa-v1_5-sha256"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      connection:
+      - keep-alive
+      content-length:
+      - '659'
+      x-request-id:
+      - a75bb88b-2856-4aef-a500-be32eb8abbc7
+      x-frame-options:
+      - DENY
+      content-security-policy:
+      - 'base-uri ''none''; default-src ''none''; frame-ancestors ''none''; font-src
+        ''self'' https://mastodon.social; img-src ''self'' data: blob: https://mastodon.social
+        https://files.mastodon.social; media-src ''self'' data: https://mastodon.social
+        https://files.mastodon.social; manifest-src ''self'' https://mastodon.social;
+        form-action ''self''; child-src ''self'' blob: https://mastodon.social; worker-src
+        ''self'' blob: https://mastodon.social; connect-src ''self'' data: blob: https://mastodon.social
+        https://files.mastodon.social wss://streaming.mastodon.social; script-src
+        ''self'' https://mastodon.social ''wasm-unsafe-eval''; frame-src ''self''
+        https:; style-src ''self'' https://mastodon.social ''nonce-NI6P+BjviArNy7Qy/llpTg=='''
+      x-xss-protection:
+      - '0'
+      x-runtime:
+      - '0.014146'
+      referrer-policy:
+      - same-origin
+      server:
+      - Mastodon
+      x-content-type-options:
+      - nosniff
+      etag:
+      - W/"8c23ed8345d70cddb13615fcf600bb93"
+      cache-control:
+      - max-age=259200, public
+      content-type:
+      - application/jrd+json; charset=utf-8
+      via:
+      - 1.1 varnish, 1.1 varnish
+      accept-ranges:
+      - bytes
+      age:
+      - '188761'
+      date:
+      - Mon, 23 Nov 2026 17:26:13 GMT
+      x-served-by:
+      - cache-fra-etou8220133-FRA, cache-fra-etou8220078-FRA, cache-lcy-egml8630061-LCY
+      x-cache:
+      - MISS, HIT, HIT
+      x-cache-hits:
+      - 0, 21616, 0
+      x-timer:
+      - S1795454774.586466,VS0,VE1
+      vary:
+      - Origin
+      strict-transport-security:
+      - max-age=31557600
+      alt-svc:
+      - h3=":443";ma=86400,h3-29=":443";ma=86400,h3-27=":443";ma=86400
+    body:
+      encoding: UTF-8
+      string: '{"subject":"acct:mastodon.social@mastodon.social","aliases":["https://mastodon.social/actor"],"links":[{"rel":"http://webfinger.net/rel/profile-page","type":"text/html","href":"https://mastodon.social/about/more?instance_actor=true"},{"rel":"self","type":"application/activity+json","href":"https://mastodon.social/actor"},{"rel":"http://ostatus.org/schema/1.0/subscribe","template":"https://mastodon.social/authorize_interaction?uri={uri}"},{"rel":"https://w3id.org/fep/3b86/Create","template":"https://mastodon.social/share?text={content}"},{"rel":"https://w3id.org/fep/3b86/Object","template":"https://mastodon.social/authorize_interaction?uri={object}"}]}'
+  recorded_at: Mon, 23 Nov 2026 17:26:13 GMT
+- request:
+    method: get
+    uri: https://mastodon.social/actor
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Content-Type:
+      - application/ld+json; profile="https://www.w3.org/ns/activitystreams"
+      Accept:
+      - application/json
+      User-Agent:
+      - Faraday v2.15.1
+      Accept-Signature:
+      - sig1=()
+      signature:
+      - 'sig1=:jvqloicu5lVWkj5v2d/IRMMrDBAYP6hUpFXnvEqfc/rMZ0RuguMDtZBdFnQABzKaE6nsBxbsmFvJMdznckzA5ivdX0SSuxIir9PoyaiXQOoYD+ObqMOvSKPL9oQjFWhRyJxYzzSTcAlEuQHcRWb3xMpmjyEna6zSxoNBUr+Y/ksCQM49bwp5BkKMNQr55FXe7STNZqggjM9qXVQep19w2zxMep3rEYhKwSuv1ZLBaEI9YmmFcr5nN+YfC/0DOudOU6lneKKRFfHONl88L69c0WnKeiVFUQuZHFa6JP37McogKa8OJIV/7jt6RdaVJpUwks+Lk0kF1fASH68nabOHYw==:'
+      signature-input:
+      - sig1=("@method" "@target-uri");created=1795454773;keyid="http://localhost/federation/actors/aadb61a5-f41f-4ce7-b49d-b51a7b419418#main-key";alg="rsa-v1_5-sha256"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      connection:
+      - keep-alive
+      content-length:
+      - '2197'
+      cache-control:
+      - max-age=600, public
+      content-type:
+      - application/activity+json; charset=utf-8
+      server:
+      - Mastodon
+      x-xss-protection:
+      - '0'
+      etag:
+      - W/"430a7c88cb77fc1892df34e52a801c9a"
+      x-runtime:
+      - '0.014615'
+      referrer-policy:
+      - same-origin
+      x-content-type-options:
+      - nosniff
+      content-security-policy:
+      - default-src 'none'; frame-ancestors 'none'; form-action 'none'
+      x-request-id:
+      - 43973801-ef6e-41d3-9d61-edcd76df27b3
+      x-frame-options:
+      - DENY
+      via:
+      - 1.1 varnish, 1.1 varnish
+      accept-ranges:
+      - bytes
+      age:
+      - '0'
+      date:
+      - Mon, 23 Nov 2026 17:26:13 GMT
+      x-served-by:
+      - cache-fra-etou8220106-FRA, cache-fra-etou8220150-FRA, cache-lcy-egml8630028-LCY
+      x-cache:
+      - MISS, HIT, HIT
+      x-cache-hits:
+      - 0, 0, 0
+      x-timer:
+      - S1795454774.694703,VS0,VE86
+      vary:
+      - Accept, X-Requested-With, accept-encoding
+      strict-transport-security:
+      - max-age=31557600
+      alt-svc:
+      - h3=":443";ma=86400,h3-29=":443";ma=86400,h3-27=":443";ma=86400
+    body:
+      encoding: UTF-8
+      string: '{"@context":["https://www.w3.org/ns/activitystreams","https://w3id.org/security/v1","https://purl.archive.org/socialweb/webfinger",{"manuallyApprovesFollowers":"as:manuallyApprovesFollowers","toot":"http://joinmastodon.org/ns#","featured":{"@id":"toot:featured","@type":"@id"},"featuredTags":{"@id":"toot:featuredTags","@type":"@id"},"alsoKnownAs":{"@id":"as:alsoKnownAs","@type":"@id"},"movedTo":{"@id":"as:movedTo","@type":"@id"},"schema":"http://schema.org#","PropertyValue":"schema:PropertyValue","value":"schema:value","discoverable":"toot:discoverable","suspended":"toot:suspended","memorial":"toot:memorial","indexable":"toot:indexable","attributionDomains":{"@id":"toot:attributionDomains","@container":"@set"},"showFeatured":"toot:showFeatured","showMedia":"toot:showMedia","showRepliesInMedia":"toot:showRepliesInMedia","gts":"https://gotosocial.org/ns#","interactionPolicy":{"@id":"gts:interactionPolicy","@type":"@id"},"canFeature":{"@id":"https://w3id.org/fep/7aa9#canFeature","@type":"@id"},"canQuote":{"@id":"gts:canQuote","@type":"@id"},"automaticApproval":{"@id":"gts:automaticApproval","@type":"@id"},"manualApproval":{"@id":"gts:manualApproval","@type":"@id"},"featuredCollections":{"@id":"https://w3id.org/fep/7aa9#featuredCollections","@type":"@id"}}],"id":"https://mastodon.social/actor","type":"Application","preferredUsername":"mastodon.social","inbox":"https://mastodon.social/actor/inbox","outbox":"https://mastodon.social/actor/outbox","publicKey":{"id":"https://mastodon.social/actor#main-key","owner":"https://mastodon.social/actor","publicKeyPem":"-----BEGIN
+        PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxgaTsw2L7KAJVEi2yu/M\nxOTleg9h3GBgi13YhyqaCw20wgSXhvd5C5Q8tMTlv5otUrYOB4CtwpkbD9gcSk3Y\n4wQAGPjmkyp9XvzckRX1FJBm7Z9owNtvcu87OaIO3JZOXH0AB3BO+j5qvDJr9KlT\neY8pbxNRAwegoFomFHWtTNQzrennkmWMbAya4IYwDUsTDHfYRR4MiWfKxhNI2HA8\nrYPRSKfKBHZBGvX+nWzLvL0Km8mCHTGGiKiHB+x6GpFkve49uB3QYRtuYeNqgyNI\n4Mn2/+JB9vJVw1HBiTVV4Gy2lc4NeY4GnrEEMQgeRj6YPm9u42auxApBl31TIs6J\nxQIDAQAB\n-----END
+        PUBLIC KEY-----\n"},"endpoints":{"sharedInbox":"https://mastodon.social/inbox"},"url":"https://mastodon.social/about/more?instance_actor=true","manuallyApprovesFollowers":true}'
+  recorded_at: Mon, 23 Nov 2026 17:26:13 GMT
+recorded_with: VCR 6.4.1
