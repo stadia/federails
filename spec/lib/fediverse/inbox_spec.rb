@@ -30,5 +30,34 @@ module Fediverse
         expect(handlers['Undo']['Delete'].keys).to include Fedipub::ActivityHandlers::UndoDeleteHandler
       end
     end
+
+    context 'when dispatching incoming activities to a specific actor inbox' do
+      let(:payload) do
+        {
+          'id'     => 'https://allowed.com/abc1234',
+          'actor'  => distant_actor.federated_url,
+          'to'     => [local_actor.federated_url],
+          'type'   => 'Follow',
+          'object' => local_actor.federated_url,
+        }
+      end
+
+      before do
+        allow(Fediverse::Request).to receive(:dereference).with(local_actor.federated_url).and_return({ 'id' => local_actor.federated_url, 'type' => 'Person' })
+      end
+
+      it 'dispatches activities' do
+        allow(Fedipub::ActivityHandlers::FollowHandler).to receive(:perform)
+        described_class.dispatch_request(payload, actor_id: local_actor.id)
+        expect(Fedipub::ActivityHandlers::FollowHandler).to have_received(:perform).once
+      end
+
+      it 'does not dispatch activities coming from blocked users' do
+        allow(Fedipub::ActivityHandlers::FollowHandler).to receive(:perform)
+        local_actor.block! distant_actor
+        described_class.dispatch_request(payload, actor_id: local_actor.id)
+        expect(Fedipub::ActivityHandlers::FollowHandler).not_to have_received(:perform)
+      end
+    end
   end
 end
