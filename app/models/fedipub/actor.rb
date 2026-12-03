@@ -303,6 +303,7 @@ module Fedipub
 
     def create_fedipub_activity(action, actor: self, to: nil, cc: nil)
       return unless local
+      return if actor.blocked_by?(self)
 
       Activity.create! actor: actor, action: action, entity: self, to: to, cc: cc
     end

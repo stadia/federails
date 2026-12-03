@@ -26,7 +26,7 @@ module Fedipub
                                instrument:    activity_hash['instrument'])
 
         # Inform the object that there's a new quote request
-        object.try(:on_new_quote_request, activity) if activity.persisted?
+        object.try(:on_new_quote_request, activity) if activity&.persisted?
 
         activity
       end
