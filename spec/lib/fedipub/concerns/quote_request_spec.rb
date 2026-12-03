@@ -35,6 +35,12 @@ RSpec.describe Fedipub::Concerns::QuoteRequest do
       expect(approval.interacting_object_url).to eq request.instrument
     end
 
+    it 'QuoteAuthorization interacting_object_url refers to an embedded quoting post by its id' do
+      request.update!(instrument: { 'id' => 'https://example.com/user/bob/quotes/1', 'type' => 'Note' })
+      request.accept_quote_request!
+      expect(Fedipub::ApprovalStamp.last.interacting_object_url).to eq 'https://example.com/user/bob/quotes/1'
+    end
+
     it 'creates an activity' do
       expect { request.accept_quote_request! }.to change(Fedipub::Activity, :count).by(1)
     end
