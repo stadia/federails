@@ -399,6 +399,11 @@ RSpec.describe '/federation/actors', type: :request do
       expect(response.parsed_body['id']).to match(%r{http://localhost/federation/actors/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}})
     end
 
+    it 'includes a profile url' do
+      get fedipub.server_actor_url(Fedipub::Actor.application_actor), headers: { accept: Mime[:activitypub] }
+      expect(response.parsed_body['url']).to eq response.parsed_body['id']
+    end
+
     it 'has an inbox' do
       get fedipub.server_actor_url(Fedipub::Actor.application_actor), headers: { accept: Mime[:activitypub] }
       expect(response.parsed_body['inbox']).to be_present
@@ -419,16 +424,23 @@ RSpec.describe '/federation/actors', type: :request do
       expect(response.parsed_body['publicKey']['publicKeyPem']).to be_present
     end
 
-    it 'allows unsigned requests' do
+    it 'does not verify signatures, even when they are required' do
       allow(Fedipub::Rails::ServerController).to receive(:require_signature?).and_return(true)
+      allow(Fediverse::Signature).to receive(:verify!).and_call_original
       get fedipub.server_actor_url(Fedipub::Actor.application_actor), headers: { accept: Mime[:activitypub] }
+      expect(Fediverse::Signature).not_to have_received(:verify!)
+    end
+
+    it 'does not require signatures for its collections either' do
+      allow(Fedipub::Rails::ServerController).to receive(:require_signature?).and_return(true)
+      get fedipub.followers_server_actor_url(Fedipub::Actor.application_actor), headers: { accept: Mime[:activitypub] }
       expect(response).to be_successful
     end
 
-    it 'still requires signatures for its collections' do
-      allow(Fedipub::Rails::ServerController).to receive(:require_signature?).and_return(true)
-      get fedipub.followers_server_actor_url(Fedipub::Actor.application_actor), headers: { accept: Mime[:activitypub] }
-      expect(response).to have_http_status :unauthorized
+    it 'uses its federated URL as profile url' do
+      actor = Fedipub::Actor.application_actor
+      get fedipub.server_actor_url(actor), headers: { accept: Mime[:activitypub] }
+      expect(response.parsed_body['url']).to eq actor.federated_url
     end
 
     it 'does not have a generator' do

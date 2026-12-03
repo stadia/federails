@@ -6,10 +6,7 @@ module Fedipub
       class ActorsController < Fedipub::Rails::ServerController
         include Fedipub::Rails::Server::RenderCollections
 
-        # Remote servers must be able to fetch the application actor's key without signing, to verify our signed requests
-        # (`only:` would be OR-ed with `if:` when skipping, so the action is checked in the condition)
-        skip_before_action :verify_request_signature!, if: :application_actor_show?
-        before_action :set_actor, only: [:show, :followers, :following, :liked, :featured, :featured_tags]
+        prepend_before_action :set_actor, only: [:show, :followers, :following, :liked, :featured, :featured_tags]
 
         # GET /federation/actors/1
         # GET /federation/actors/1.json
@@ -70,12 +67,6 @@ module Fedipub
         end
 
         private
-
-        def application_actor_show?
-          action_name == 'show' && Actor.find_param(params[:id]).application_actor?
-        rescue ActiveRecord::RecordNotFound
-          false
-        end
 
         # Use callbacks to share common setup or constraints between actions.
         def set_actor

@@ -32,7 +32,7 @@ RSpec.describe '/federation/published', type: :request do
     it 'includes interactionPolicy' do
       get fedipub.server_published_url(publishable_type: 'comments', id: comment.id)
       json = response.parsed_body
-      expect(json['interactionPolicy']).to be_present
+      expect(json['interactionPolicy']).to eq({ 'canQuote' => { 'automaticApproval' => ['https://www.w3.org/ns/activitystreams#Public'] } })
     end
 
     context 'when the comment does not exist' do

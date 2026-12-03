@@ -37,7 +37,7 @@ module Fedipub
       attribute :outbox, &:outbox_url
       attribute :followers, &:followers_url
       attribute :following, &:followings_url
-      attribute :url, &:profile_url
+      attribute(:url) { |actor| actor.application_actor? ? actor.federated_url : actor.profile_url }
 
       attribute :endpoints do |actor|
         { sharedInbox: Fedipub::SerializerSupport.route_helpers.server_shared_inbox_url } if actor.local?

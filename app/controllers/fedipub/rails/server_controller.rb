@@ -26,6 +26,8 @@ module Fedipub
       # Skip verification entirely to avoid fetching or storing an untrusted signer for these public reads.
       # Required signatures and non-GET/HEAD requests are verified; a verification failure returns 401.
       def verify_request_signature!
+        return if @actor&.application_actor?
+
         require_signature = ServerController.require_signature?
         return if !require_signature && (request.get? || request.head?)
 

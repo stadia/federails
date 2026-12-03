@@ -1,1 +1,1 @@
-FactoryBot.create :user_known
+FactoryBot.create :user, email: 'user@example.com'

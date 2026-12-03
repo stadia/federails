@@ -83,7 +83,21 @@ Breaking changes should be prefixed by `[**BREAKING**]` (without the quotes), to
   activities stored before the rename kept `Federails::Actor` / `Federails::Activity` and their `entity` silently
   resolved to `nil`.
 
-## [0.11.0] 2026-11-18
+## [0.11.2] 2026-11-23
+
+### Fixed
+
+- Include a valid profile URL for application actor
+- Don't verify signatures for application actor requests (avoids infinite request loop)
+- Fix incorrect error handling in collection fetch
+
+## [0.11.1] 2026-11-19
+
+### Fixed
+
+- Fix incorrect `interactionPolicy` structure in JSON responses
+
+## [0.11.0] 2026-11-19
 
 ### Added
 

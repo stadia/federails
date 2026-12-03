@@ -2,5 +2,5 @@
 # rbs_inline: enabled
 
 module Fedipub
-  VERSION = '0.11.0'.freeze #: String
+  VERSION = '0.11.2'.freeze #: String
 end
