@@ -7,7 +7,7 @@
 module Fedipub
   module ActivityHandlers
     class QuoteRequestHandler
-      def self.perform(activity) # rubocop:disable Metrics/MethodLength
+      def self.perform(activity) # rubocop:disable Metrics/MethodLength, Metrics/AbcSize
         # Payloads received in inboxes are parsed JSON, with string keys
         activity_hash = Fediverse::Request.dereference(activity).deep_stringify_keys
 
