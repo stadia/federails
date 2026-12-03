@@ -32,6 +32,12 @@ module Fedipub
       let(:target) { FactoryBot.create :local_actor }
       let(:following) { described_class.build actor: follower, target_actor: target }
 
+      it 'is not valid if target blocks us' do
+        target.block! follower
+        following.validate
+        expect(following.errors[:target_actor]).to include 'is invalid'
+      end
+
       it 'executes after_followed callback in target' do
         # accept_follow is set up as our callback method
         allow(target.entity).to receive(:accept_follow)

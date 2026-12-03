@@ -6,6 +6,7 @@ module Fedipub
     enum :status, pending: 0, accepted: 1
 
     validates :target_actor_id, uniqueness: { scope: [:actor_id, :target_actor_id] }
+    validate :check_if_blocked
 
     belongs_to :actor
     belongs_to :target_actor, class_name: 'Fedipub::Actor'
@@ -43,6 +44,10 @@ module Fedipub
     end
 
     private
+
+    def check_if_blocked
+      errors.add(:target_actor, 'is invalid') if target_actor&.blocks?(actor)
+    end
 
     def locally_instigated?
       actor.local?
