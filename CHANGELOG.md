@@ -30,6 +30,12 @@ Breaking changes should be prefixed by `[**BREAKING**]` (without the quotes), to
 
 ## [Unreleased]
 
+### Added
+
+- Actor#block! added to support blocking other actors; includes a new `fedipub_blocks` database table and migration. `Like`, 
+  `Dislike`, `Follow`, `QuoteRequest` and `Announce` all check for blocks before creating activities, whether locally created 
+  or received from a remote server.
+
 ### Fixed
 
 - Process incoming `QuoteRequest` activities received in inboxes: their payload has string keys, so the actor was never found
