@@ -8,8 +8,8 @@ RSpec.describe Fedipub::ActivityHandlers::FollowHandler do
     let(:distant_following) do
       {
         'id'     => 'http://example.com/fake_following_request',
-        'actor'  => local_actor.federated_url,
-        'object' => distant_actor.federated_url,
+        'actor'  => distant_actor.federated_url,
+        'object' => local_actor.federated_url,
       }
     end
 
@@ -17,6 +17,13 @@ RSpec.describe Fedipub::ActivityHandlers::FollowHandler do
       expect do
         described_class.send(:perform, distant_following)
       end.to change(Fedipub::Following, :count).by 1
+    end
+
+    it 'does not allow following by blocked actors' do
+      local_actor.block! distant_actor
+      expect do
+        described_class.send(:perform, distant_following)
+      end.not_to change(Fedipub::Following, :count)
     end
   end
 end

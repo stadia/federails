@@ -42,6 +42,11 @@ RSpec.describe Fedipub::ActivityHandlers::QuoteRequestHandler do
       expect { described_class.perform(incoming_activity) }.not_to raise_error
     end
 
+    it 'does not allow quote requests from blocked actors' do
+      alice.fedipub_actor.block! bob
+      expect { described_class.perform(incoming_activity) }.not_to change(Fedipub::Activity, :count)
+    end
+
     it 'creates an activity in database' do
       expect { described_class.perform(incoming_activity) }.to change(Fedipub::Activity, :count).by(1)
     end
