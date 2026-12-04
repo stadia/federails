@@ -1,4 +1,4 @@
-class CreateFedipubBlocks < ActiveRecord::Migration[8.1]
+class CreateFedipubBlocks < ActiveRecord::Migration[7.2]
   def change
     create_table :fedipub_blocks do |t|
       t.belongs_to :actor, null: false, foreign_key: { to_table: :fedipub_actors }

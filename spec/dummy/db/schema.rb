@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_03_000000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_03_000000) do
   create_table "comments", force: :cascade do |t|
     t.text "content", null: false
     t.integer "user_id"
@@ -66,22 +66,22 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_03_000000) do
     t.json "extensions"
     t.boolean "local", default: false, null: false
     t.string "actor_type"
-    t.string "shared_inbox_url"
     t.datetime "tombstoned_at"
+    t.string "shared_inbox_url"
     t.index ["entity_type", "entity_id"], name: "index_fedipub_actors_on_entity", unique: true
     t.index ["federated_url"], name: "index_fedipub_actors_on_federated_url", unique: true
     t.index ["uuid"], name: "index_fedipub_actors_on_uuid", unique: true
   end
 
   create_table "fedipub_approval_stamps", force: :cascade do |t|
-    t.string "approval_type", null: false
-    t.datetime "created_at", null: false
-    t.integer "fedipub_actor_id", null: false
-    t.string "interacting_object_url", null: false
-    t.integer "interaction_target_id", null: false
-    t.string "interaction_target_type", null: false
-    t.datetime "updated_at", null: false
     t.string "uuid", null: false
+    t.string "approval_type", null: false
+    t.string "interacting_object_url", null: false
+    t.string "interaction_target_type", null: false
+    t.integer "interaction_target_id", null: false
+    t.integer "fedipub_actor_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index ["fedipub_actor_id"], name: "index_fedipub_approval_stamps_on_fedipub_actor_id"
     t.index ["interaction_target_type", "interaction_target_id"], name: "index_fedipub_approval_stamps_on_interaction_target"
   end

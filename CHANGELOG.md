@@ -30,6 +30,12 @@ Breaking changes should be prefixed by `[**BREAKING**]` (without the quotes), to
 
 ## [Unreleased]
 
+## [0.12.1] 2026-12-03
+
+### Fixed
+
+- Fixed incorrect migration version which caused problems in Rails < 8.1
+
 ## [0.12.0] 2026-12-03
 
 ### Added
