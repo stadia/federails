@@ -5,6 +5,10 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 10
+    ignore:
+      # json-ld breaks on json 3: https://github.com/ruby-rdf/json-ld/issues/68
+      - dependency-name: json
+        update-types: ["version-update:semver-major"]
     groups:
       ruby-dependencies:
         patterns:
