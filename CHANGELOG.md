@@ -30,6 +30,8 @@ Breaking changes should be prefixed by `[**BREAKING**]` (without the quotes), to
 
 ## [Unreleased]
 
+## [0.12.0] 2026-12-03
+
 ### Added
 
 - Actor#block! added to support blocking other actors; includes a new `fedipub_blocks` database table and migration. `Like`, 
