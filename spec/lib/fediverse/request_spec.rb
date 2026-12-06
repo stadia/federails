@@ -31,6 +31,27 @@ module Fediverse
 
           expect(described_class.dereference('https://example.com/actors/1')).to eq(json)
         end
+
+        it 'returns nil and logs a warning when DNS lookup fails (Faraday::ConnectionFailed)' do
+          error = Faraday::ConnectionFailed.new('Failed to open TCP connection to dead.example:443 (getaddrinfo: Name or service not known)')
+          allow(Fedipub::Utils::JsonRequest).to receive(:get_json).and_raise(error)
+          allow(Fedipub.logger).to receive(:warn)
+
+          expect(described_class.dereference('https://dead.example/notes/1')).to be_nil
+          expect(Fedipub.logger).to have_received(:warn)
+        end
+
+        it 'returns nil when the request times out (Faraday::TimeoutError)' do
+          allow(Fedipub::Utils::JsonRequest).to receive(:get_json).and_raise(Faraday::TimeoutError, 'execution expired')
+
+          expect(described_class.dereference('https://slow.example/notes/1')).to be_nil
+        end
+
+        it 'returns nil when the URL is invalid (URI::InvalidURIError)' do
+          allow(Fedipub::Utils::JsonRequest).to receive(:get_json).and_raise(URI::InvalidURIError, 'bad URI')
+
+          expect(described_class.dereference('https://bad uri')).to be_nil
+        end
       end
     end
   end
