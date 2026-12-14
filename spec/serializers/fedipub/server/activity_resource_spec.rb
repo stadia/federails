@@ -194,12 +194,14 @@ RSpec.describe Fedipub::Server::ActivityResource do
     end
 
     it 'preserves the object and interaction policy terms in a flat JSON-LD context' do
-      expect(json_result.dig('object', '@context')).to match([
-        'https://www.w3.org/ns/activitystreams',
-        'https://purl.archive.org/miscellany',
-        hash_including('Hashtag' => 'as:Hashtag'),
-        hash_including('interactionPolicy' => { '@id' => 'gts:interactionPolicy', '@type' => '@id' }),
-      ])
+      expect(json_result.dig('object', '@context')).to match(
+        [
+          'https://www.w3.org/ns/activitystreams',
+          'https://purl.archive.org/miscellany',
+          hash_including('Hashtag' => 'as:Hashtag'),
+          hash_including('interactionPolicy' => { '@id' => 'gts:interactionPolicy', '@type' => '@id' }),
+        ]
+      )
     end
   end
 
