@@ -12,17 +12,16 @@ module Fedipub
       #
       # @return [Fedipub::Block] a newly-created Block object
       def block!(actor)
-        blocked_actor = actor
-        if actor.is_a?(String)
-          blocked_actor = if actor.starts_with?('acct:') || actor.starts_with?('@')
-                            Actor.find_or_create_by_account(actor)
-                          else
-                            Actor.find_or_create_by_federation_url(actor)
-                          end
-        end
+        blocked_actor = actor.is_a?(String) ? actor_from_reference(actor) : actor
         raise ArgumentError unless blocked_actor.is_a? Actor
 
-        Block.create!(actor: self, blocked_actor: blocked_actor)
+        transaction do
+          # Stops delivering to the blocked actor as a follower; Following callbacks send an Undo for our own follow
+          Following.where(actor: self, target_actor: blocked_actor)
+                   .or(Following.where(actor: blocked_actor, target_actor: self))
+                   .destroy_all
+          Block.create!(actor: self, blocked_actor: blocked_actor)
+        end
       end
 
       # Does this actor block another?
@@ -33,6 +32,16 @@ module Fedipub
       # Is this actor blocked by another?
       def blocked_by?(actor)
         Block.where(actor: actor, blocked_actor: self).any?
+      end
+
+      private
+
+      def actor_from_reference(reference)
+        if reference.starts_with?('acct:') || reference.starts_with?('@')
+          Actor.find_or_create_by_account(reference)
+        else
+          Actor.find_or_create_by_federation_url(reference)
+        end
       end
     end
   end

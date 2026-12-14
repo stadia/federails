@@ -14,6 +14,14 @@ module Fedipub
           entity.current_fedipub_activity_actor = previous_actor
         end
 
+        # Whether the entity's owner blocks the actor, given as its federated URL
+        def blocked?(entity, actor_url)
+          actor = Fedipub::Actor.find_by(federated_url: actor_url)
+          return false unless actor
+
+          entity.fedipub_actor&.blocks?(actor) || false
+        end
+
         def resolve_target_entity(object)
           entity = Fedipub::Utils::Object.find_or_initialize(object)
           return unless entity.is_a?(Fedipub::DataEntity) && entity.persisted?

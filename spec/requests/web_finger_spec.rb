@@ -169,6 +169,19 @@ RSpec.describe '/well-known', type: :request do
         expect(remote_follow).to be_present
         expect(remote_follow['template']).to eq 'http://localhost:3000/?uri={uri}'
       end
+
+      it 'builds the remote follow template from a route proxy' do
+        # e.g. the default, fedipub_frontend.new_following_url
+        allow(Fedipub::Configuration).to receive(:remote_follow_url_method).and_return('main_app.home_url')
+        remote_follow = result['links'].find { |x| x['rel'] == 'http://ostatus.org/schema/1.0/subscribe' }
+        expect(remote_follow['template']).to eq "#{main_app.home_url}?uri={uri}"
+      end
+
+      it "builds the remote follow template from this engine's routes" do
+        allow(Fedipub::Configuration).to receive(:remote_follow_url_method).and_return('fedipub.host_meta_url')
+        remote_follow = result['links'].find { |x| x['rel'] == 'http://ostatus.org/schema/1.0/subscribe' }
+        expect(remote_follow['template']).to eq "#{fedipub.host_meta_url}?uri={uri}"
+      end
     end
   end
 

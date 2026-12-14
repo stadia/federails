@@ -31,6 +31,15 @@ RSpec.describe Fedipub::Concerns::Blocker do
       actor.block!(evil)
       expect(evil.blocked_by?(actor)).to be true
     end
+
+    it 'removes followings in both directions' do
+      Fedipub::Following.create!(actor: evil, target_actor: actor, status: :accepted)
+      Fedipub::Following.create!(actor: actor, target_actor: evil)
+
+      actor.block!(evil)
+
+      expect(Fedipub::Following.with_actor(evil)).to be_empty
+    end
   end
 
   context 'with an unknown evil actor account name' do
