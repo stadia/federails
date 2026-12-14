@@ -37,6 +37,9 @@ module GeneratedUrlHelpersModule
   def fedipub_url(*args); end
 
   sig { params(args: T.untyped).returns(String) }
+  def home_url(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
   def new_post_url(*args); end
 
   sig { params(args: T.untyped).returns(String) }

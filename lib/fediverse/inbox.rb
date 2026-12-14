@@ -113,6 +113,8 @@ module Fediverse
       #: (Hash[String, untyped], String?) -> bool
       def blocked?(payload, actor_id)
         return false unless actor_id
+        # A blocked actor can still lift its own block of the receiving actor
+        return false if payload['type'] == 'Undo' && payload['object'].is_a?(Hash) && payload['object']['type'] == 'Block'
 
         sending_actor = Fedipub::Actor.find_or_create_by_object payload['actor']
         Fedipub::Actor.find_by(uuid: actor_id)&.blocks?(sending_actor) || false

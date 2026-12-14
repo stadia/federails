@@ -10,40 +10,10 @@ module Fedipub::Engine::GeneratedPathHelpersModule
   include ::ActionDispatch::Routing::PolymorphicRoutes
 
   sig { params(args: T.untyped).returns(String) }
-  def accept_client_following_path(*args); end
-
-  sig { params(args: T.untyped).returns(String) }
-  def client_activities_path(*args); end
-
-  sig { params(args: T.untyped).returns(String) }
-  def client_actor_activities_path(*args); end
-
-  sig { params(args: T.untyped).returns(String) }
-  def client_actor_path(*args); end
-
-  sig { params(args: T.untyped).returns(String) }
-  def client_actors_path(*args); end
-
-  sig { params(args: T.untyped).returns(String) }
-  def client_feed_path(*args); end
-
-  sig { params(args: T.untyped).returns(String) }
-  def client_following_path(*args); end
-
-  sig { params(args: T.untyped).returns(String) }
-  def client_followings_path(*args); end
-
-  sig { params(args: T.untyped).returns(String) }
   def featured_server_actor_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }
   def featured_tags_server_actor_path(*args); end
-
-  sig { params(args: T.untyped).returns(String) }
-  def feed_client_activities_path(*args); end
-
-  sig { params(args: T.untyped).returns(String) }
-  def follow_client_followings_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }
   def followers_server_actor_path(*args); end
@@ -56,12 +26,6 @@ module Fedipub::Engine::GeneratedPathHelpersModule
 
   sig { params(args: T.untyped).returns(String) }
   def liked_server_actor_path(*args); end
-
-  sig { params(args: T.untyped).returns(String) }
-  def lookup_client_actors_path(*args); end
-
-  sig { params(args: T.untyped).returns(String) }
-  def new_client_following_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }
   def node_info_path(*args); end

@@ -434,6 +434,22 @@ module Fediverse
         described_class.dispatch_request(payload, actor_id: local_actor.uuid)
         expect(Fedipub::ActivityHandlers::FollowHandler).not_to have_received(:perform)
       end
+
+      it 'lets blocked users undo their own block' do
+        Fedipub::Block.create!(actor: distant_actor, blocked_actor: local_actor)
+        local_actor.block! distant_actor
+        undo_block = {
+          'id'     => 'https://allowed.com/undo-block',
+          'type'   => 'Undo',
+          'actor'  => distant_actor.federated_url,
+          'object' => { 'type' => 'Block', 'actor' => distant_actor.federated_url, 'object' => local_actor.federated_url },
+        }
+        allow(Fediverse::Request).to receive(:dereference).with(undo_block['object']).and_return(undo_block['object'])
+
+        described_class.dispatch_request(undo_block, actor_id: local_actor.uuid)
+
+        expect(local_actor.blocked_by?(distant_actor)).to be false
+      end
     end
   end
 end
