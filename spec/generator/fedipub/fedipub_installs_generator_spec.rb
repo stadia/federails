@@ -1,7 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe 'Fedipub::Install', type: :generator do
-  it 'copies all the client views' do
+  it 'copies configuration and initializer' do
     output = `bundle exec rails generate fedipub:install --pretend --skip`
              .split("\n")
              .map(&:strip)

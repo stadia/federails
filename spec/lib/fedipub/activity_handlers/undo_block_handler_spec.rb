@@ -13,7 +13,7 @@ RSpec.describe Fedipub::ActivityHandlers::UndoBlockHandler do
 
   describe '.perform' do
     let!(:block) do
-      Fedipub::Block.create!(actor: distant_actor, target_actor: local_actor)
+      Fedipub::Block.create!(actor: distant_actor, blocked_actor: local_actor)
     end
 
     let(:activity) do

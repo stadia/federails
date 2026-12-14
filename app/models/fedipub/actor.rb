@@ -18,6 +18,7 @@ module Fedipub
     include Fedipub::Concerns::Likeable
     include Fedipub::Concerns::Announceable
     include Fedipub::Concerns::ApplicationActor
+    include Fedipub::Concerns::Blocker
 
     validates :federated_url, presence: { unless: -> { entity || application_actor? } }, uniqueness: { unless: :local? }
     validates :username, presence: { unless: :local? }
@@ -400,6 +401,7 @@ module Fedipub
 
     def create_fedipub_activity(action, actor: self, to: nil, cc: nil)
       return unless local
+      return if actor.blocked_by?(self)
 
       Activity.create! actor: actor, action: action, entity: self, to: to, cc: cc
     end

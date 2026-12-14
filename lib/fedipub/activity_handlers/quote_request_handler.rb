@@ -15,6 +15,7 @@ module Fedipub
         quoting_actor = Fedipub::Actor.find_or_create_by_object activity_hash['actor']
         object = Fedipub::Utils::Object.find_or_initialize(activity_hash['object'])
         return unless object&.persisted? && quoting_actor&.persisted? && object.try(:local_fedipub_entity?) && object.federated_url.present?
+        return if object.fedipub_actor&.blocks?(quoting_actor)
 
         # An incoming request is stored for approval, not sent as a local activity.
         Fedipub::Activity.transaction do

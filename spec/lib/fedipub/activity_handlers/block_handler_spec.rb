@@ -27,7 +27,7 @@ RSpec.describe Fedipub::ActivityHandlers::BlockHandler do
 
       block = Fedipub::Block.last
       expect(block.actor).to eq(distant_actor)
-      expect(block.target_actor).to eq(local_actor)
+      expect(block.blocked_actor).to eq(local_actor)
     end
 
     it 'returns true on success' do
@@ -50,6 +50,22 @@ RSpec.describe Fedipub::ActivityHandlers::BlockHandler do
         expect { described_class.perform(activity) }
           .to change(Fedipub::Following, :count).by(-2)
       end
+    end
+  end
+
+  context 'when a local actor blocks a distant actor' do
+    let(:payload) do
+      {
+        'actor'  => local_actor.federated_url,
+        'object' => distant_actor.federated_url,
+      }
+    end
+
+    it 'creates a block owned by the blocking actor' do
+      described_class.perform(payload)
+      new_block = Fedipub::Block.last
+      expect(new_block.actor).to eq local_actor
+      expect(new_block.blocked_actor).to eq distant_actor
     end
   end
 end

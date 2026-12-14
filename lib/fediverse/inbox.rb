@@ -47,9 +47,9 @@ module Fediverse
       # @param payload [Hash] Raw activity JSON from the inbox POST
       # @return [true] when the activity was successfully handled
       # @return [:duplicate] when the activity has already been processed
-      # @return [false] when no handler matched or verification failed
+      # @return [false] when no handler matched, verification failed or the sender is blocked
       # @param actor_id [String, nil] Actor route parameter, absent for shared inbox delivery
-      def dispatch_request(payload, actor_id: nil) # rubocop:disable Lint/UnusedMethodArgument
+      def dispatch_request(payload, actor_id: nil) # rubocop:disable Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
         return :duplicate if payload['id'].present? && Fedipub::Activity.exists?(federated_url: payload['id'])
 
         dispatched_at = Time.current
@@ -59,6 +59,9 @@ module Fediverse
           record_processed_activity(payload, dispatched_at) if result
           return result
         end
+
+        # Drop messages from blocked actors
+        return false if blocked?(payload, actor_id)
 
         if payload.key?('object')
           original_object = payload['object']
@@ -105,6 +108,15 @@ module Fediverse
       end
 
       private
+
+      # Inbox paths carry the receiving actor's uuid; shared inbox deliveries have none
+      #: (Hash[String, untyped], String?) -> bool
+      def blocked?(payload, actor_id)
+        return false unless actor_id
+
+        sending_actor = Fedipub::Actor.find_or_create_by_object payload['actor']
+        Fedipub::Actor.find_by(uuid: actor_id)&.blocks?(sending_actor) || false
+      end
 
       # Best-effort recording of processed activity for de-duplication.
       # Uses actor as fallback entity when the object is not already stored locally.

@@ -21,6 +21,7 @@ require 'fedipub/maintenance/hosts_updater'
 
 require 'fedipub/concerns/announceable'
 require 'fedipub/concerns/application_actor'
+require 'fedipub/concerns/blocker'
 require 'fedipub/concerns/handles_delete_requests'
 require 'fedipub/concerns/has_interaction_policy'
 require 'fedipub/concerns/likeable'
@@ -45,27 +46,7 @@ module Fedipub
       yield @@configuration
     end
 
-    #: (Symbol | String) -> void
-    def config_from(name) # rubocop:disable Metrics/MethodLength
-      config = ::Rails.application.config_for name
-      [
-        :app_name,
-        :app_version,
-        :force_ssl,
-        :site_host,
-        :site_port,
-        :enable_discovery,
-        :open_registrations,
-        :nodeinfo_metadata,
-        :app_layout,
-        :server_routes_path,
-        :client_routes_path,
-        :remote_follow_url_method,
-        :base_client_controller,
-        :remote_entities_cache_duration,
-        :job_queue,
-      ].each { |key| Configuration.send :"#{key}=", config[key] if config.key?(key) }
-    end
+    delegate :config_from, to: Fedipub::Configuration
 
     # @return [Boolean] True if the given model is a possible actor
     #

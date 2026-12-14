@@ -13,9 +13,9 @@ module Fedipub
                      end
         return false unless target_url
 
-        target_actor = Fedipub::Actor.find_or_create_by_federation_url(target_url)
+        blocked_actor = Fedipub::Actor.find_or_create_by_federation_url(target_url)
 
-        block = Fedipub::Block.find_by(actor: actor, target_actor: target_actor)
+        block = Fedipub::Block.find_by(actor: actor, blocked_actor: blocked_actor)
         return false unless block
 
         block.destroy!

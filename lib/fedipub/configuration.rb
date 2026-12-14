@@ -52,21 +52,9 @@ module Fedipub
       @@nodeinfo_metadata.is_a?(Proc) ? @@nodeinfo_metadata.call : @@nodeinfo_metadata
     end
 
-    # Application layout
-    mattr_accessor :app_layout
-    @@app_layout = nil
-
-    # Route path for the federation URLs (to "Fedipub::Rails::Server::*" controllers)
+    # Route path for the federation URLs (to "Fedipub::Server::*" controllers)
     mattr_accessor :server_routes_path
     @@server_routes_path = :federation
-
-    # Route path for the webapp URLs (to "Fedipub::Rails::Client::*" controllers)
-    mattr_accessor :client_routes_path
-    @@client_routes_path = :app
-
-    # Default controller to use as base for client controllers
-    mattr_accessor :base_client_controller
-    @@base_client_controller = 'ActionController::Base'
 
     # @!method self.remote_follow_url_method
     #
@@ -79,14 +67,14 @@ module Fedipub
     # The route should lead to a page displaying the remote actor and a button to follow it.
     # Remote actor is specified in the `uri` query parameter.
     #
-    # Its value defaults to a route of the Fedipub client, so your application will break
-    # if you don't use the client routes and don't override this value.
+    # Its value defaults to a route from `fedipub-frontend`, so your application will not show
+    # remote follow links in Webfinger respones if you don't use that or don't override this value.
     #
     # @param value [String] Route method name as used in links
     # @example
     #   remote_follow_url_method 'main_app.my_custom_route_helper'
     mattr_accessor :remote_follow_url_method
-    @@remote_follow_url_method = 'fedipub.new_client_following_url'
+    @@remote_follow_url_method = 'fedipub_frontend.new_following_url'
 
     #: (String?) -> void
     def self.site_host=(value)
@@ -130,6 +118,31 @@ module Fedipub
     #: (Class, ?Hash[Symbol, Object]) -> void
     def self.register_data_type(klass, config = {})
       @@data_types[klass.name] = config.merge(class: klass)
+    end
+
+    #: (Symbol | String) -> void
+    def self.config_from(name)
+      config = ::Rails.application.config_for name
+      file_keys.each { |key| send :"#{key}=", config[key] if config.key?(key) }
+    end
+
+    # List of key names to be loaded from fedipub.yml
+    #: -> Array[Symbol]
+    def self.file_keys # rubocop:disable Metrics/MethodLength
+      [
+        :app_name,
+        :app_version,
+        :force_ssl,
+        :site_host,
+        :site_port,
+        :enable_discovery,
+        :open_registrations,
+        :nodeinfo_metadata,
+        :server_routes_path,
+        :remote_follow_url_method,
+        :remote_entities_cache_duration,
+        :job_queue,
+      ].freeze
     end
   end
   # rubocop:enable Style/ClassVars

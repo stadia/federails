@@ -4,9 +4,9 @@ Gem::Specification.new do |spec|
   spec.required_ruby_version = '>= 3.3.0'
   spec.name        = 'fedipub'
   spec.version     = Fedipub::VERSION
-  spec.authors     = ['Manuel Tancoigne']
-  spec.email       = ['manu@experimentslabs.com']
-  spec.homepage    = 'https://experimentslabs.com'
+  spec.authors     = ['Manuel Tancoigne', 'James Smith']
+  spec.email       = ['info@fedipub.dev']
+  spec.homepage    = 'https://fedipub.dev'
   spec.summary     = 'An ActivityPub engine for Ruby on Rails'
   spec.description = spec.summary
   spec.license     = 'MIT'

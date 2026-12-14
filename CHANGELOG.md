@@ -32,6 +32,10 @@ Breaking changes should be prefixed by `[**BREAKING**]` (without the quotes), to
 
 ### Changed
 
+- [**BREAKING**] Merged GitLab v0.12.0. `Fedipub::Block#target_actor` is renamed `blocked_actor` (column
+  `blocked_actor_id`) to match GitLab's blocks; its `create_fedipub_blocks` migration renames this fork's column. Block
+  activities received from distant actors are still stored, so a block's actor isn't always local
+- [**BREAKING**] This fork's `Fedipub::Client::*Resource` serializers are removed along with GitLab's client code
 - [**BREAKING**] `Fedipub.logger` is GitLab's `Fedipub::Logger` singleton; `Fedipub::Configuration.logger` and
   `config.logger` are removed. Set `Fedipub.logger = my_logger` instead
 - [**BREAKING**] Inbox activity handling lives in GitLab's `Fedipub::ActivityHandlers::*Handler` classes
@@ -82,6 +86,31 @@ Breaking changes should be prefixed by `[**BREAKING**]` (without the quotes), to
 - Backfill `fedipub_activities.entity_type` on upgrade. The 0.9.0 rename migration only renamed tables and indexes, so
   activities stored before the rename kept `Federails::Actor` / `Federails::Activity` and their `entity` silently
   resolved to `nil`.
+
+## [0.12.0] 2026-12-03
+
+### Added
+
+- Actor#block! added to support blocking other actors; includes a new `fedipub_blocks` database table and migration. `Like`, 
+  `Dislike`, `Follow`, `QuoteRequest` and `Announce` all check for blocks before creating activities, whether locally created
+  or received from a remote server, as does `Activity#feed_for`. If you're building feeds another way, you'll need to filter 
+  out blocked and blocking actors yourself.
+
+### Changed
+
+- [**BREAKING**] Fedipub::Rails::Client and related code has been removed, and moved to a new gem, 
+  [fedipub-frontend](https://gitlab.com/fedipub/fedipub-frontend). See the migration guide for instructions on 
+  what you will need to change if you're using it.
+
+### Fixed
+
+- Process incoming `QuoteRequest` activities received in inboxes: their payload has string keys, so the actor was never found
+- Don't deliver activities received from distant actors (e.g. stored `QuoteRequest` activities) to inboxes
+- Quote approval stamps reference the quoting post by its id when the `QuoteRequest` embeds it as `instrument`
+- A dynamic quote policy returning `nil` allows nobody, instead of advertising the policy's `Proc` itself
+- The approval stamp JSON-LD context defines `QuoteAuthorization`, the type of the stamps it serves
+- `Accept` / `Reject` responses to a `QuoteRequest` refer to the request by the id its server gave it, instead of a local URL
+  - New migration: `add_federated_url_to_fedipub_activities` stores the id of activities received from distant actors
 
 ## [0.11.2] 2026-11-23
 

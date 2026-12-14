@@ -51,6 +51,8 @@ shape, are documented in [Usage](docs/usage.md).
 
 Extensions add extra features to Fedipub:
 
+- [Fedipub Frontend](https://gitlab.com/fedipub/fedipub-frontend/)
+  > Quickstart controllers and views for Rails apps using Fedipub
 - [Fedipub Moderation](https://gitlab.com/fedipub/fedipub-moderation/)
   > A gem that provides trust & safety for Fedipub
 
@@ -78,3 +80,4 @@ See [CONTRIBUTING](CONTRIBUTING.md) to have an overview of the process and the t
 ### Indirect contributions
 
 - Gitlab runners are graciously provided by [Coopaname](https://coopaname.coop), a French cooperative.
+- This project was funded through the [NGI0 Commons Fund](https://nlnet.nl/commonsfund), a fund established by [NLnet](https://nlnet.nl/) with financial support from the European Commission's [Next Generation Internet](https://ngi.eu/) program. Learn more at the NLnet [project page](https://nlnet.nl/project/Fedipub/).

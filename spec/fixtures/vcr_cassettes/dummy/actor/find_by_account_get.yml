@@ -1,0 +1,194 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: http://mamot.fr/.well-known/webfinger?resource=acct%3Amtancoigne%40mamot.fr
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Content-Type:
+      - application/ld+json; profile="https://www.w3.org/ns/activitystreams"
+      Accept:
+      - application/json
+      User-Agent:
+      - Faraday v2.15.1
+      Accept-Signature:
+      - sig1=()
+      signature:
+      - 'sig1=:GsM+lYxS+4LrnIhz3rpO7ZOM1D7WFEGJ920tZoKF6+DmaJdohlEhQeZFYQULenlVB67yCLo5nvfAmBzNyFNvz+vSA9l6guHHzEYpU4W6J19VQ5QH9VL8hGYFjB0RCiHBNMzNPTA1K2CmBY5uu108+QZx+hYLqSvOqf7O5WV0nq2i7B0tGoP6S6nPv7UFnq3G+jN+ZX3cjXUuPbYpXTmc7dqXZWfM4USxBpttdzrITd+RYhjytqSDUJF8GvA/hSx5yM4mSzfAPPyPpt2ueAgxxTa/WcJXwNIDv6CLUfIFmT+n/91eAKv8SoKoX4FsYgALth0VxY5UWxYGl/oWFEVYMg==:'
+      signature-input:
+      - sig1=("@method" "@target-uri");created=1795797813;keyid="http://localhost/federation/actors/742deb6e-f532-480f-b00b-164f5267de21#main-key";alg="rsa-v1_5-sha256"
+  response:
+    status:
+      code: 301
+      message: Moved Permanently
+    headers:
+      server:
+      - nginx/1.22.1
+      date:
+      - Fri, 27 Nov 2026 16:43:33 GMT
+      content-type:
+      - text/html
+      content-length:
+      - '169'
+      connection:
+      - keep-alive
+      location:
+      - https://mamot.fr/.well-known/webfinger?resource=acct%3Amtancoigne%40mamot.fr
+    body:
+      encoding: UTF-8
+      string: "<html>\r\n<head><title>301 Moved Permanently</title></head>\r\n<body>\r\n<center><h1>301
+        Moved Permanently</h1></center>\r\n<hr><center>nginx/1.22.1</center>\r\n</body>\r\n</html>\r\n"
+  recorded_at: Fri, 27 Nov 2026 16:43:33 GMT
+- request:
+    method: get
+    uri: https://mamot.fr/.well-known/webfinger?resource=acct%3Amtancoigne%40mamot.fr
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Content-Type:
+      - application/ld+json; profile="https://www.w3.org/ns/activitystreams"
+      Accept:
+      - application/json
+      User-Agent:
+      - Faraday v2.15.1
+      Accept-Signature:
+      - sig1=()
+      signature:
+      - 'sig1=:GsM+lYxS+4LrnIhz3rpO7ZOM1D7WFEGJ920tZoKF6+DmaJdohlEhQeZFYQULenlVB67yCLo5nvfAmBzNyFNvz+vSA9l6guHHzEYpU4W6J19VQ5QH9VL8hGYFjB0RCiHBNMzNPTA1K2CmBY5uu108+QZx+hYLqSvOqf7O5WV0nq2i7B0tGoP6S6nPv7UFnq3G+jN+ZX3cjXUuPbYpXTmc7dqXZWfM4USxBpttdzrITd+RYhjytqSDUJF8GvA/hSx5yM4mSzfAPPyPpt2ueAgxxTa/WcJXwNIDv6CLUfIFmT+n/91eAKv8SoKoX4FsYgALth0VxY5UWxYGl/oWFEVYMg==:'
+      signature-input:
+      - sig1=("@method" "@target-uri");created=1795797813;keyid="http://localhost/federation/actors/742deb6e-f532-480f-b00b-164f5267de21#main-key";alg="rsa-v1_5-sha256"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      date:
+      - Fri, 27 Nov 2026 16:43:33 GMT
+      content-type:
+      - application/jrd+json; charset=utf-8
+      content-length:
+      - '792'
+      connection:
+      - keep-alive
+      server:
+      - Mastodon
+      x-frame-options:
+      - DENY
+      x-content-type-options:
+      - nosniff
+      x-xss-protection:
+      - '0'
+      referrer-policy:
+      - same-origin
+      vary:
+      - Accept, Origin
+      cache-control:
+      - max-age=259200, public
+      etag:
+      - W/"3d05961a2a2d4bb9286bef6b2f80ce98"
+      content-security-policy:
+      - 'base-uri ''none''; default-src ''none''; frame-ancestors ''none''; font-src
+        ''self'' https://mamot.fr; img-src ''self'' data: blob: https://mamot.fr https://static.mamot.fr;
+        media-src ''self'' data: https://mamot.fr https://static.mamot.fr; manifest-src
+        ''self'' https://mamot.fr; form-action ''self''; child-src ''self'' blob:
+        https://mamot.fr; worker-src ''self'' blob: https://mamot.fr; connect-src
+        ''self'' data: blob: https://mamot.fr https://static.mamot.fr wss://mamot.fr;
+        script-src ''self'' https://mamot.fr ''wasm-unsafe-eval''; frame-src ''self''
+        https:; style-src ''self'' https://mamot.fr ''nonce-SL49mpc9ozJ1weJIfHQtUg=='''
+      x-request-id:
+      - 18edc3f5-55ce-4ab4-a48f-10dc076dcaff
+      x-runtime:
+      - '0.005036'
+      strict-transport-security:
+      - max-age=63072000; includeSubDomains, max-age=15552000; preload
+      x-cached:
+      - MISS
+      alt-svc:
+      - h2="mamoteqvcadrmfs6ryykna4wpxhtsuzbpt4z7lxnqvx3qtse5xmk2fqd.onion:443"; ma=86400;
+        persist=1
+    body:
+      encoding: UTF-8
+      string: '{"subject":"acct:mtancoigne@mamot.fr","aliases":["https://mamot.fr/@mtancoigne","https://mamot.fr/users/mtancoigne"],"links":[{"rel":"http://webfinger.net/rel/profile-page","type":"text/html","href":"https://mamot.fr/@mtancoigne"},{"rel":"self","type":"application/activity+json","href":"https://mamot.fr/users/mtancoigne"},{"rel":"http://ostatus.org/schema/1.0/subscribe","template":"https://mamot.fr/authorize_interaction?uri={uri}"},{"rel":"https://w3id.org/fep/3b86/Create","template":"https://mamot.fr/share?text={content}"},{"rel":"https://w3id.org/fep/3b86/Object","template":"https://mamot.fr/authorize_interaction?uri={object}"},{"rel":"http://webfinger.net/rel/avatar","type":"image/png","href":"https://static.mamot.fr/accounts/avatars/000/289/545/original/18c5be972969f5a7.png"}]}'
+  recorded_at: Fri, 27 Nov 2026 16:43:33 GMT
+- request:
+    method: get
+    uri: https://mamot.fr/users/mtancoigne
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Content-Type:
+      - application/ld+json; profile="https://www.w3.org/ns/activitystreams"
+      Accept:
+      - application/json
+      User-Agent:
+      - Faraday v2.15.1
+      Accept-Signature:
+      - sig1=()
+      signature:
+      - 'sig1=:mmWndGbXKDnu07frVcnNhQOUvncjUFT4R5XWjIlIKHMTEsrp5AmEOClaxv1YdpVvJeqi4j1VRTVj1OYPV878fH99DfALkEVGV9lqNImw4Xaz8zl39rNl2zGgDuNPczYlJxY/3VIY8NdtdrRZBmarvd47DJusnFuAeCLD4QCg28Ob/CGPFl8LiX99V1kgxRS0vBrA1azl4N7oYuChvxZ6VJK2P4Xl271EDUDVJwcnemrz7JRsv8Z1odbyS1b6fh/cf0D28VBmfK91GQ5/5POI+w2IklpHoOgAYrpq938mMzyLAwRy5iVKuhEKegnsB+3us1mdqJzAO/zoM/9Z5nbc8Q==:'
+      signature-input:
+      - sig1=("@method" "@target-uri");created=1795797813;keyid="http://localhost/federation/actors/742deb6e-f532-480f-b00b-164f5267de21#main-key";alg="rsa-v1_5-sha256"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      date:
+      - Fri, 27 Nov 2026 16:43:33 GMT
+      content-type:
+      - application/activity+json; charset=utf-8
+      content-length:
+      - '3374'
+      connection:
+      - keep-alive
+      server:
+      - Mastodon
+      x-frame-options:
+      - DENY
+      x-content-type-options:
+      - nosniff
+      x-xss-protection:
+      - '0'
+      referrer-policy:
+      - same-origin
+      vary:
+      - Accept, Accept-Language, Cookie, Origin
+      cache-control:
+      - max-age=180, public
+      etag:
+      - W/"d5660734fd987a9f6db377dfb4f26900"
+      content-security-policy:
+      - 'base-uri ''none''; default-src ''none''; frame-ancestors ''none''; font-src
+        ''self'' https://mamot.fr; img-src ''self'' data: blob: https://mamot.fr https://static.mamot.fr;
+        media-src ''self'' data: https://mamot.fr https://static.mamot.fr; manifest-src
+        ''self'' https://mamot.fr; form-action ''none''; child-src ''self'' blob:
+        https://mamot.fr; worker-src ''self'' blob: https://mamot.fr; connect-src
+        ''self'' data: blob: https://mamot.fr https://static.mamot.fr wss://mamot.fr;
+        script-src ''self'' https://mamot.fr ''wasm-unsafe-eval''; frame-src ''self''
+        https:; style-src ''self'' https://mamot.fr ''nonce-rRndbmxazp7IR6UWHN2NVg=='''
+      x-request-id:
+      - 888aacc2-fa39-47f0-afdd-6d427f0daadc
+      x-runtime:
+      - '0.010316'
+      strict-transport-security:
+      - max-age=63072000; includeSubDomains, max-age=15552000; preload
+      x-cached:
+      - MISS
+      alt-svc:
+      - h2="mamoteqvcadrmfs6ryykna4wpxhtsuzbpt4z7lxnqvx3qtse5xmk2fqd.onion:443"; ma=86400;
+        persist=1
+    body:
+      encoding: UTF-8
+      string: '{"@context":["https://www.w3.org/ns/activitystreams","https://w3id.org/security/v1","https://purl.archive.org/socialweb/webfinger",{"manuallyApprovesFollowers":"as:manuallyApprovesFollowers","toot":"http://joinmastodon.org/ns#","featured":{"@id":"toot:featured","@type":"@id"},"featuredTags":{"@id":"toot:featuredTags","@type":"@id"},"alsoKnownAs":{"@id":"as:alsoKnownAs","@type":"@id"},"movedTo":{"@id":"as:movedTo","@type":"@id"},"schema":"http://schema.org#","PropertyValue":"schema:PropertyValue","value":"schema:value","discoverable":"toot:discoverable","suspended":"toot:suspended","memorial":"toot:memorial","indexable":"toot:indexable","attributionDomains":{"@id":"toot:attributionDomains","@container":"@set"},"showFeatured":"toot:showFeatured","showMedia":"toot:showMedia","showRepliesInMedia":"toot:showRepliesInMedia","gts":"https://gotosocial.org/ns#","interactionPolicy":{"@id":"gts:interactionPolicy","@type":"@id"},"canFeature":{"@id":"https://w3id.org/fep/7aa9#canFeature","@type":"@id"},"canQuote":{"@id":"gts:canQuote","@type":"@id"},"automaticApproval":{"@id":"gts:automaticApproval","@type":"@id"},"manualApproval":{"@id":"gts:manualApproval","@type":"@id"},"focalPoint":{"@container":"@list","@id":"toot:focalPoint"}}],"id":"https://mamot.fr/users/mtancoigne","webfinger":"mtancoigne@mamot.fr","type":"Person","following":"https://mamot.fr/users/mtancoigne/following","followers":"https://mamot.fr/users/mtancoigne/followers","inbox":"https://mamot.fr/users/mtancoigne/inbox","outbox":"https://mamot.fr/users/mtancoigne/outbox","featured":"https://mamot.fr/users/mtancoigne/collections/featured","featuredTags":"https://mamot.fr/users/mtancoigne/collections/tags","preferredUsername":"mtancoigne","name":"Manuel
+        Tancoigne","summary":"","url":"https://mamot.fr/@mtancoigne","manuallyApprovesFollowers":false,"discoverable":false,"indexable":false,"published":"2020-02-13T00:00:00Z","memorial":false,"showFeatured":true,"showMedia":true,"showRepliesInMedia":true,"interactionPolicy":{"canFeature":{"automaticApproval":["https://mamot.fr/users/mtancoigne"]}},"featuredCollections":"https://mamot.fr/ap/users/289545/featured_collections","publicKey":{"id":"https://mamot.fr/users/mtancoigne#main-key","owner":"https://mamot.fr/users/mtancoigne","publicKeyPem":"-----BEGIN
+        PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvp/A1RqJN5g6834otu28\nk5M2wI7BAoZEGgl36EbUj3aWdzFDWaCJi2D4ZYdSFRSjAfHwoUGvGPP4nvYoQ1bt\n6Zgy7olRAFacq8GIK1qiT6kmWwowgI6TF2WDcqtXb002itZtIjWiSXupI5smY8C2\nL+1KGbocs8l34B2cmQUFenXfIhBmGFTIGw8vSKR8T3pUGyH/nxk5IVriewx27k8M\nVaglIXxKqb7KJ4XnGPQViRIL7RCdrfgc/rwPRwteztMTKA+XrF4tSyRe1zu9hm+9\nTXq49Ev2jrO8KV6wLj9K+IYnnk7SzVNKZN1iY5i10VVW+tHhpQfbNiIxZtLOwqB5\newIDAQAB\n-----END
+        PUBLIC KEY-----\n"},"tag":[],"attachment":[{"type":"PropertyValue","name":"site","value":"<a
+        href=\"https://experimentslabs.com\" target=\"_blank\" rel=\"nofollow noopener
+        me\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"\">experimentslabs.com</span><span
+        class=\"invisible\"></span></a>"}],"endpoints":{"sharedInbox":"https://mamot.fr/inbox"},"icon":{"type":"Image","mediaType":"image/png","url":"https://static.mamot.fr/accounts/avatars/000/289/545/original/18c5be972969f5a7.png"},"image":{"type":"Image","mediaType":"image/jpeg","url":"https://static.mamot.fr/accounts/headers/000/289/545/original/ef77868c082f11d7.jpg"}}'
+  recorded_at: Fri, 27 Nov 2026 16:43:33 GMT
+recorded_with: VCR 6.4.1
