@@ -8,12 +8,12 @@ module Fedipub
       def self.perform(activity) # rubocop:disable Naming/PredicateMethod
         actor = Fedipub::Actor.find_or_create_by_federation_url(activity['actor'])
         target_url = activity['object'].is_a?(Hash) ? activity['object']['id'] : activity['object']
-        target_actor = Fedipub::Actor.find_or_create_by_federation_url(target_url)
+        blocked_actor = Fedipub::Actor.find_or_create_by_federation_url(target_url)
 
-        Fedipub::Block.find_or_create_by!(actor: actor, target_actor: target_actor)
+        Fedipub::Block.find_or_create_by!(actor: actor, blocked_actor: blocked_actor)
 
-        Fedipub::Following.where(actor: actor, target_actor: target_actor)
-                          .or(Fedipub::Following.where(actor: target_actor, target_actor: actor))
+        Fedipub::Following.where(actor: actor, target_actor: blocked_actor)
+                          .or(Fedipub::Following.where(actor: blocked_actor, target_actor: actor))
                           .destroy_all
 
         true

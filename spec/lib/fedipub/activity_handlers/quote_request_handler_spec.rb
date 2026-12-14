@@ -42,6 +42,11 @@ RSpec.describe Fedipub::ActivityHandlers::QuoteRequestHandler do
       expect { described_class.perform(incoming_activity) }.not_to raise_error
     end
 
+    it 'does not allow quote requests from blocked actors' do
+      alice.fedipub_actor.block! bob
+      expect { described_class.perform(incoming_activity) }.not_to change(Fedipub::Activity, :count)
+    end
+
     it 'creates an activity in database' do
       expect { described_class.perform(incoming_activity) }.to change(Fedipub::Activity, :count).by(1)
     end
@@ -54,6 +59,11 @@ RSpec.describe Fedipub::ActivityHandlers::QuoteRequestHandler do
     it 'stores instrument' do
       stored_activity = described_class.perform(incoming_activity)
       expect(stored_activity.instrument['id']).to eq 'https://example.com/users/bob/statuses/1'
+    end
+
+    it 'stores the QuoteRequest id' do
+      stored_activity = described_class.perform(incoming_activity)
+      expect(stored_activity.federated_url).to eq 'https://example.com/users/bob/statuses/1/quote'
     end
 
     it 'stores quoting actor details' do

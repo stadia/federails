@@ -100,6 +100,21 @@ RSpec.describe Fedipub::Server::ActivityResource do
     end
   end
 
+  context 'when rendering an Accept of a distant QuoteRequest' do
+    let(:quote_request) do
+      Fedipub::Activity.create! actor: distant_actor, action: 'QuoteRequest', entity: local_actor,
+                                federated_url: 'https://example.com/users/bob/statuses/1/quote'
+    end
+    let(:accept) do
+      Fedipub::Activity.create!(actor: local_actor, action: 'Accept', entity: quote_request, to: [distant_actor.federated_url])
+    end
+    let(:json_result) { render_activity(accept) }
+
+    it 'refers to the QuoteRequest by the id its server gave it' do
+      expect(json_result.dig('object', 'id')).to eq 'https://example.com/users/bob/statuses/1/quote'
+    end
+  end
+
   context 'when rendering a Like activity' do
     let(:post) { FactoryBot.create :post, :distant }
     let(:activity) do
@@ -179,12 +194,14 @@ RSpec.describe Fedipub::Server::ActivityResource do
     end
 
     it 'preserves the object and interaction policy terms in a flat JSON-LD context' do
-      expect(json_result.dig('object', '@context')).to match([
-        'https://www.w3.org/ns/activitystreams',
-        'https://purl.archive.org/miscellany',
-        hash_including('Hashtag' => 'as:Hashtag'),
-        hash_including('interactionPolicy' => { '@id' => 'gts:interactionPolicy', '@type' => '@id' }),
-      ])
+      expect(json_result.dig('object', '@context')).to match(
+        [
+          'https://www.w3.org/ns/activitystreams',
+          'https://purl.archive.org/miscellany',
+          hash_including('Hashtag' => 'as:Hashtag'),
+          hash_including('interactionPolicy' => { '@id' => 'gts:interactionPolicy', '@type' => '@id' }),
+        ]
+      )
     end
   end
 

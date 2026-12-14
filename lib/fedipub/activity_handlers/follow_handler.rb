@@ -6,11 +6,12 @@ module Fedipub
   module ActivityHandlers
     class FollowHandler
       # Creates a Following record from an incoming Follow activity.
-      #: (Hash[String, untyped]) -> Fedipub::Following
+      #: (Hash[String, untyped]) -> Fedipub::Following?
       # rubocop:disable-next Metrics/AbcSize, Metrics/MethodLength
       def self.perform(activity)
         actor = Fedipub::Actor.find_or_create_by_object(activity['actor'])
         target_actor = Fedipub::Actor.find_or_create_by_object(activity['object'])
+        return if target_actor.blocks?(actor)
 
         follow_activity = inbound_follow_activity(actor: actor, target_actor: target_actor, activity: activity)
         following = Fedipub::Following.find_or_initialize_by(actor: actor, target_actor: target_actor)

@@ -108,7 +108,7 @@ module Fediverse
           collection_to_actors(url).map { |a| a.shared_inbox_url.presence || a.inbox_url }
         end.compact
         # Filter out actors who have blocked the sender
-        blocked_actor_ids = Fedipub::Block.where(target_actor: activity.actor).select(:actor_id)
+        blocked_actor_ids = Fedipub::Block.where(blocked_actor: activity.actor).select(:actor_id)
         if blocked_actor_ids.exists?
           blocked_actors = Fedipub::Actor.where(id: blocked_actor_ids)
           blocked_inbox_urls = blocked_actors.flat_map { |a| [a.inbox_url, a.shared_inbox_url] }.compact.to_set

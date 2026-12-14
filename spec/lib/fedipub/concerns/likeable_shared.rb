@@ -16,6 +16,12 @@ RSpec.shared_examples 'Likeable' do |klass, attributes|
         expect { instance.like! actor: actor }.to change(Fedipub::Activity.where(action: 'Like'), :count).by 1
       end
 
+      it 'does not allow likes from blocked actors' do
+        instance.try(:fedipub_actor)&.block!(actor)
+        instance.try(:block!, actor)
+        expect { instance.like! actor: actor }.not_to change(Fedipub::Activity.where(action: 'Like'), :count)
+      end
+
       it 'uses the specified actor' do
         activity = instance.like! actor: actor
         expect(activity.actor).to eq actor
@@ -76,6 +82,12 @@ RSpec.shared_examples 'Likeable' do |klass, attributes|
 
       it 'creates an activity' do
         expect { instance.dislike! actor: actor }.to change(Fedipub::Activity.where(action: 'Dislike'), :count).by 1
+      end
+
+      it 'does not allow dislikes from blocked actors' do
+        instance.try(:fedipub_actor)&.block!(actor)
+        instance.try(:block!, actor)
+        expect { instance.dislike! actor: actor }.not_to change(Fedipub::Activity.where(action: 'Dislike'), :count)
       end
 
       it 'uses the specified actor' do

@@ -37,6 +37,12 @@ RSpec.shared_examples 'Announceable' do |klass, attributes|
       expect(activity.actor).to eq actor
     end
 
+    it 'does not allow announcing by blocked actors' do
+      instance.try(:fedipub_actor)&.block!(actor)
+      instance.try(:block!, actor)
+      expect { instance.announce! actor: actor }.not_to change(Fedipub::Activity.where(action: 'Announce'), :count)
+    end
+
     it 'sends to public collection' do
       activity = instance.announce! actor: actor
       expect(activity.to).to eq [Fediverse::Collection::PUBLIC]

@@ -180,6 +180,7 @@ module Fedipub
     def create_fedipub_activity(action, actor: fedipub_actor, to: nil, cc: nil, instrument: nil, result: nil)
       ensure_fedipub_configuration!
       return unless fedipub_activity_deliverable?(action, actor)
+      return if actor.blocked_by?(fedipub_actor)
 
       Activity.create! actor: actor, action: action, entity: self, to: to, cc: cc, instrument: instrument, result: result
     end

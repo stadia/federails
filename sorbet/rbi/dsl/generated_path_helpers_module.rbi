@@ -37,6 +37,9 @@ module GeneratedPathHelpersModule
   def fedipub_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }
+  def home_path(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
   def new_post_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }

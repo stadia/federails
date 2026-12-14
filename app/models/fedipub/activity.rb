@@ -21,12 +21,17 @@ module Fedipub
     belongs_to :actor
 
     scope :feed_for, lambda { |actor|
+      # Filter out blocked or blocking actors
       where(actor_id: Following.accepted.where(actor: actor).select(:target_actor_id))
+        .where.not(actor_id: Block.where(actor: actor).select(:blocked_actor_id))
+        .where.not(actor_id: Block.where(blocked_actor: actor).select(:actor_id))
     }
 
+    # Activities received from distant actors are only stored: we can't sign them, and they are not ours to deliver
     after_create_commit :post_to_inboxes, if: :deliverable?
 
     before_validation :set_default_addressing, on: :create
+    validate :check_if_blocked
 
     serialize :cc, coder: YAML
     serialize :to, coder: YAML
@@ -60,6 +65,12 @@ module Fedipub
     end
 
     private
+
+    #: () -> void
+    def check_if_blocked
+      errors.add(:entity, 'is invalid') if entity.try(:blocks?, actor) ||
+                                           entity.try(:fedipub_actor)&.blocks?(actor)
+    end
 
     # Ensures sensible default addressing is always present.
     #

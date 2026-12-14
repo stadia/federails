@@ -7,11 +7,8 @@ defaults: &defaults
   site_port: 3000
   enable_discovery: true
   open_registrations: false
-  app_layout: 'layouts/application'
   server_routes_path: federation
-  client_routes_path: app
   #remote_entities_cache_duration: 86400 # 1 day in seconds
-  base_client_controller: '::ApplicationController'
 
 development:
   <<: *defaults
